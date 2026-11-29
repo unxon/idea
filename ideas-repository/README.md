@@ -1,21 +1,25 @@
 # Software Opportunity Repository
 
-## Research scope
-The repository analyzes supplied public technical signals related to agent infrastructure, self-hosting, security, developer productivity, testing, privacy, and local computing.
+## Research synthesis
 
-## Selection criteria
-- Clear operational or economic pain
-- Technical depth beyond a basic interface wrapper
-- Feasible initial implementation path
-- Evidence of interest or repeated problem signals
-- Defensible distribution or monetization path
+The inputs indicate strong opportunity density in five areas: autonomous software control, isolated execution, behavioral observability, artifact trust, and operational resilience. Secondary signals support interactive technical education, service portability monitoring, and live geospatial modeling.
 
-## Highest-priority validation themes
-1. Agent permissions, credentials, and auditability
-2. Parallel execution, isolation, and cost controls
-3. Synthetic data connected to executable quality checks
-4. Self-hosted hardware lifecycle and backup reliability
-5. Local-first desktop language utilities
+## Prioritization logic
 
-## Interpretation guidance
-Engagement counts indicate attention, not purchasing intent. Statements labeled as inference represent reasoned opportunity signals rather than verified market facts. Recommended validation should test willingness to pay, integration friction, security requirements, and retention before full product development.
+Ideas were prioritized using four dimensions: severity of the underlying pain, technical defensibility, implementation feasibility, and strength of demand signals. Repeated themes received higher confidence. Claims based on engagement patterns or thematic convergence are treated as signals or inferences rather than validated market facts.
+
+## Recommended build sequence
+
+1. Prototype artifact admission control and autonomous-action policy enforcement.
+2. Add isolated execution and behavioral telemetry as adjacent infrastructure products.
+3. Validate failure rehearsal with a narrowly scoped non-production deployment.
+4. Explore interactive system education and geospatial twins after confirming a specific paying segment.
+
+## Common validation metrics
+
+- Reduction in unauthorized or unsafe actions.
+- Mean time to diagnose autonomous failures.
+- Artifact detection precision and recall.
+- Sandbox startup latency and cost per task.
+- Recovery-time improvement after controlled failure exercises.
+- User comprehension and time-to-first-success for interactive learning modules.
