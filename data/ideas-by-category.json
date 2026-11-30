@@ -1,497 +1,539 @@
 {
-  "run_id": "run-1795836666094",
-  "timestamp": "2026-11-28T03:31:06.094Z",
+  "run_id": "run-1796009467567",
+  "timestamp": "2026-11-30T03:31:07.567Z",
   "counts": {
     "industries": 5,
-    "business_models": 10,
-    "total_ideas": 7
+    "business_models": 7,
+    "total_ideas": 8
   },
   "ideas_by_industry": [
     {
-      "industry": "Developer infrastructure and software engineering",
+      "industry": "Cybersecurity and identity",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane",
-          "problem": "Autonomous coding systems can modify software rapidly, but teams lack reliable, repeatable verification across regressions, integration failures, security issues, and unintended behavioral changes.",
-          "solution": "Provide a verification control plane that runs risk-weighted checks against every agent-generated change and produces an auditable release decision.",
-          "technical_approach": "Capture repository state before and after a change, infer affected components, generate targeted test plans, execute tests in isolated environments, compare runtime behavior, scan dependencies and permissions, and require configurable approval gates for high-risk changes.",
+          "id": "agent-action-gate",
+          "title": "Policy Gateway for Sensitive Agent Actions",
+          "problem": "Autonomous software can initiate high-impact actions without a reliable way to verify operator identity, authorization scope, intent, and execution context at the moment of action.",
+          "solution": "Provide an authorization gateway that evaluates every sensitive agent action, requires step-up verification when risk thresholds are exceeded, and records tamper-evident decision evidence.",
+          "technical_approach": "Intercept tool calls through a policy enforcement point; combine short-lived credentials, workload identity, transaction signing, risk rules, approval workflows, replay protection, and immutable audit records. Support deployment as a reverse proxy, SDK, or local sidecar.",
           "stack": [
-            "Go",
-            "TypeScript",
+            "Rust",
+            "Open Policy Agent",
+            "WebAssembly",
             "PostgreSQL",
-            "Container isolation",
-            "Browser automation",
+            "Redis",
             "OpenTelemetry",
-            "Object storage"
+            "Kubernetes"
           ],
           "evidence": [
-            "A developer-tool launch focused on verifying every change received strong engagement, which is a direct demand signal for agent-generated code assurance.",
-            "A separate launch emphasized fixing regressions across a codebase, reinforcing the need for change-impact analysis and continuous validation.",
-            "Inference: teams adopting autonomous coding systems will need independent verification because generation speed increases the volume and risk of unreviewed changes."
+            "research-input-2 reports a product focused on verifying who is in control before agents perform sensitive actions, with 21 votes and 208 engagement points.",
+            "research-input-1 reports a publicly accessible database containing nearly 2 billion exposed credentials, signaling continuing demand for credential governance and exposure reduction.",
+            "The opportunity is an inference from the combination of agent authorization demand and large-scale credential exposure."
           ],
           "sources": [
             "research-input-1",
             "research-input-2"
           ],
           "business_models": [
-            "B2B SaaS",
-            "Usage-based pricing",
-            "Enterprise license"
+            "enterprise subscription",
+            "usage-based API",
+            "on-premises license"
           ],
           "scores": {
             "novelty": 8,
             "feasibility": 8,
-            "impact": 9,
+            "impact": 10,
             "effort": 7
           },
           "risks": [
-            "False positives could slow development workflows.",
-            "Deep repository integration may create implementation complexity.",
-            "High-risk customers may require extensive compliance evidence."
+            "False positives could interrupt legitimate automation.",
+            "Policy configuration may be difficult for smaller teams.",
+            "The product becomes security-critical and requires rigorous availability and auditability."
           ],
           "tags": [
-            "developer-tools",
-            "software-testing",
-            "agent-governance",
-            "continuous-verification"
+            "agent-security",
+            "authorization",
+            "identity",
+            "auditability",
+            "zero-trust"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Prototype repository instrumentation, impact analysis, isolated test execution, and a pass-fail decision report for pull-request-sized changes."
+          "next_action": "Interview security and platform teams about their highest-risk automated actions and implement a narrow proof of concept for privileged infrastructure changes."
         },
         {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger",
-          "problem": "Teams running many coding or research agents lack a unified view of active sessions, decisions, artifacts, dependencies, failures, and duplicated work.",
-          "solution": "Create a searchable session ledger that represents agent work as a graph of tasks, artifacts, tool calls, approvals, and outcomes.",
-          "technical_approach": "Ingest event streams from local and hosted agent runtimes, normalize tool calls and file changes, build a temporal graph, attach artifacts and cost metrics, and provide replay and intervention controls.",
+          "id": "model-supply-chain-inspector",
+          "title": "Weight and Artifact Integrity Scanner for AI Models",
+          "problem": "Model files can contain hidden behavior, targeted triggers, or tampered components that are difficult to discover through ordinary application-level testing.",
+          "solution": "Scan model artifacts before deployment for suspicious weight-space patterns, provenance gaps, behavioral triggers, and unexplained changes between trusted versions.",
+          "technical_approach": "Build artifact hashing and lineage, layer-level statistical comparison, controlled trigger testing, activation-drift analysis, sandboxed inference, signed attestations, and policy gates for registries and deployment pipelines.",
           "stack": [
+            "Python",
+            "PyTorch",
+            "ONNX",
             "Rust",
-            "React",
-            "Graph database",
-            "SQLite sync layer",
             "OpenTelemetry",
-            "WebSockets",
-            "Local-first encryption"
+            "PostgreSQL",
+            "Kubernetes"
           ],
           "evidence": [
-            "A visual product for mapping coding-agent sessions attracted measurable engagement, indicating interest in session visibility.",
-            "A workspace product positioned around teams and their agents also received strong engagement, signaling demand for coordination and shared context.",
-            "Inference: as concurrent sessions increase, session lineage and artifact ownership become operational requirements rather than optional analytics."
+            "research-input-1 reports a research item describing one-shot model backdoors implemented through weight-space programming, with 201 points and 69 comments.",
+            "The technical threat described is a direct signal that application tests alone may not establish model integrity.",
+            "Commercial demand is an inference from the security implications of untrusted or externally sourced model artifacts."
           ],
           "sources": [
-            "research-input-1",
-            "research-input-2"
+            "research-input-1"
           ],
           "business_models": [
-            "B2B SaaS",
-            "Per-seat pricing",
-            "Enterprise license"
+            "enterprise subscription",
+            "security assessment service",
+            "private deployment license"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 10,
+            "effort": 9
+          },
+          "risks": [
+            "Detection quality may be difficult to validate across model architectures.",
+            "Security claims could create liability if evasive artifacts pass scanning.",
+            "Research techniques may evolve faster than production controls."
+          ],
+          "tags": [
+            "model-security",
+            "supply-chain-security",
+            "artifact-integrity",
+            "red-teaming",
+            "mlops"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Assemble a benchmark corpus of clean, modified, and trigger-based artifacts and measure detection precision before designing a commercial workflow."
+        }
+      ]
+    },
+    {
+      "industry": "Cloud infrastructure and reliability",
+      "ideas": [
+        {
+          "id": "failover-rehearsal-control",
+          "title": "Continuous Failover Rehearsal and Readiness Control",
+          "problem": "Disaster recovery plans often remain untested, allowing configuration drift, unowned dependencies, and operational assumptions to persist until a real outage.",
+          "solution": "Continuously schedule controlled failover exercises, verify recovery objectives, compare expected and observed dependency behavior, and produce evidence for operational and compliance reviews.",
+          "technical_approach": "Model service dependency graphs; inject bounded failures in isolated environments; validate DNS, storage, queues, secrets, traffic routing, and data consistency; calculate recovery time and recovery point performance; automatically open remediation tasks.",
+          "stack": [
+            "Go",
+            "Kubernetes",
+            "Terraform",
+            "OpenTelemetry",
+            "Prometheus",
+            "PostgreSQL",
+            "Temporal"
+          ],
+          "evidence": [
+            "research-input-1 reports an article arguing that failover must be exercised frequently for reliable operation, receiving 321 points and 83 comments.",
+            "The unusually high engagement is a strong demand signal around operational resilience.",
+            "The product scope is an inference that converts a reliability practice into continuous, measurable software."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "managed resilience service",
+            "compliance package"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 10,
+            "effort": 8
+          },
+          "risks": [
+            "Failure injection can cause production disruption if isolation is inadequate.",
+            "Integrations with infrastructure providers may be expensive to maintain.",
+            "Customers may resist exercises that expose operational weaknesses."
+          ],
+          "tags": [
+            "sre",
+            "disaster-recovery",
+            "chaos-engineering",
+            "business-continuity",
+            "observability"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a sandbox prototype that rehearses database, queue, and traffic failover while producing recovery-objective evidence."
+        },
+        {
+          "id": "pq-migration-inventory",
+          "title": "Post-Quantum Migration Inventory and Crypto Agility Planner",
+          "problem": "Organizations lack a reliable inventory of cryptographic usage, embedded algorithms, certificate dependencies, and data that must remain confidential for many years.",
+          "solution": "Discover cryptographic dependencies across code, infrastructure, certificates, devices, and stored data, then generate a prioritized migration plan with algorithm replacement and compatibility tracking.",
+          "technical_approach": "Use static analysis, binary inspection, certificate parsing, network telemetry, dependency graphs, data-retention metadata, and policy rules. Track hybrid transition states and produce machine-readable remediation plans.",
+          "stack": [
+            "Go",
+            "Rust",
+            "Tree-sitter",
+            "eBPF",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "Kubernetes"
+          ],
+          "evidence": [
+            "research-input-1 reports a post-quantum encryption adoption item with 129 points and 48 comments.",
+            "The engagement signals active concern about migration rather than only long-term theoretical risk.",
+            "The need for inventory and transition management is an inference from the adoption problem implied by the research item."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "assessment fee",
+            "professional services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Cryptographic discovery may miss proprietary or embedded implementations.",
+            "Standards and migration guidance may change.",
+            "Customers may struggle to assign ownership for legacy systems."
+          ],
+          "tags": [
+            "post-quantum",
+            "cryptographic-agility",
+            "asset-inventory",
+            "compliance",
+            "security-architecture"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a scanner for certificates, source dependencies, and network handshakes, then validate inventory completeness with organizations operating mixed legacy infrastructure."
+        }
+      ]
+    },
+    {
+      "industry": "Developer tools and software operations",
+      "ideas": [
+        {
+          "id": "self-hosted-dev-factory",
+          "title": "Self-Hosted Software Delivery Factory",
+          "problem": "Small engineering teams want automated software delivery while retaining control over source code, build infrastructure, credentials, and deployment data.",
+          "solution": "Offer a self-hosted control plane that turns repository changes into reviewed, reproducible, testable, and deployable software workflows with explicit human checkpoints.",
+          "technical_approach": "Compose isolated build runners, repository analysis, environment promotion, policy checks, artifact signing, ephemeral preview environments, rollback orchestration, and local model or rule-based assistance without requiring external data transfer.",
+          "stack": [
+            "Go",
+            "Nix",
+            "Docker",
+            "Kubernetes",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "WebAssembly"
+          ],
+          "evidence": [
+            "research-input-1 reports a self-hosted software development factory with 57 points and 33 comments.",
+            "The engagement indicates interest in integrated development automation with operational control.",
+            "The privacy-preserving deployment model is an inference from the self-hosted emphasis."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "open-core subscription",
+            "enterprise support",
+            "self-hosted license"
           ],
           "scores": {
             "novelty": 8,
             "feasibility": 7,
             "impact": 8,
-            "effort": 7
+            "effort": 9
           },
           "risks": [
-            "Data collection may vary across agent runtimes.",
-            "Sensitive source code and prompts require strong privacy controls.",
-            "Graph views may be attractive but insufficient without actionable controls."
+            "The product could become too broad to operate reliably.",
+            "Build isolation and secret handling require strong security engineering.",
+            "Open-core conversion may be difficult if the self-hosted version is sufficiently capable."
           ],
           "tags": [
-            "agent-observability",
-            "developer-productivity",
-            "workflows",
-            "graph-analytics"
+            "developer-platform",
+            "self-hosting",
+            "ci-cd",
+            "software-supply-chain",
+            "automation"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Build an event schema and local collector for concurrent sessions, then demonstrate dependency tracing and duplicate-work detection."
+          "next_action": "Define a narrow initial workflow covering repository analysis, reproducible builds, signed artifacts, and staged deployment for one containerized application class."
         },
         {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads",
-          "problem": "Agent-generated code and tools may access credentials, networks, data stores, or host resources without adequate visibility or containment.",
-          "solution": "Offer a programmable execution gateway that launches every workload inside a disposable sandbox with explicit network, filesystem, identity, and spending policies.",
-          "technical_approach": "Use microVM or hardened container isolation, short-lived credentials, egress allowlists, syscall monitoring, immutable snapshots, resource quotas, and policy evaluation before and during execution.",
+          "id": "legacy-mail-bridge",
+          "title": "Managed Compatibility Layer for Legacy Mail Workloads",
+          "problem": "Older business applications still depend on obsolete mail protocols and authentication patterns, while modern hosted mail systems increasingly restrict those interfaces.",
+          "solution": "Provide a secure compatibility gateway that translates legacy mail protocols into modern authenticated delivery while adding throttling, observability, tenant isolation, and migration controls.",
+          "technical_approach": "Implement protocol termination, token-based upstream authentication, per-application credentials, queue durability, rate limiting, message tracing, attachment scanning, and a staged migration mode that identifies remaining legacy clients.",
           "stack": [
-            "Rust",
-            "Firecracker-compatible microVMs",
-            "WASM policy engine",
-            "Kubernetes",
-            "eBPF",
-            "Vault-compatible secrets management",
-            "Prometheus"
-          ],
-          "evidence": [
-            "The inputs include concern about tools sending user ideas to remote systems without clear disclosure, signaling a privacy and data-exfiltration risk.",
-            "A sandbox product for safely running untrusted code received strong engagement, directly validating demand for isolated execution.",
-            "Inference: agent adoption will increase the need for a security boundary between tool autonomy and organizational systems."
-          ],
-          "sources": [
-            "research-input-1",
-            "research-input-2"
-          ],
-          "business_models": [
-            "Infrastructure SaaS",
-            "Usage-based pricing",
-            "Managed private deployment"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 7,
-            "impact": 10,
-            "effort": 8
-          },
-          "risks": [
-            "Isolation failures could create severe security incidents.",
-            "Runtime overhead may reduce user adoption.",
-            "Enterprise deployments require complex identity and network integration."
-          ],
-          "tags": [
-            "sandboxing",
-            "agent-security",
-            "data-loss-prevention",
-            "runtime-policy"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Implement a minimal gateway with disposable execution, egress controls, secret redaction, and a tamper-evident execution report."
-        }
-      ]
-    },
-    {
-      "industry": "AI infrastructure and compute optimization",
-      "ideas": [
-        {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router",
-          "problem": "Teams face rapidly changing tradeoffs among latency, quality, hardware availability, and inference cost, while manual routing produces waste and unpredictable performance.",
-          "solution": "Route each workload to the least expensive available model and compute target that satisfies a declared quality and latency objective.",
-          "technical_approach": "Collect request-level quality, latency, token, and hardware metrics; classify workloads; maintain benchmark profiles; use constrained optimization for routing; support fallback, batching, caching, and capacity reservations.",
-          "stack": [
-            "Python",
             "Go",
             "PostgreSQL",
             "Redis",
-            "Prometheus",
-            "Kubernetes",
-            "ONNX-compatible runtime adapters"
+            "SMTP",
+            "IMAP",
+            "OAuth 2.0",
+            "OpenTelemetry"
           ],
           "evidence": [
-            "A launch centered on finding the cheapest available graphics processing capacity received engagement, indicating sensitivity to infrastructure cost and availability.",
-            "Another input reported substantially higher token throughput from optimized local inference, signaling demand for performance-per-dollar improvements.",
-            "Inference: heterogeneous hardware and model choices create a persistent optimization layer for production teams."
+            "research-input-2 lists a product providing legacy mail protocol compatibility for modern hosted mail environments, indicating a concrete migration pain.",
+            "The presence of the product in a launch ranking is a market signal that compatibility remains commercially relevant.",
+            "The gateway, observability, and migration-control scope is an inference from the underlying interoperability problem."
           ],
           "sources": [
-            "research-input-1",
             "research-input-2"
           ],
           "business_models": [
-            "Usage-based pricing",
-            "Infrastructure SaaS",
-            "Savings-share pricing"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 8,
-            "impact": 9,
-            "effort": 7
-          },
-          "risks": [
-            "Quality measurement is domain-specific and difficult to automate.",
-            "Savings may fluctuate with hardware supply and workload mix.",
-            "Routing errors can create customer-visible quality degradation."
-          ],
-          "tags": [
-            "inference-optimization",
-            "cloud-costs",
-            "model-routing",
-            "capacity-management"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Create a benchmark harness comparing routing policies across latency, cost, throughput, and task-quality constraints."
-        }
-      ]
-    },
-    {
-      "industry": "Cybersecurity and digital commerce",
-      "ideas": [
-        {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor",
-          "problem": "Malicious browser scripts can capture payment data through techniques that evade server-side monitoring and traditional periodic audits.",
-          "solution": "Continuously monitor checkout-page behavior, detect unauthorized script and network changes, and provide evidence suitable for incident response and compliance review.",
-          "technical_approach": "Deploy a lightweight browser-side sensor, maintain a signed asset inventory, compare script behavior against approved baselines, inspect outbound requests, detect suspicious browser APIs, and correlate changes with deployment events.",
-          "stack": [
-            "TypeScript",
-            "WebAssembly",
-            "Go",
-            "ClickHouse",
-            "Kafka",
-            "OpenTelemetry",
-            "Signed policy manifests"
-          ],
-          "evidence": [
-            "The inputs report payment-card skimming through browser communication mechanisms on popular shopping sites, a direct signal of an active attack surface.",
-            "High engagement with the report indicates broad concern about client-side payment security.",
-            "Inference: continuous behavioral monitoring is more useful than occasional source review because malicious code can be introduced through dependencies or compromised deployment paths."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "B2B SaaS",
-            "Per-domain pricing",
-            "Managed security service"
-          ],
-          "scores": {
-            "novelty": 9,
-            "feasibility": 7,
-            "impact": 10,
-            "effort": 8
-          },
-          "risks": [
-            "Browser instrumentation must avoid harming checkout performance.",
-            "Detection requires careful handling of legitimate third-party services.",
-            "Security customers may demand independently validated detection accuracy."
-          ],
-          "tags": [
-            "web-security",
-            "payment-security",
-            "supply-chain-security",
-            "client-side-monitoring"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Develop a sensor that inventories scripts and outbound requests, then validate detection against controlled benign and malicious behavior patterns."
-        }
-      ]
-    },
-    {
-      "industry": "Legal, housing, and regulated services",
-      "ideas": [
-        {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard",
-          "problem": "Automated assistants can provide incorrect or unauthorized guidance in housing, financial, legal, and other regulated interactions, creating direct harm and liability.",
-          "solution": "Insert a verification and escalation layer before an automated response reaches a user, checking policy, jurisdiction, confidence, source provenance, and required human approval.",
-          "technical_approach": "Represent rules as versioned policies, classify request risk, retrieve approved guidance, detect contradictory claims, require structured citations internally, log approvals, and route ambiguous cases to qualified reviewers.",
-          "stack": [
-            "TypeScript",
-            "Python",
-            "PostgreSQL",
-            "Policy-as-code engine",
-            "Document retrieval",
-            "Audit log storage",
-            "Workflow queue"
-          ],
-          "evidence": [
-            "The inputs describe a harmful housing outcome caused by incorrect automated guidance, providing a direct failure signal for high-stakes assistant use.",
-            "The inputs also highlight false computer-checked proofs, signaling that automated confidence and verification can be misleading without independent validation.",
-            "Inference: regulated deployments need response governance and escalation, not merely better language generation."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "B2B SaaS",
-            "Per-case pricing",
-            "Compliance services"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 7,
-            "impact": 10,
-            "effort": 8
-          },
-          "risks": [
-            "Legal interpretation varies by jurisdiction.",
-            "Human review requirements may limit automation economics.",
-            "Customers may treat the guard as a substitute for professional advice."
-          ],
-          "tags": [
-            "regulated-workflows",
-            "human-in-the-loop",
-            "auditability",
-            "risk-controls"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Select one narrow regulated workflow and implement policy versioning, risk classification, approved-response retrieval, and mandatory escalation."
-        }
-      ]
-    },
-    {
-      "industry": "Education and creative software",
-      "ideas": [
-        {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts",
-          "problem": "Text and video explanations often fail to give learners intuitive feedback when concepts depend on manipulation, spatial reasoning, sound, or system behavior.",
-          "solution": "Provide interactive simulations where learners manipulate variables directly and receive immediate visual, auditory, and constraint-based feedback.",
-          "technical_approach": "Build a deterministic simulation engine, expose parameterized objects, capture action traces, generate adaptive exercises from error patterns, and provide instructor analytics without requiring generative content as the core value.",
-          "stack": [
-            "TypeScript",
-            "WebGL",
-            "Web Audio",
-            "Rust or C++ simulation modules",
-            "IndexedDB",
-            "PostgreSQL",
-            "LMS-compatible APIs"
-          ],
-          "evidence": [
-            "An interactive mathematics product based on learning by feel received strong engagement, signaling demand for tactile and visual learning interfaces.",
-            "A hardware-oriented audio project shows continued interest in hands-on experimentation and accessible technical creation.",
-            "Inference: interactive feedback loops can create defensible educational value where passive explanation is insufficient."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "Subscription",
-            "Institutional licensing",
-            "Paid course packs"
+            "per-mailbox subscription",
+            "managed gateway",
+            "enterprise support"
           ],
           "scores": {
             "novelty": 7,
-            "feasibility": 8,
+            "feasibility": 9,
             "impact": 8,
             "effort": 6
           },
           "risks": [
-            "Simulation quality must be validated by educators.",
-            "Content expansion can become labor-intensive.",
-            "Learning outcomes may vary across age groups and prior knowledge."
+            "Protocol edge cases can create delivery failures.",
+            "Mail security and abuse prevention require continuous monitoring.",
+            "The addressable market may shrink as customers modernize."
           ],
           "tags": [
-            "education",
-            "interactive-simulation",
-            "technical-learning",
-            "adaptive-feedback"
+            "email-infrastructure",
+            "legacy-modernization",
+            "protocol-translation",
+            "identity",
+            "migration"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Validate demand with organizations that operate line-of-business applications unable to adopt modern mail authentication."
+        }
+      ]
+    },
+    {
+      "industry": "Knowledge work and enterprise data",
+      "ideas": [
+        {
+          "id": "agent-work-ledger",
+          "title": "Auditable Ledger for Agent-Assisted Work",
+          "problem": "Teams using automated assistants struggle to preserve the decisions, source data, intermediate outputs, approvals, and resulting changes behind a work product.",
+          "solution": "Create a structured ledger that records inputs, transformations, tool calls, approvals, revisions, and final artifacts so work can be reviewed, reproduced, and governed.",
+          "technical_approach": "Use event sourcing, content-addressed storage, schema-aware connectors, provenance graphs, role-based access, redaction, retention policies, and exportable audit packages. Support both human and automated actors.",
+          "stack": [
+            "TypeScript",
+            "PostgreSQL",
+            " object storage",
+            "GraphQL",
+            "OpenTelemetry",
+            "Apache Arrow"
+          ],
+          "evidence": [
+            "research-input-2 lists a product described as a ledger for people and their automated assistants, indicating demand for shared operational context.",
+            "Other input items show growing interest in autonomous software, sensitive actions, and self-hosted workflows.",
+            "The cross-system audit and reproducibility layer is an inference from these combined signals."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "usage-based storage",
+            "governance package"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Data retention can increase privacy and compliance exposure.",
+            "Connector coverage may determine product usefulness.",
+            "Users may perceive logging as surveillance unless controls are transparent."
+          ],
+          "tags": [
+            "provenance",
+            "audit-log",
+            "enterprise-data",
+            "workflow-governance",
+            "reproducibility"
           ],
           "status": "new",
           "confidence": "medium",
-          "next_action": "Prototype one concept with manipulable variables, measurable learner errors, and a compact instructor progress dashboard."
+          "next_action": "Prototype a ledger for one document workflow and demonstrate replay, approval verification, and source-to-output provenance."
+        }
+      ]
+    },
+    {
+      "industry": "Scientific and environmental technology",
+      "ideas": [
+        {
+          "id": "extreme-environment-bioprocess-planner",
+          "title": "Bioprocess Planning Software for Extreme Environments",
+          "problem": "Research teams exploring biological production outside conventional environments need to compare growth conditions, metabolic outputs, resource constraints, and mission-level tradeoffs across experiments.",
+          "solution": "Provide a planning and experiment-management system that models environmental stressors, tracks biological responses, and ranks candidate protocols for constrained production scenarios.",
+          "technical_approach": "Combine structured experimental data, mechanistic models, Bayesian optimization, batch tracking, simulation of resource budgets, and reproducible protocol versioning. Keep recommendations decision-support oriented rather than autonomous.",
+          "stack": [
+            "Python",
+            "Jupyter",
+            "PostgreSQL",
+            "Apache Arrow",
+            "Bayesian optimization libraries",
+            "Docker"
+          ],
+          "evidence": [
+            "research-input-1 reports that a photosynthetic microorganism can adapt to simulated extraterrestrial conditions and alter lipid metabolism, receiving 59 points and 16 comments.",
+            "The finding signals a potential need for software that organizes and optimizes experiments under unusual environmental constraints.",
+            "Commercial potential is an inference and requires validation with research organizations and industrial biotechnology teams."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "research-team subscription",
+            "contract analytics",
+            "enterprise license"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 7,
+            "effort": 8
+          },
+          "risks": [
+            "The market may be small and grant-dependent.",
+            "Biological models may not generalize across strains or facilities.",
+            "Recommendations require experimental validation and careful scientific governance."
+          ],
+          "tags": [
+            "biotech",
+            "experiment-management",
+            "optimization",
+            "space-technology",
+            "environmental-modeling"
+          ],
+          "status": "new",
+          "confidence": "low",
+          "next_action": "Interview laboratories working with constrained or extreme environments and identify one repeatable planning workflow with measurable time savings."
         }
       ]
     }
   ],
   "ideas_by_business_model": [
     {
-      "business_model": "B2B SaaS",
+      "business_model": "enterprise subscription",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
+          "id": "agent-action-gate",
+          "title": "Policy Gateway for Sensitive Agent Actions"
         },
         {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger"
+          "id": "failover-rehearsal-control",
+          "title": "Continuous Failover Rehearsal and Readiness Control"
         },
         {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor"
+          "id": "pq-migration-inventory",
+          "title": "Post-Quantum Migration Inventory and Crypto Agility Planner"
         },
         {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard"
+          "id": "agent-work-ledger",
+          "title": "Auditable Ledger for Agent-Assisted Work"
         }
       ]
     },
     {
-      "business_model": "Usage-based pricing",
+      "business_model": "usage-based API",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
+          "id": "agent-action-gate",
+          "title": "Policy Gateway for Sensitive Agent Actions"
         },
         {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
+          "id": "agent-work-ledger",
+          "title": "Auditable Ledger for Agent-Assisted Work"
+        }
+      ]
+    },
+    {
+      "business_model": "on-premises or self-hosted license",
+      "ideas": [
+        {
+          "id": "agent-action-gate",
+          "title": "Policy Gateway for Sensitive Agent Actions"
         },
         {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads"
-        }
-      ]
-    },
-    {
-      "business_model": "Enterprise license",
-      "ideas": [
-        {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
+          "id": "self-hosted-dev-factory",
+          "title": "Self-Hosted Software Delivery Factory"
         },
         {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger"
+          "id": "model-supply-chain-inspector",
+          "title": "Weight and Artifact Integrity Scanner for AI Models"
         }
       ]
     },
     {
-      "business_model": "Managed private deployment",
+      "business_model": "managed service",
       "ideas": [
         {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads"
+          "id": "failover-rehearsal-control",
+          "title": "Continuous Failover Rehearsal and Readiness Control"
+        },
+        {
+          "id": "legacy-mail-bridge",
+          "title": "Managed Compatibility Layer for Legacy Mail Workloads"
+        },
+        {
+          "id": "pq-migration-inventory",
+          "title": "Post-Quantum Migration Inventory and Crypto Agility Planner"
         }
       ]
     },
     {
-      "business_model": "Infrastructure SaaS",
+      "business_model": "professional services and assessment",
       "ideas": [
         {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
+          "id": "model-supply-chain-inspector",
+          "title": "Weight and Artifact Integrity Scanner for AI Models"
+        },
+        {
+          "id": "pq-migration-inventory",
+          "title": "Post-Quantum Migration Inventory and Crypto Agility Planner"
+        },
+        {
+          "id": "extreme-environment-bioprocess-planner",
+          "title": "Bioprocess Planning Software for Extreme Environments"
         }
       ]
     },
     {
-      "business_model": "Savings-share pricing",
+      "business_model": "open-core subscription",
       "ideas": [
         {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
+          "id": "self-hosted-dev-factory",
+          "title": "Self-Hosted Software Delivery Factory"
         }
       ]
     },
     {
-      "business_model": "Managed security service",
+      "business_model": "per-user or per-mailbox subscription",
       "ideas": [
         {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor"
-        }
-      ]
-    },
-    {
-      "business_model": "Compliance services",
-      "ideas": [
-        {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard"
-        }
-      ]
-    },
-    {
-      "business_model": "Subscription",
-      "ideas": [
-        {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts"
-        }
-      ]
-    },
-    {
-      "business_model": "Institutional licensing",
-      "ideas": [
-        {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts"
+          "id": "legacy-mail-bridge",
+          "title": "Managed Compatibility Layer for Legacy Mail Workloads"
         }
       ]
     }
