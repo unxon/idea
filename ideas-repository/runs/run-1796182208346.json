@@ -1,0 +1,411 @@
+{
+  "run_id": "run-1796182208346",
+  "timestamp": "2026-12-02T03:30:08.346Z",
+  "research_summary": "The supplied inputs indicate strong demand for infrastructure that makes software agents reliable, observable, secure, persistent, and economically efficient. Additional signals include rapid adoption of compact open models, multimodal retrieval, browser-based technical tools, private data protocols, code-driven visual generation, agent evaluation, and improved data-transfer primitives. The highest-signal opportunities are enabling layers rather than generic assistants: agent trust and authorization, evaluation and regression control, durable context, cost-aware inference, machine-readable web delivery, and technical workflow automation. Engagement levels in the inputs provide demand signals, while product launch concentration provides a market signal. These are signals and inferences rather than validated customer interviews or revenue evidence.",
+  "top_opportunities": [
+    "Agent Trust and Action Control Plane: strongest combination of explicit demand signals, high enterprise pain, and defensible security infrastructure.",
+    "Continuous Agent Regression Lab: addresses the measurable reliability gap created by rapidly changing coding and operational agents.",
+    "Inference Cost and Context Orchestrator: combines immediate economic value with technically concrete caching, routing, and data-transfer optimization.",
+    "Portable Agent Memory Fabric: benefits from repeated signals around shared context while offering a local-first privacy and interoperability angle.",
+    "Agent-Ready Content Delivery Layer: creates infrastructure for the growing need to publish information in forms that automated systems can reliably consume."
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Developer infrastructure",
+      "ideas": [
+        {
+          "id": "agent-trust-control-plane",
+          "title": "Agent Trust and Action Control Plane",
+          "problem": "Software agents increasingly access code, data, credentials, and external actions, but teams lack a unified way to define permissions, inspect intent, require approvals, and prove what happened.",
+          "solution": "Provide a policy and audit layer that evaluates every agent action against identity, resource, context, risk, and approval rules before execution.",
+          "technical_approach": "Use an action gateway with policy-as-code, short-lived capability tokens, structured tool schemas, approval workflows, immutable event logs, replayable traces, and adapters for common agent runtimes.",
+          "stack": [
+            "Rust or Go gateway",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "OPA-compatible policy engine",
+            "WebAssembly sandboxing",
+            "React administration console"
+          ],
+          "evidence": [
+            "A prominent product signal focuses on a trust layer for agents and received substantial launch engagement.",
+            "Additional signals focus on credential management, private data access, and agent-connected APIs.",
+            "The clustering of security, access, and agent infrastructure signals suggests an emerging control-plane gap."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise SaaS",
+            "usage-based API",
+            "private deployment"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Policy configuration may be difficult for smaller teams.",
+            "Gateway placement can create latency and availability concerns.",
+            "The product must avoid becoming another shallow observability dashboard."
+          ],
+          "tags": [
+            "agent-security",
+            "authorization",
+            "auditability",
+            "policy-engine",
+            "developer-infrastructure"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a proof of concept that intercepts tool calls, evaluates risk policies, requests human approval for sensitive actions, and produces an auditable replay."
+        },
+        {
+          "id": "agent-regression-lab",
+          "title": "Continuous Agent Regression Lab",
+          "problem": "Coding and operational agents can improve on one task while silently regressing on edge cases, repository conventions, security constraints, or production procedures.",
+          "solution": "Create a persistent evaluation system that converts real traces, failures, and repository tasks into versioned test suites with scorecards and release gates.",
+          "technical_approach": "Combine trace ingestion, deterministic replay, sandboxed task execution, rubric-based evaluation, property tests, mutation testing, human review queues, and statistical comparison across agent or model versions.",
+          "stack": [
+            "Python evaluation workers",
+            "PostgreSQL and object storage",
+            "Container or microVM sandboxes",
+            "OpenTelemetry traces",
+            "Queue-based orchestration",
+            "Web dashboard"
+          ],
+          "evidence": [
+            "Multiple product signals emphasize improving agent quality, finding agent errors, and measuring performance on a codebase.",
+            "A self-learning supervisor concept indicates demand for feedback loops rather than one-off generation.",
+            "A high-engagement technical discussion about developer tooling supports the importance of faster, safer code feedback."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise SaaS",
+            "usage-based evaluation",
+            "developer platform licensing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Evaluation quality depends on representative workloads.",
+            "Scoring subjective tasks may produce misleading confidence.",
+            "Sandbox execution can be expensive for large repositories."
+          ],
+          "tags": [
+            "agent-evaluation",
+            "continuous-testing",
+            "regression-detection",
+            "developer-tools",
+            "quality-engineering"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Start with repository-level coding tasks, trace replay, deterministic fixtures, and pass-fail release gates for agent changes."
+        },
+        {
+          "id": "portable-agent-memory",
+          "title": "Portable Agent Memory Fabric",
+          "problem": "Context is fragmented across coding sessions, files, chats, tools, and machines, causing repeated discovery work and inconsistent decisions.",
+          "solution": "Offer a local-first, permission-aware memory fabric that stores durable facts, decisions, artifacts, and task state in portable formats accessible by multiple agents.",
+          "technical_approach": "Use an append-only event model, content-addressed storage, hybrid lexical and vector retrieval, provenance links, scope-aware permissions, conflict resolution, encryption, and protocol adapters.",
+          "stack": [
+            "Go or Rust local service",
+            "SQLite for local state",
+            "PostgreSQL synchronization service",
+            "Object storage",
+            "Embedding and reranking services",
+            "End-to-end encryption"
+          ],
+          "evidence": [
+            "Several product signals target shared memory for coding agents, files, and conversations.",
+            "Private data protocol activity suggests demand for user-controlled data boundaries.",
+            "The repeated appearance of memory and knowledge products indicates an unresolved continuity problem."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "freemium developer tool",
+            "team SaaS",
+            "enterprise private deployment"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Memory pollution can reduce trust in retrieved context.",
+            "Synchronization and deletion semantics are complex.",
+            "Sensitive data may persist beyond user expectations."
+          ],
+          "tags": [
+            "agent-memory",
+            "local-first",
+            "provenance",
+            "knowledge-systems",
+            "developer-productivity"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement a local daemon with explicit memory scopes, provenance-linked retrieval, export and deletion controls, and adapters for two agent clients."
+        },
+        {
+          "id": "inference-cost-orchestrator",
+          "title": "Inference Cost and Context Orchestrator",
+          "problem": "Agent workloads waste money through repeated context transmission, poor model selection, idle sessions, and inefficient handling of large or multipart data.",
+          "solution": "Route each task through a cost-aware execution layer that optimizes context reuse, model selection, batching, caching, latency, and fallback behavior while preserving quality targets.",
+          "technical_approach": "Build a gateway with prompt-prefix caching, workload classification, token and latency budgets, model routing, semantic cache invalidation, batch scheduling, partial object reads, and quality-based fallback policies.",
+          "stack": [
+            "Go gateway",
+            "Redis or compatible cache",
+            "PostgreSQL metrics store",
+            "Object storage APIs",
+            "OpenTelemetry",
+            "Policy and routing service"
+          ],
+          "evidence": [
+            "A technical input discusses materially different prompt-cache durations and the cost of pauses.",
+            "Another input highlights reading portions of uploads while transfers are still progressing.",
+            "The combination signals a practical need to optimize both inference context and data movement."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "usage-based infrastructure",
+            "enterprise SaaS",
+            "savings-share pricing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Savings depend on workload distribution and provider behavior.",
+            "Aggressive caching may create stale or privacy-sensitive results.",
+            "Routing quality must be measured beyond latency and price."
+          ],
+          "tags": [
+            "inference-optimization",
+            "prompt-caching",
+            "cost-control",
+            "model-routing",
+            "data-transfer"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Measure token, latency, and quality savings for repeated agent tasks using cache-aware routing and configurable budget policies."
+        }
+      ]
+    },
+    {
+      "industry": "Knowledge delivery and digital commerce",
+      "ideas": [
+        {
+          "id": "agent-ready-content-delivery",
+          "title": "Agent-Ready Content Delivery Layer",
+          "problem": "Organizations publish information for human browsers but lack reliable machine-readable representations, freshness controls, access rules, and visibility into how agents consume that information.",
+          "solution": "Provide structured content endpoints, agent-specific representations, freshness metadata, citation-ready fragments, access controls, and analytics for automated consumption.",
+          "technical_approach": "Transform existing content into typed schemas, generate compact representations, expose signed feeds and APIs, maintain change histories, support selective disclosure, and measure agent requests separately from human traffic.",
+          "stack": [
+            "TypeScript service",
+            "PostgreSQL",
+            "Object storage",
+            "Schema registry",
+            "Signed URLs or tokens",
+            "Edge caching and analytics pipeline"
+          ],
+          "evidence": [
+            "A product signal explicitly targets serving machine-readable content to agents and received meaningful engagement.",
+            "Other signals emphasize agent data marketplaces, web data credits, and API infrastructure.",
+            "The combination suggests a growing separation between human-oriented publishing and agent-oriented retrieval."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "SaaS subscription",
+            "API usage pricing",
+            "enterprise content infrastructure"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 9,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "Content owners may not see immediate monetization.",
+            "Automated access can increase operational and licensing complexity.",
+            "Poor schemas would reduce the product to another content conversion tool."
+          ],
+          "tags": [
+            "agent-web",
+            "structured-content",
+            "content-operations",
+            "data-access",
+            "analytics"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create an adapter for documentation repositories that emits versioned structured pages, change feeds, access policies, and agent traffic metrics."
+        }
+      ]
+    },
+    {
+      "industry": "Scientific and biomedical research",
+      "ideas": [
+        {
+          "id": "cell-experiment-planner",
+          "title": "Cell Experiment Planning and Evidence Workspace",
+          "problem": "Biomedical teams must connect heterogeneous experimental observations, predicted cell responses, candidate interventions, and reproducible evidence without losing provenance or overclaiming model confidence.",
+          "solution": "Offer a research workspace that links datasets, experimental conditions, model predictions, uncertainty, and proposed validation steps into reviewable experiment plans.",
+          "technical_approach": "Use typed biomedical entities, graph-based provenance, model-serving endpoints, uncertainty calibration, protocol templates, versioned datasets, and human approval gates before recommendations become plans.",
+          "stack": [
+            "Python scientific services",
+            "PostgreSQL plus graph extension",
+            "Object storage",
+            "Workflow orchestration",
+            "Model registry",
+            "Interactive review interface"
+          ],
+          "evidence": [
+            "A research signal describes models predicting cell responses to accelerate cancer research.",
+            "Another signal describes identifying disease-linked bacteria with assistance from large-scale participant activity.",
+            "Together these indicate demand for software that connects computational predictions with validation and collaborative evidence review."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "research institution licensing",
+            "enterprise SaaS",
+            "contract workflow implementation"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 9
+          },
+          "risks": [
+            "Scientific validation cycles are long.",
+            "Incorrect predictions could cause costly research decisions.",
+            "Data governance and domain-specific compliance requirements are substantial."
+          ],
+          "tags": [
+            "biomedical-research",
+            "experiment-planning",
+            "provenance",
+            "uncertainty",
+            "scientific-workflows"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Prototype a narrow workflow for comparing predicted cell responses with historical experiments and generating evidence-linked validation plans."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "enterprise SaaS",
+      "ideas": [
+        {
+          "id": "agent-trust-control-plane",
+          "title": "Agent Trust and Action Control Plane"
+        },
+        {
+          "id": "agent-regression-lab",
+          "title": "Continuous Agent Regression Lab"
+        },
+        {
+          "id": "portable-agent-memory",
+          "title": "Portable Agent Memory Fabric"
+        },
+        {
+          "id": "agent-ready-content-delivery",
+          "title": "Agent-Ready Content Delivery Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based infrastructure",
+      "ideas": [
+        {
+          "id": "inference-cost-orchestrator",
+          "title": "Inference Cost and Context Orchestrator"
+        },
+        {
+          "id": "agent-trust-control-plane",
+          "title": "Agent Trust and Action Control Plane"
+        },
+        {
+          "id": "agent-regression-lab",
+          "title": "Continuous Agent Regression Lab"
+        }
+      ]
+    },
+    {
+      "business_model": "private deployment",
+      "ideas": [
+        {
+          "id": "agent-trust-control-plane",
+          "title": "Agent Trust and Action Control Plane"
+        },
+        {
+          "id": "portable-agent-memory",
+          "title": "Portable Agent Memory Fabric"
+        }
+      ]
+    },
+    {
+      "business_model": "research institution licensing",
+      "ideas": [
+        {
+          "id": "cell-experiment-planner",
+          "title": "Cell Experiment Planning and Evidence Workspace"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based API",
+      "ideas": [
+        {
+          "id": "agent-trust-control-plane",
+          "title": "Agent Trust and Action Control Plane"
+        },
+        {
+          "id": "agent-ready-content-delivery",
+          "title": "Agent-Ready Content Delivery Layer"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Which agent actions do engineering and operations teams require approval for, and what audit evidence is mandatory?",
+    "What recurring agent failures cause the highest cost or risk in production software workflows?",
+    "How much inference spend is attributable to repeated context, idle sessions, poor routing, or unnecessary full-object transfers?",
+    "Which memory objects do developers trust across sessions, and what provenance or deletion controls are required?",
+    "What content formats and access policies do organizations need for reliable machine-readable delivery?",
+    "Which biomedical experiment-planning workflows have sufficient structured data for a paid pilot?",
+    "What deployment, compliance, and data-residency requirements determine adoption of private agent infrastructure?"
+  ],
+  "blocked_sources": []
+}
