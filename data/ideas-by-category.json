@@ -1,42 +1,94 @@
 {
-  "run_id": "run-1796182208346",
-  "timestamp": "2026-12-02T03:30:08.346Z",
+  "run_id": "run-1796268607039",
+  "timestamp": "2026-12-03T03:30:07.039Z",
   "counts": {
-    "industries": 3,
+    "industries": 4,
     "business_models": 5,
-    "total_ideas": 6
+    "total_ideas": 7
   },
   "ideas_by_industry": [
     {
-      "industry": "Developer infrastructure",
+      "industry": "Cybersecurity and compliance",
       "ideas": [
         {
-          "id": "agent-trust-control-plane",
-          "title": "Agent Trust and Action Control Plane",
-          "problem": "Software agents increasingly access code, data, credentials, and external actions, but teams lack a unified way to define permissions, inspect intent, require approvals, and prove what happened.",
-          "solution": "Provide a policy and audit layer that evaluates every agent action against identity, resource, context, risk, and approval rules before execution.",
-          "technical_approach": "Use an action gateway with policy-as-code, short-lived capability tokens, structured tool schemas, approval workflows, immutable event logs, replayable traces, and adapters for common agent runtimes.",
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane",
+          "problem": "Organizations cannot reliably inventory cryptographic dependencies, identify vulnerable communication paths, prioritize replacements, or prove migration progress across heterogeneous systems.",
+          "solution": "A continuously updated control plane that discovers cryptographic usage, maps dependencies, ranks migration urgency, validates hybrid deployments, and produces evidence packages for security and compliance reviews.",
+          "technical_approach": "Use endpoint and network telemetry, software-bill-of-materials analysis, certificate and key inspection, protocol fingerprinting, dependency graphs, policy-as-code, staged cryptographic upgrades, and automated conformance tests. Support hybrid cryptography during transition and maintain immutable migration history.",
           "stack": [
-            "Rust or Go gateway",
+            "Rust or Go services",
             "PostgreSQL",
+            "Graph database",
+            "eBPF telemetry",
             "OpenTelemetry",
-            "OPA-compatible policy engine",
-            "WebAssembly sandboxing",
-            "React administration console"
+            "Kubernetes operators",
+            "Policy-as-code engine",
+            "WebAssembly test runners"
           ],
           "evidence": [
-            "A prominent product signal focuses on a trust layer for agents and received substantial launch engagement.",
-            "Additional signals focus on credential management, private data access, and agent-connected APIs.",
-            "The clustering of security, access, and agent infrastructure signals suggests an emerging control-plane gap."
+            "A post-quantum security advisory received more than 1,700 points and nearly 900 comments, indicating unusually strong technical attention.",
+            "Several additional technical discussions focused on post-quantum transport and secure remote access, suggesting implementation uncertainty and migration demand.",
+            "The need for immediate transition implies that inventory, prioritization, and proof of remediation are practical gaps rather than purely research concerns."
           ],
           "sources": [
-            "research-input-1",
+            "research-input-1"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "compliance reporting add-on",
+            "professional services"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 8
+          },
+          "risks": [
+            "Standards and migration guidance may continue changing.",
+            "Deep integrations with legacy infrastructure can lengthen deployments.",
+            "Customers may defer action until procurement or regulatory deadlines become concrete."
+          ],
+          "tags": [
+            "post-quantum",
+            "cryptography",
+            "asset-inventory",
+            "compliance",
+            "security-operations"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Interview security architects about cryptographic inventory workflows and build a read-only scanner covering certificates, SSH usage, libraries, and network protocols."
+        },
+        {
+          "id": "agent-secret-broker",
+          "title": "Secretless Execution Broker for Software Agents",
+          "problem": "Autonomous coding and workflow agents need access to internal systems, but exposing long-lived credentials creates excessive blast radius, weak attribution, and difficult revocation.",
+          "solution": "A broker that grants narrowly scoped, short-lived capabilities to agents without revealing underlying secrets, while recording intent, approvals, tool calls, and resulting changes.",
+          "technical_approach": "Implement signed capability tokens, just-in-time secret retrieval, workload identity, per-tool policy enforcement, isolated execution sandboxes, approval gates for sensitive actions, tamper-evident audit logs, and automatic credential rotation. Provide adapters for databases, repositories, cloud APIs, and internal services.",
+          "stack": [
+            "Go or Rust",
+            "OIDC-compatible identity",
+            "HashiCorp Vault-compatible secret interface",
+            "OPA-compatible policy engine",
+            "gRPC",
+            "PostgreSQL",
+            "Append-only audit storage",
+            "Container isolation"
+          ],
+          "evidence": [
+            "A prominent product launch described allowing agents to use API keys without seeing them, indicating clear awareness of credential exposure as a product problem.",
+            "Another launch focused on access control for fleets of coding agents, showing demand for centralized governance as agent counts increase.",
+            "The input contains repeated launches involving agents operating across development and business workflows, making identity and authorization a cross-cutting infrastructure need."
+          ],
+          "sources": [
             "research-input-2"
           ],
           "business_models": [
-            "enterprise SaaS",
-            "usage-based API",
-            "private deployment"
+            "per-agent subscription",
+            "usage-based security platform",
+            "enterprise license"
           ],
           "scores": {
             "novelty": 8,
@@ -45,48 +97,54 @@
             "effort": 7
           },
           "risks": [
-            "Policy configuration may be difficult for smaller teams.",
-            "Gateway placement can create latency and availability concerns.",
-            "The product must avoid becoming another shallow observability dashboard."
+            "Incorrect policy decisions could interrupt production workflows.",
+            "Agent behavior is difficult to predict and may generate noisy audit records.",
+            "Incumbent identity and secret-management tools may expand into this category."
           ],
           "tags": [
             "agent-security",
-            "authorization",
+            "secrets-management",
+            "capability-security",
             "auditability",
-            "policy-engine",
-            "developer-infrastructure"
+            "zero-trust"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Build a proof of concept that intercepts tool calls, evaluates risk policies, requests human approval for sensitive actions, and produces an auditable replay."
-        },
+          "next_action": "Build a minimal broker for three high-risk actions: repository write, production deployment, and customer-data query, with mandatory approval and replayable audit trails."
+        }
+      ]
+    },
+    {
+      "industry": "Developer infrastructure",
+      "ideas": [
         {
-          "id": "agent-regression-lab",
-          "title": "Continuous Agent Regression Lab",
-          "problem": "Coding and operational agents can improve on one task while silently regressing on edge cases, repository conventions, security constraints, or production procedures.",
-          "solution": "Create a persistent evaluation system that converts real traces, failures, and repository tasks into versioned test suites with scorecards and release gates.",
-          "technical_approach": "Combine trace ingestion, deterministic replay, sandboxed task execution, rubric-based evaluation, property tests, mutation testing, human review queues, and statistical comparison across agent or model versions.",
+          "id": "agent-fleet-release-gate",
+          "title": "Agent Fleet Release Gate",
+          "problem": "Teams using multiple coding agents lack reliable methods to compare generated changes, enforce repository policies, detect unsafe behavior, and determine whether an agent-produced change is ready to ship.",
+          "solution": "A release gate that evaluates agent-generated changes through reproducible builds, differential testing, security checks, policy validation, provenance tracking, and independent review workflows.",
+          "technical_approach": "Capture agent prompts, tool calls, environment versions, diffs, and test evidence. Run changes in isolated sandboxes, execute property-based and mutation tests, compare behavior against a baseline, scan dependencies, validate licensing and security policies, and generate signed provenance attestations.",
           "stack": [
-            "Python evaluation workers",
-            "PostgreSQL and object storage",
-            "Container or microVM sandboxes",
-            "OpenTelemetry traces",
-            "Queue-based orchestration",
-            "Web dashboard"
+            "Rust or Go",
+            "OCI containers",
+            "Ephemeral Kubernetes jobs",
+            "BuildKit",
+            "OpenTelemetry",
+            "Property-based testing",
+            "Software provenance attestations",
+            "PostgreSQL"
           ],
           "evidence": [
-            "Multiple product signals emphasize improving agent quality, finding agent errors, and measuring performance on a codebase.",
-            "A self-learning supervisor concept indicates demand for feedback loops rather than one-off generation.",
-            "A high-engagement technical discussion about developer tooling supports the importance of faster, safer code feedback."
+            "A product launch explicitly targeted access control for fleets of coding agents, signaling that multi-agent development is becoming an operational concern.",
+            "Other launches emphasized one agent writing code and another reviewing it, indicating demand for multi-stage verification rather than single-model generation.",
+            "A separate launch focused on running coding sessions across local and remote hosts, suggesting distributed execution and environment consistency are unresolved."
           ],
           "sources": [
-            "research-input-1",
             "research-input-2"
           ],
           "business_models": [
-            "enterprise SaaS",
-            "usage-based evaluation",
-            "developer platform licensing"
+            "per-developer subscription",
+            "enterprise developer platform",
+            "per-build usage pricing"
           ],
           "scores": {
             "novelty": 8,
@@ -95,250 +153,254 @@
             "effort": 8
           },
           "risks": [
-            "Evaluation quality depends on representative workloads.",
-            "Scoring subjective tasks may produce misleading confidence.",
-            "Sandbox execution can be expensive for large repositories."
+            "False positives can slow development and encourage bypasses.",
+            "Evaluation quality depends on representative tests and baselines.",
+            "The product must support rapidly changing agent runtimes and coding tools."
           ],
           "tags": [
-            "agent-evaluation",
-            "continuous-testing",
-            "regression-detection",
             "developer-tools",
-            "quality-engineering"
+            "software-supply-chain",
+            "agent-governance",
+            "testing",
+            "provenance"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Start with repository-level coding tasks, trace replay, deterministic fixtures, and pass-fail release gates for agent changes."
+          "next_action": "Prototype a repository integration that records agent activity and blocks merges unless reproducible tests, dependency checks, and policy assertions pass."
         },
         {
-          "id": "portable-agent-memory",
-          "title": "Portable Agent Memory Fabric",
-          "problem": "Context is fragmented across coding sessions, files, chats, tools, and machines, causing repeated discovery work and inconsistent decisions.",
-          "solution": "Offer a local-first, permission-aware memory fabric that stores durable facts, decisions, artifacts, and task state in portable formats accessible by multiple agents.",
-          "technical_approach": "Use an append-only event model, content-addressed storage, hybrid lexical and vector retrieval, provenance links, scope-aware permissions, conflict resolution, encryption, and protocol adapters.",
+          "id": "subminute-build-orchestrator",
+          "title": "Subminute Build Orchestrator for Monorepos",
+          "problem": "Large repositories lose engineering time to slow feedback, inefficient dependency scheduling, cache misses, and expensive infrastructure overprovisioning.",
+          "solution": "A build orchestration layer that learns dependency structure, predicts changed execution paths, manages distributed caches, and provides a hard latency budget for developer feedback.",
+          "technical_approach": "Combine content-addressed artifacts, remote execution, dependency graph analysis, speculative test selection, cache-quality telemetry, workload-aware scheduling, and automatic regression detection. Preserve correctness with periodic full validation and cache invalidation proofs.",
           "stack": [
-            "Go or Rust local service",
-            "SQLite for local state",
-            "PostgreSQL synchronization service",
-            "Object storage",
-            "Embedding and reranking services",
-            "End-to-end encryption"
+            "Rust",
+            "Content-addressed object storage",
+            "Remote execution API",
+            "SQLite or PostgreSQL metadata",
+            "Kubernetes",
+            "Prometheus",
+            "DAG scheduler"
           ],
           "evidence": [
-            "Several product signals target shared memory for coding agents, files, and conversations.",
-            "Private data protocol activity suggests demand for user-controlled data boundaries.",
-            "The repeated appearance of memory and knowledge products indicates an unresolved continuity problem."
+            "A technical article about subminute continuous integration received more than 100 points and dozens of comments, signaling interest in materially faster feedback loops.",
+            "The input also includes strong activity around programming languages, compilers, and runtime performance, supporting a broader developer-infrastructure appetite for efficiency.",
+            "Repeated coding-agent launches increase the likely volume of generated changes and therefore the cost of slow validation."
           ],
           "sources": [
             "research-input-1",
             "research-input-2"
           ],
           "business_models": [
-            "freemium developer tool",
-            "team SaaS",
-            "enterprise private deployment"
+            "usage-based build minutes",
+            "enterprise infrastructure license",
+            "managed optimization service"
           ],
           "scores": {
             "novelty": 7,
             "feasibility": 8,
             "impact": 8,
-            "effort": 7
+            "effort": 8
           },
           "risks": [
-            "Memory pollution can reduce trust in retrieved context.",
-            "Synchronization and deletion semantics are complex.",
-            "Sensitive data may persist beyond user expectations."
+            "Build correctness is difficult when selecting only affected tests.",
+            "Remote execution can create data residency and security concerns.",
+            "Customers may already have partial caching solutions that are difficult to replace."
           ],
           "tags": [
-            "agent-memory",
-            "local-first",
-            "provenance",
-            "knowledge-systems",
+            "continuous-integration",
+            "monorepo",
+            "remote-execution",
+            "build-cache",
             "developer-productivity"
           ],
           "status": "new",
-          "confidence": "high",
-          "next_action": "Implement a local daemon with explicit memory scopes, provenance-linked retrieval, export and deletion controls, and adapters for two agent clients."
-        },
-        {
-          "id": "inference-cost-orchestrator",
-          "title": "Inference Cost and Context Orchestrator",
-          "problem": "Agent workloads waste money through repeated context transmission, poor model selection, idle sessions, and inefficient handling of large or multipart data.",
-          "solution": "Route each task through a cost-aware execution layer that optimizes context reuse, model selection, batching, caching, latency, and fallback behavior while preserving quality targets.",
-          "technical_approach": "Build a gateway with prompt-prefix caching, workload classification, token and latency budgets, model routing, semantic cache invalidation, batch scheduling, partial object reads, and quality-based fallback policies.",
-          "stack": [
-            "Go gateway",
-            "Redis or compatible cache",
-            "PostgreSQL metrics store",
-            "Object storage APIs",
-            "OpenTelemetry",
-            "Policy and routing service"
-          ],
-          "evidence": [
-            "A technical input discusses materially different prompt-cache durations and the cost of pauses.",
-            "Another input highlights reading portions of uploads while transfers are still progressing.",
-            "The combination signals a practical need to optimize both inference context and data movement."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "usage-based infrastructure",
-            "enterprise SaaS",
-            "savings-share pricing"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 8,
-            "impact": 9,
-            "effort": 7
-          },
-          "risks": [
-            "Savings depend on workload distribution and provider behavior.",
-            "Aggressive caching may create stale or privacy-sensitive results.",
-            "Routing quality must be measured beyond latency and price."
-          ],
-          "tags": [
-            "inference-optimization",
-            "prompt-caching",
-            "cost-control",
-            "model-routing",
-            "data-transfer"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Measure token, latency, and quality savings for repeated agent tasks using cache-aware routing and configurable budget policies."
+          "confidence": "medium",
+          "next_action": "Benchmark a representative monorepo and quantify latency reductions from dependency-aware test selection and cache diagnostics before building a hosted service."
         }
       ]
     },
     {
-      "industry": "Knowledge delivery and digital commerce",
+      "industry": "Enterprise operations and governance",
       "ideas": [
         {
-          "id": "agent-ready-content-delivery",
-          "title": "Agent-Ready Content Delivery Layer",
-          "problem": "Organizations publish information for human browsers but lack reliable machine-readable representations, freshness controls, access rules, and visibility into how agents consume that information.",
-          "solution": "Provide structured content endpoints, agent-specific representations, freshness metadata, citation-ready fragments, access controls, and analytics for automated consumption.",
-          "technical_approach": "Transform existing content into typed schemas, generate compact representations, expose signed feeds and APIs, maintain change histories, support selective disclosure, and measure agent requests separately from human traffic.",
+          "id": "private-agent-control-plane",
+          "title": "Private Agent Control Plane for Regulated Workflows",
+          "problem": "Organizations want agent-assisted work but cannot send sensitive conversations, documents, or voice data to uncontrolled external services or allow unreviewed actions.",
+          "solution": "A deployable control plane for private agent workflows with model routing, data-boundary enforcement, human approvals, tool permissions, retention controls, and operational evaluation.",
+          "technical_approach": "Run models and speech components inside customer-controlled network boundaries, classify data before routing, enforce tenant-specific policies, redact sensitive fields, record decisions, evaluate outputs against task-specific tests, and expose approval queues for high-impact actions.",
           "stack": [
-            "TypeScript service",
+            "Kubernetes",
+            "Private model-serving runtime",
+            "Vector database",
             "PostgreSQL",
-            "Object storage",
-            "Schema registry",
-            "Signed URLs or tokens",
-            "Edge caching and analytics pipeline"
+            "Policy-as-code",
+            "OpenTelemetry",
+            "WebRTC or SIP gateway",
+            "Object storage with envelope encryption"
           ],
           "evidence": [
-            "A product signal explicitly targets serving machine-readable content to agents and received meaningful engagement.",
-            "Other signals emphasize agent data marketplaces, web data credits, and API infrastructure.",
-            "The combination suggests a growing separation between human-oriented publishing and agent-oriented retrieval."
+            "Several launches emphasized safe workplace AI, private note-taking, and real-time speech processing inside a controlled network environment.",
+            "Product activity repeatedly connected AI with productivity, meetings, developer tools, and business workflows, indicating demand beyond experimental chat interfaces.",
+            "The combination of privacy positioning and workflow integration suggests enterprises need deployment and governance controls as much as model capability."
           ],
           "sources": [
             "research-input-2"
           ],
           "business_models": [
-            "SaaS subscription",
-            "API usage pricing",
-            "enterprise content infrastructure"
+            "enterprise annual license",
+            "private deployment fee",
+            "per-workflow usage pricing"
           ],
           "scores": {
             "novelty": 8,
-            "feasibility": 9,
-            "impact": 8,
-            "effort": 6
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 9
           },
           "risks": [
-            "Content owners may not see immediate monetization.",
-            "Automated access can increase operational and licensing complexity.",
-            "Poor schemas would reduce the product to another content conversion tool."
+            "Private deployment raises support and infrastructure costs.",
+            "Model quality may lag hosted alternatives for specialized tasks.",
+            "Regulated customers may require lengthy security reviews and procurement cycles."
           ],
           "tags": [
-            "agent-web",
-            "structured-content",
-            "content-operations",
-            "data-access",
-            "analytics"
+            "private-ai",
+            "governance",
+            "data-residency",
+            "speech-processing",
+            "enterprise-automation"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Create an adapter for documentation repositories that emits versioned structured pages, change feeds, access policies, and agent traffic metrics."
+          "next_action": "Choose one regulated workflow, such as internal meeting capture or support triage, and validate deployment, retention, and approval requirements with three design partners."
+        },
+        {
+          "id": "ai-workflow-observatory",
+          "title": "Operational Observatory for AI-Enabled Workflows",
+          "problem": "Organizations cannot determine which automated workflows are reliable, where humans intervene, how much work is actually completed, or whether automation creates hidden operational risk.",
+          "solution": "An observability and evaluation system that traces multi-step workflows, measures business outcomes, detects drift, and connects failures to prompts, tools, data, policies, and human decisions.",
+          "technical_approach": "Instrument workflow events with trace IDs, build task-level outcome schemas, sample and label executions, compare expected versus observed actions, detect policy violations, calculate intervention and rework rates, and support controlled rollouts with automatic rollback.",
+          "stack": [
+            "OpenTelemetry",
+            "Kafka",
+            "ClickHouse",
+            "PostgreSQL",
+            "Python evaluation workers",
+            "Policy engine",
+            "React dashboard",
+            "Statistical drift detection"
+          ],
+          "evidence": [
+            "The inputs show many products positioning agents as workers, teammates, assistants, and workflow builders, but provide little evidence of outcome measurement or operational accountability.",
+            "A launch focused on workflow automation where an agent builds processes while software keeps them running, implying a need to monitor reliability after creation.",
+            "A separate discussion framed AI adoption as an organizational design problem, signaling that deployment success depends on process and governance rather than model access alone."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "per-execution pricing",
+            "enterprise observability subscription",
+            "implementation and evaluation services"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Customers may lack stable definitions of successful task completion.",
+            "Outcome attribution can be difficult across human and automated steps.",
+            "Instrumentation must support many workflow engines and internal systems."
+          ],
+          "tags": [
+            "workflow-observability",
+            "evaluation",
+            "drift-detection",
+            "human-in-the-loop",
+            "automation-governance"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Define a common event schema and pilot with one workflow where completion, rework, approval time, and escalation rate can be measured objectively."
         }
       ]
     },
     {
-      "industry": "Scientific and biomedical research",
+      "industry": "Manufacturing and physical operations",
       "ideas": [
         {
-          "id": "cell-experiment-planner",
-          "title": "Cell Experiment Planning and Evidence Workspace",
-          "problem": "Biomedical teams must connect heterogeneous experimental observations, predicted cell responses, candidate interventions, and reproducible evidence without losing provenance or overclaiming model confidence.",
-          "solution": "Offer a research workspace that links datasets, experimental conditions, model predictions, uncertainty, and proposed validation steps into reviewable experiment plans.",
-          "technical_approach": "Use typed biomedical entities, graph-based provenance, model-serving endpoints, uncertainty calibration, protocol templates, versioned datasets, and human approval gates before recommendations become plans.",
+          "id": "factory-reliability-twin",
+          "title": "Factory Reliability Twin for Small and Mid-Sized Plants",
+          "problem": "Factories often depend on fragmented machine data, manual troubleshooting, and tribal knowledge, making recurring downtime difficult to diagnose and improvement efforts hard to verify.",
+          "solution": "A lightweight operational twin that combines machine telemetry, maintenance history, operator observations, and production schedules to identify failure patterns and recommend verifiable interventions.",
+          "technical_approach": "Ingest industrial protocols and edge sensor data, normalize time-series events, model asset dependencies, detect change points, correlate downtime with operating conditions, maintain a causal hypothesis log, and quantify intervention outcomes without requiring a full automation-system replacement.",
           "stack": [
-            "Python scientific services",
-            "PostgreSQL plus graph extension",
-            "Object storage",
-            "Workflow orchestration",
-            "Model registry",
-            "Interactive review interface"
+            "Industrial edge gateway",
+            "MQTT",
+            "Time-series database",
+            "Python signal processing",
+            "PostgreSQL",
+            "Graph database",
+            "Kubernetes at the edge",
+            "Web dashboard"
           ],
           "evidence": [
-            "A research signal describes models predicting cell responses to accelerate cancer research.",
-            "Another signal describes identifying disease-linked bacteria with assistance from large-scale participant activity.",
-            "Together these indicate demand for software that connects computational predictions with validation and collaborative evidence review."
+            "A factory-focused discussion described reaching smooth operation after a year of tinkering, suggesting substantial hidden cost in iterative diagnosis and process tuning.",
+            "The same signal indicates that practical operational improvement is valuable but currently dependent on prolonged manual experimentation.",
+            "The opportunity is an inference from a high-engagement operational account rather than direct evidence of a standardized buying category."
           ],
           "sources": [
             "research-input-1"
           ],
           "business_models": [
-            "research institution licensing",
-            "enterprise SaaS",
-            "contract workflow implementation"
+            "per-site subscription",
+            "hardware and software bundle",
+            "shared-savings service"
           ],
           "scores": {
             "novelty": 8,
-            "feasibility": 6,
+            "feasibility": 7,
             "impact": 9,
-            "effort": 9
+            "effort": 8
           },
           "risks": [
-            "Scientific validation cycles are long.",
-            "Incorrect predictions could cause costly research decisions.",
-            "Data governance and domain-specific compliance requirements are substantial."
+            "Industrial integrations vary widely across plants.",
+            "Recommendations that affect production require strong safety controls.",
+            "Small plants may have limited budgets or incomplete historical data."
           ],
           "tags": [
-            "biomedical-research",
-            "experiment-planning",
-            "provenance",
-            "uncertainty",
-            "scientific-workflows"
+            "manufacturing",
+            "predictive-maintenance",
+            "edge-computing",
+            "industrial-iot",
+            "reliability"
           ],
           "status": "new",
           "confidence": "medium",
-          "next_action": "Prototype a narrow workflow for comparing predicted cell responses with historical experiments and generating evidence-linked validation plans."
+          "next_action": "Select one asset class and collect four weeks of telemetry plus maintenance events to test whether failure precursors and intervention impact can be detected."
         }
       ]
     }
   ],
   "ideas_by_business_model": [
     {
-      "business_model": "enterprise SaaS",
+      "business_model": "enterprise subscription",
       "ideas": [
         {
-          "id": "agent-trust-control-plane",
-          "title": "Agent Trust and Action Control Plane"
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane"
         },
         {
-          "id": "agent-regression-lab",
-          "title": "Continuous Agent Regression Lab"
+          "id": "private-agent-control-plane",
+          "title": "Private Agent Control Plane for Regulated Workflows"
         },
         {
-          "id": "portable-agent-memory",
-          "title": "Portable Agent Memory Fabric"
-        },
-        {
-          "id": "agent-ready-content-delivery",
-          "title": "Agent-Ready Content Delivery Layer"
+          "id": "ai-workflow-observatory",
+          "title": "Operational Observatory for AI-Enabled Workflows"
         }
       ]
     },
@@ -346,51 +408,51 @@
       "business_model": "usage-based infrastructure",
       "ideas": [
         {
-          "id": "inference-cost-orchestrator",
-          "title": "Inference Cost and Context Orchestrator"
+          "id": "subminute-build-orchestrator",
+          "title": "Subminute Build Orchestrator for Monorepos"
         },
         {
-          "id": "agent-trust-control-plane",
-          "title": "Agent Trust and Action Control Plane"
+          "id": "agent-fleet-release-gate",
+          "title": "Agent Fleet Release Gate"
         },
         {
-          "id": "agent-regression-lab",
-          "title": "Continuous Agent Regression Lab"
+          "id": "ai-workflow-observatory",
+          "title": "Operational Observatory for AI-Enabled Workflows"
         }
       ]
     },
     {
-      "business_model": "private deployment",
+      "business_model": "security platform and compliance services",
       "ideas": [
         {
-          "id": "agent-trust-control-plane",
-          "title": "Agent Trust and Action Control Plane"
+          "id": "agent-secret-broker",
+          "title": "Secretless Execution Broker for Software Agents"
         },
         {
-          "id": "portable-agent-memory",
-          "title": "Portable Agent Memory Fabric"
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane"
         }
       ]
     },
     {
-      "business_model": "research institution licensing",
+      "business_model": "private deployment and implementation",
       "ideas": [
         {
-          "id": "cell-experiment-planner",
-          "title": "Cell Experiment Planning and Evidence Workspace"
+          "id": "private-agent-control-plane",
+          "title": "Private Agent Control Plane for Regulated Workflows"
+        },
+        {
+          "id": "factory-reliability-twin",
+          "title": "Factory Reliability Twin for Small and Mid-Sized Plants"
         }
       ]
     },
     {
-      "business_model": "usage-based API",
+      "business_model": "shared-savings service",
       "ideas": [
         {
-          "id": "agent-trust-control-plane",
-          "title": "Agent Trust and Action Control Plane"
-        },
-        {
-          "id": "agent-ready-content-delivery",
-          "title": "Agent-Ready Content Delivery Layer"
+          "id": "factory-reliability-twin",
+          "title": "Factory Reliability Twin for Small and Mid-Sized Plants"
         }
       ]
     }
