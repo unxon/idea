@@ -1,19 +1,17 @@
-# Opportunity Repository
+# Research-derived opportunity portfolio
 
-## Research interpretation
-The supplied inputs show concentrated interest in cryptography, secure computation, autonomous software execution, hardware enablement, network performance, and specialized developer tooling. The repository prioritizes products that create measurable operational evidence, reduce infrastructure risk, or solve difficult integration problems.
+## Selection logic
 
-## Selection criteria
-- Clear and recurring technical pain
-- Defensible engineering complexity
-- Feasible first product boundary
-- Evidence of sustained technical attention
-- Potential for enterprise or developer monetization
-- Limited dependence on generic content generation
+The strongest opportunities address infrastructure bottlenecks created by rapid adoption of post-quantum security, autonomous software agents, private enterprise automation, and faster software delivery. Priority was given to products with measurable operational outcomes, defensible technical complexity, feasible initial deployments, and recurring revenue potential.
 
-## Recommended validation sequence
-1. Validate the highest-risk buyer assumption with security and infrastructure operators.
-2. Build a narrow technical prototype using reproducible workloads.
-3. Measure time saved, failures prevented, and operational cost reduced.
-4. Test willingness to pay before expanding integrations.
-5. Convert successful validation into a compliance, reliability, or performance evidence product.
+## Highest-priority validation sequence
+
+1. Validate cryptographic inventory and migration urgency with security teams.
+2. Validate short-lived capability access and audit requirements with engineering platform teams.
+3. Validate release-gate requirements with teams operating multiple coding agents.
+4. Quantify the cost of slow build and test feedback in large repositories.
+5. Test private workflow deployment requirements in a regulated environment.
+
+## Interpretation notes
+
+Engagement counts indicate attention, not confirmed willingness to pay. Product-launch density indicates market exploration, not durable product-market fit. Manufacturing reliability is a medium-confidence inference because the input describes operational improvement but does not provide direct buyer interviews or commercial adoption data.
