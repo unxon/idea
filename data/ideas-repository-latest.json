@@ -1,377 +1,423 @@
 {
-  "run_id": "run-1795836666094",
-  "timestamp": "2026-11-28T03:31:06.094Z",
-  "research_summary": "The inputs show strong demand for infrastructure around agent reliability, secure execution, developer productivity, model efficiency, provenance, and specialized creative workflows. Repeated demand signals include high engagement with software testing agents, isolated execution environments, multi-session coordination, low-cost compute routing, privacy concerns, and tools that convert unstructured work into reusable interfaces. The strongest opportunities are control-plane products that add verification, governance, observability, or cost management rather than generic generation features.",
+  "run_id": "run-1796355060465",
+  "timestamp": "2026-12-04T03:31:00.465Z",
+  "research_summary": "The supplied inputs indicate strong demand around secure agent execution, post-quantum migration, open-weight model deployment, legacy-system modernization, infrastructure fleet operations, structured developer workflows, and agent-accessible data. The highest-signal opportunities combine infrastructure or compliance pain with technically defensible implementation requirements. Consumer productivity and creative tools show activity but appear more crowded and less differentiated than security, migration, and operational control layers.",
   "ideas_by_industry": [
     {
-      "industry": "Developer infrastructure and software engineering",
+      "industry": "Cybersecurity and cryptography",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane",
-          "problem": "Autonomous coding systems can modify software rapidly, but teams lack reliable, repeatable verification across regressions, integration failures, security issues, and unintended behavioral changes.",
-          "solution": "Provide a verification control plane that runs risk-weighted checks against every agent-generated change and produces an auditable release decision.",
-          "technical_approach": "Capture repository state before and after a change, infer affected components, generate targeted test plans, execute tests in isolated environments, compare runtime behavior, scan dependencies and permissions, and require configurable approval gates for high-risk changes.",
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane",
+          "problem": "Organizations lack a unified way to discover cryptographic dependencies, classify migration urgency, track algorithm replacement, and prove readiness across applications, certificates, network services, and vendors.",
+          "solution": "Provide an inventory and remediation platform that maps cryptographic usage, identifies vulnerable or non-migrated paths, assigns migration work, and generates evidence for internal risk and compliance reviews.",
+          "technical_approach": "Build passive network and repository scanners, certificate and dependency parsers, cryptographic-usage classifiers, service graphs, policy rules, migration workflows, and continuously updated readiness reports. Support hybrid cryptography during staged transition.",
+          "stack": [
+            "Rust",
+            "Go",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "Kubernetes",
+            "Open Policy Agent",
+            "React"
+          ],
+          "evidence": [
+            "A technical-news input reports multiple high-engagement developments involving post-quantum key exchange, network migration, and preparation for broad post-quantum adoption.",
+            "A separate technical discussion addresses emergency recovery planning for cryptographic systems, signaling concern about operational continuity as well as algorithm selection.",
+            "The opportunity is an inference from repeated migration and readiness signals, not a direct market-size claim."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Enterprise license",
+            "Security assessment services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 7
+          },
+          "risks": [
+            "Cryptographic inventory may be incomplete in opaque appliances or vendor-managed services.",
+            "Standards and recommended algorithms may change during implementation.",
+            "Enterprise sales cycles may require independent validation and integrations."
+          ],
+          "tags": [
+            "post-quantum",
+            "cryptographic-inventory",
+            "security-compliance",
+            "migration-management"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype repository, certificate, and service-discovery scanners against a representative multi-service environment and validate the resulting dependency graph with security architects."
+        },
+        {
+          "id": "agent-action-firewall",
+          "title": "Agent Action Firewall and Evidence Gateway",
+          "problem": "Software agents increasingly perform actions across tools and business systems, but organizations lack consistent controls for authorization, secrets, data boundaries, irreversible actions, and post-action evidence.",
+          "solution": "Offer a policy enforcement gateway that mediates agent tool calls, evaluates risk before execution, requires approvals for sensitive actions, and stores tamper-evident execution evidence.",
+          "technical_approach": "Implement a tool-call proxy, capability-based permissions, sandboxed credentials, action risk scoring, approval workflows, replayable traces, policy-as-code, and tenant-isolated audit storage. Support both synchronous and asynchronous actions.",
           "stack": [
             "Go",
-            "TypeScript",
+            "Rust",
             "PostgreSQL",
-            "Container isolation",
-            "Browser automation",
+            "OPA-compatible policy engine",
+            "WASM sandboxes",
             "OpenTelemetry",
             "Object storage"
           ],
           "evidence": [
-            "A developer-tool launch focused on verifying every change received strong engagement, which is a direct demand signal for agent-generated code assurance.",
-            "A separate launch emphasized fixing regressions across a codebase, reinforcing the need for change-impact analysis and continuous validation.",
-            "Inference: teams adopting autonomous coding systems will need independent verification because generation speed increases the volume and risk of unreviewed changes."
+            "The inputs show multiple products focused on agent assurance, secure agent environments, agent-operated computers, agent workspaces, and quality testing.",
+            "The repeated appearance of agent execution products signals a control gap around safe deployment rather than merely agent generation.",
+            "The product concept is an inference that a neutral enforcement layer can serve organizations deploying multiple agent systems."
           ],
           "sources": [
-            "research-input-1",
             "research-input-2"
           ],
           "business_models": [
             "B2B SaaS",
-            "Usage-based pricing",
+            "Usage-based API",
             "Enterprise license"
           ],
           "scores": {
             "novelty": 8,
             "feasibility": 8,
-            "impact": 9,
-            "effort": 7
-          },
-          "risks": [
-            "False positives could slow development workflows.",
-            "Deep repository integration may create implementation complexity.",
-            "High-risk customers may require extensive compliance evidence."
-          ],
-          "tags": [
-            "developer-tools",
-            "software-testing",
-            "agent-governance",
-            "continuous-verification"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Prototype repository instrumentation, impact analysis, isolated test execution, and a pass-fail decision report for pull-request-sized changes."
-        },
-        {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger",
-          "problem": "Teams running many coding or research agents lack a unified view of active sessions, decisions, artifacts, dependencies, failures, and duplicated work.",
-          "solution": "Create a searchable session ledger that represents agent work as a graph of tasks, artifacts, tool calls, approvals, and outcomes.",
-          "technical_approach": "Ingest event streams from local and hosted agent runtimes, normalize tool calls and file changes, build a temporal graph, attach artifacts and cost metrics, and provide replay and intervention controls.",
-          "stack": [
-            "Rust",
-            "React",
-            "Graph database",
-            "SQLite sync layer",
-            "OpenTelemetry",
-            "WebSockets",
-            "Local-first encryption"
-          ],
-          "evidence": [
-            "A visual product for mapping coding-agent sessions attracted measurable engagement, indicating interest in session visibility.",
-            "A workspace product positioned around teams and their agents also received strong engagement, signaling demand for coordination and shared context.",
-            "Inference: as concurrent sessions increase, session lineage and artifact ownership become operational requirements rather than optional analytics."
-          ],
-          "sources": [
-            "research-input-1",
-            "research-input-2"
-          ],
-          "business_models": [
-            "B2B SaaS",
-            "Per-seat pricing",
-            "Enterprise license"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 7,
-            "impact": 8,
-            "effort": 7
-          },
-          "risks": [
-            "Data collection may vary across agent runtimes.",
-            "Sensitive source code and prompts require strong privacy controls.",
-            "Graph views may be attractive but insufficient without actionable controls."
-          ],
-          "tags": [
-            "agent-observability",
-            "developer-productivity",
-            "workflows",
-            "graph-analytics"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Build an event schema and local collector for concurrent sessions, then demonstrate dependency tracing and duplicate-work detection."
-        },
-        {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads",
-          "problem": "Agent-generated code and tools may access credentials, networks, data stores, or host resources without adequate visibility or containment.",
-          "solution": "Offer a programmable execution gateway that launches every workload inside a disposable sandbox with explicit network, filesystem, identity, and spending policies.",
-          "technical_approach": "Use microVM or hardened container isolation, short-lived credentials, egress allowlists, syscall monitoring, immutable snapshots, resource quotas, and policy evaluation before and during execution.",
-          "stack": [
-            "Rust",
-            "Firecracker-compatible microVMs",
-            "WASM policy engine",
-            "Kubernetes",
-            "eBPF",
-            "Vault-compatible secrets management",
-            "Prometheus"
-          ],
-          "evidence": [
-            "The inputs include concern about tools sending user ideas to remote systems without clear disclosure, signaling a privacy and data-exfiltration risk.",
-            "A sandbox product for safely running untrusted code received strong engagement, directly validating demand for isolated execution.",
-            "Inference: agent adoption will increase the need for a security boundary between tool autonomy and organizational systems."
-          ],
-          "sources": [
-            "research-input-1",
-            "research-input-2"
-          ],
-          "business_models": [
-            "Infrastructure SaaS",
-            "Usage-based pricing",
-            "Managed private deployment"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 7,
             "impact": 10,
-            "effort": 8
+            "effort": 7
           },
           "risks": [
-            "Isolation failures could create severe security incidents.",
-            "Runtime overhead may reduce user adoption.",
-            "Enterprise deployments require complex identity and network integration."
+            "Policy errors could block legitimate work or permit harmful actions.",
+            "Tool protocols and execution environments may fragment quickly.",
+            "The product must protect highly sensitive credentials and audit records."
           ],
           "tags": [
-            "sandboxing",
             "agent-security",
-            "data-loss-prevention",
-            "runtime-policy"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Implement a minimal gateway with disposable execution, egress controls, secret redaction, and a tamper-evident execution report."
-        }
-      ]
-    },
-    {
-      "industry": "AI infrastructure and compute optimization",
-      "ideas": [
-        {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router",
-          "problem": "Teams face rapidly changing tradeoffs among latency, quality, hardware availability, and inference cost, while manual routing produces waste and unpredictable performance.",
-          "solution": "Route each workload to the least expensive available model and compute target that satisfies a declared quality and latency objective.",
-          "technical_approach": "Collect request-level quality, latency, token, and hardware metrics; classify workloads; maintain benchmark profiles; use constrained optimization for routing; support fallback, batching, caching, and capacity reservations.",
-          "stack": [
-            "Python",
-            "Go",
-            "PostgreSQL",
-            "Redis",
-            "Prometheus",
-            "Kubernetes",
-            "ONNX-compatible runtime adapters"
-          ],
-          "evidence": [
-            "A launch centered on finding the cheapest available graphics processing capacity received engagement, indicating sensitivity to infrastructure cost and availability.",
-            "Another input reported substantially higher token throughput from optimized local inference, signaling demand for performance-per-dollar improvements.",
-            "Inference: heterogeneous hardware and model choices create a persistent optimization layer for production teams."
-          ],
-          "sources": [
-            "research-input-1",
-            "research-input-2"
-          ],
-          "business_models": [
-            "Usage-based pricing",
-            "Infrastructure SaaS",
-            "Savings-share pricing"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 8,
-            "impact": 9,
-            "effort": 7
-          },
-          "risks": [
-            "Quality measurement is domain-specific and difficult to automate.",
-            "Savings may fluctuate with hardware supply and workload mix.",
-            "Routing errors can create customer-visible quality degradation."
-          ],
-          "tags": [
-            "inference-optimization",
-            "cloud-costs",
-            "model-routing",
-            "capacity-management"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Create a benchmark harness comparing routing policies across latency, cost, throughput, and task-quality constraints."
-        }
-      ]
-    },
-    {
-      "industry": "Cybersecurity and digital commerce",
-      "ideas": [
-        {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor",
-          "problem": "Malicious browser scripts can capture payment data through techniques that evade server-side monitoring and traditional periodic audits.",
-          "solution": "Continuously monitor checkout-page behavior, detect unauthorized script and network changes, and provide evidence suitable for incident response and compliance review.",
-          "technical_approach": "Deploy a lightweight browser-side sensor, maintain a signed asset inventory, compare script behavior against approved baselines, inspect outbound requests, detect suspicious browser APIs, and correlate changes with deployment events.",
-          "stack": [
-            "TypeScript",
-            "WebAssembly",
-            "Go",
-            "ClickHouse",
-            "Kafka",
-            "OpenTelemetry",
-            "Signed policy manifests"
-          ],
-          "evidence": [
-            "The inputs report payment-card skimming through browser communication mechanisms on popular shopping sites, a direct signal of an active attack surface.",
-            "High engagement with the report indicates broad concern about client-side payment security.",
-            "Inference: continuous behavioral monitoring is more useful than occasional source review because malicious code can be introduced through dependencies or compromised deployment paths."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "B2B SaaS",
-            "Per-domain pricing",
-            "Managed security service"
-          ],
-          "scores": {
-            "novelty": 9,
-            "feasibility": 7,
-            "impact": 10,
-            "effort": 8
-          },
-          "risks": [
-            "Browser instrumentation must avoid harming checkout performance.",
-            "Detection requires careful handling of legitimate third-party services.",
-            "Security customers may demand independently validated detection accuracy."
-          ],
-          "tags": [
-            "web-security",
-            "payment-security",
-            "supply-chain-security",
-            "client-side-monitoring"
-          ],
-          "status": "new",
-          "confidence": "high",
-          "next_action": "Develop a sensor that inventories scripts and outbound requests, then validate detection against controlled benign and malicious behavior patterns."
-        }
-      ]
-    },
-    {
-      "industry": "Legal, housing, and regulated services",
-      "ideas": [
-        {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard",
-          "problem": "Automated assistants can provide incorrect or unauthorized guidance in housing, financial, legal, and other regulated interactions, creating direct harm and liability.",
-          "solution": "Insert a verification and escalation layer before an automated response reaches a user, checking policy, jurisdiction, confidence, source provenance, and required human approval.",
-          "technical_approach": "Represent rules as versioned policies, classify request risk, retrieve approved guidance, detect contradictory claims, require structured citations internally, log approvals, and route ambiguous cases to qualified reviewers.",
-          "stack": [
-            "TypeScript",
-            "Python",
-            "PostgreSQL",
-            "Policy-as-code engine",
-            "Document retrieval",
-            "Audit log storage",
-            "Workflow queue"
-          ],
-          "evidence": [
-            "The inputs describe a harmful housing outcome caused by incorrect automated guidance, providing a direct failure signal for high-stakes assistant use.",
-            "The inputs also highlight false computer-checked proofs, signaling that automated confidence and verification can be misleading without independent validation.",
-            "Inference: regulated deployments need response governance and escalation, not merely better language generation."
-          ],
-          "sources": [
-            "research-input-1"
-          ],
-          "business_models": [
-            "B2B SaaS",
-            "Per-case pricing",
-            "Compliance services"
-          ],
-          "scores": {
-            "novelty": 8,
-            "feasibility": 7,
-            "impact": 10,
-            "effort": 8
-          },
-          "risks": [
-            "Legal interpretation varies by jurisdiction.",
-            "Human review requirements may limit automation economics.",
-            "Customers may treat the guard as a substitute for professional advice."
-          ],
-          "tags": [
-            "regulated-workflows",
-            "human-in-the-loop",
+            "policy-enforcement",
             "auditability",
-            "risk-controls"
+            "sandboxing"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Select one narrow regulated workflow and implement policy versioning, risk classification, approved-response retrieval, and mandatory escalation."
+          "next_action": "Define a minimal tool-call schema and implement a policy gateway with approval, denial, redaction, and immutable trace flows for three representative business actions."
         }
       ]
     },
     {
-      "industry": "Education and creative software",
+      "industry": "Developer infrastructure and platform engineering",
       "ideas": [
         {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts",
-          "problem": "Text and video explanations often fail to give learners intuitive feedback when concepts depend on manipulation, spatial reasoning, sound, or system behavior.",
-          "solution": "Provide interactive simulations where learners manipulate variables directly and receive immediate visual, auditory, and constraint-based feedback.",
-          "technical_approach": "Build a deterministic simulation engine, expose parameterized objects, capture action traces, generate adaptive exercises from error patterns, and provide instructor analytics without requiring generative content as the core value.",
+          "id": "open-model-runtime-planner",
+          "title": "Open Model Runtime Planner",
+          "problem": "Teams have more open-weight models and increasingly capable local hardware, but selecting model variants, quantization settings, memory layouts, and serving configurations remains manual and unreliable.",
+          "solution": "Create a benchmarking and deployment planner that profiles hardware, evaluates model and quantization combinations, predicts cost and latency, and produces reproducible serving configurations.",
+          "technical_approach": "Use hardware discovery, automated benchmark suites, memory and throughput estimators, workload-specific evaluation sets, quantization adapters, container image generation, and telemetry-based regression detection.",
           "stack": [
-            "TypeScript",
-            "WebGL",
-            "Web Audio",
-            "Rust or C++ simulation modules",
-            "IndexedDB",
-            "PostgreSQL",
-            "LMS-compatible APIs"
+            "Python",
+            "Rust",
+            "CUDA-compatible runtimes",
+            "Prometheus",
+            "ClickHouse",
+            "Kubernetes",
+            "OCI containers"
           ],
           "evidence": [
-            "An interactive mathematics product based on learning by feel received strong engagement, signaling demand for tactile and visual learning interfaces.",
-            "A hardware-oriented audio project shows continued interest in hands-on experimentation and accessible technical creation.",
-            "Inference: interactive feedback loops can create defensible educational value where passive explanation is insufficient."
+            "A technical-news input highlights an extremely large model running on a single consumer-grade accelerator, multiple new open-weight models, and discussion about the performance gap between open and closed systems.",
+            "The combination signals rapid improvement in local deployment economics but also growing configuration complexity.",
+            "The opportunity is an inference focused on operational selection and reproducibility rather than another model interface."
           ],
           "sources": [
             "research-input-1"
           ],
           "business_models": [
-            "Subscription",
-            "Institutional licensing",
-            "Paid course packs"
+            "Usage-based API",
+            "Developer subscription",
+            "Enterprise license"
           ],
           "scores": {
-            "novelty": 7,
+            "novelty": 8,
             "feasibility": 8,
             "impact": 8,
             "effort": 6
           },
           "risks": [
-            "Simulation quality must be validated by educators.",
-            "Content expansion can become labor-intensive.",
-            "Learning outcomes may vary across age groups and prior knowledge."
+            "Hardware and model releases may outpace benchmark maintenance.",
+            "Vendor-specific runtime changes can reduce portability.",
+            "Benchmark results may not generalize across customer workloads."
           ],
           "tags": [
-            "education",
-            "interactive-simulation",
-            "technical-learning",
-            "adaptive-feedback"
+            "open-weight-models",
+            "inference-optimization",
+            "benchmarking",
+            "local-deployment"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a command-line benchmark runner that compares latency, memory, throughput, and quality across several model formats on two hardware classes."
+        },
+        {
+          "id": "legacy-system-modernizer",
+          "title": "Legacy Business System Modernization Workbench",
+          "problem": "Organizations depend on mature business systems whose behavior is encoded in difficult-to-change languages, batch jobs, data layouts, and undocumented operational conventions.",
+          "solution": "Provide a modernization workbench that builds an executable behavior model, generates safer service boundaries, translates selected components, and validates equivalence against historical workloads.",
+          "technical_approach": "Combine parsers, control-flow analysis, data-layout inference, dependency graphs, test generation from production traces, differential execution, contract generation, and human review checkpoints. Preserve original behavior before introducing refactoring.",
+          "stack": [
+            "Java",
+            "Rust",
+            "ANTLR",
+            "PostgreSQL",
+            "Apache Kafka",
+            "OpenTelemetry",
+            "Containerized legacy runtimes"
+          ],
+          "evidence": [
+            "A technical-news input shows significant attention to a modern web framework adapted for a legacy business language, indicating continued interest in making older systems accessible to current developers.",
+            "The signal suggests a broader pain around maintainability and integration rather than a single-language opportunity.",
+            "Behavioral equivalence testing is a technical differentiator over basic code translation."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise license",
+            "Implementation services",
+            "Usage-based processing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 10,
+            "effort": 9
+          },
+          "risks": [
+            "Legacy environments vary substantially across organizations.",
+            "Semantic differences can create expensive production defects.",
+            "Access to representative workloads and proprietary schemas may be constrained."
+          ],
+          "tags": [
+            "legacy-modernization",
+            "code-analysis",
+            "behavioral-equivalence",
+            "enterprise-software"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Select one legacy language and implement parsing, call-graph extraction, data-layout mapping, and differential test execution on a small open sample."
+        },
+        {
+          "id": "declarative-fleet-operator",
+          "title": "Declarative Fleet Operations for Mixed Developer Environments",
+          "problem": "Schools, laboratories, and distributed engineering teams struggle to keep large fleets of workstations reproducible, patched, observable, and aligned with role-specific software requirements.",
+          "solution": "Deliver a fleet control plane that turns declarative environment definitions into safe rollouts, detects drift, stages updates, and provides recovery and compliance evidence.",
+          "technical_approach": "Use immutable environment specifications, signed artifacts, device enrollment, drift detection, canary cohorts, remote execution with rollback, hardware inventory, and workload-aware scheduling. Support offline and intermittently connected devices.",
+          "stack": [
+            "Go",
+            "Nix-like declarative configuration",
+            "SQLite",
+            "PostgreSQL",
+            "MQTT",
+            "Prometheus",
+            "WebAssembly"
+          ],
+          "evidence": [
+            "The inputs include active examples of declarative operating-system fleet management used in educational laboratories and a new operating-system release receiving substantial technical attention.",
+            "These signals indicate operational demand for reproducibility and fleet-level maintenance beyond individual developer environments.",
+            "The opportunity is an inference that a broader neutral control plane can serve mixed fleets."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Enterprise license",
+            "Managed services"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Device heterogeneity increases support costs.",
+            "Privileged remote operations create security liability.",
+            "Existing endpoint-management systems may compete on basic features."
+          ],
+          "tags": [
+            "fleet-management",
+            "declarative-infrastructure",
+            "drift-detection",
+            "developer-environments"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a small control plane supporting enrollment, declarative package state, drift reports, staged rollout, and rollback for a ten-device test fleet."
+        }
+      ]
+    },
+    {
+      "industry": "Data infrastructure and digital risk",
+      "ideas": [
+        {
+          "id": "certificate-exposure-monitor",
+          "title": "Continuous Certificate Exposure Monitor",
+          "problem": "Security teams often discover externally visible certificates, subdomains, and service relationships only after incidents or periodic assessments.",
+          "solution": "Offer continuous external-asset discovery that correlates certificate transparency records, DNS observations, service fingerprints, ownership evidence, and change history into actionable exposure alerts.",
+          "technical_approach": "Ingest public certificate logs, normalize names and identities, resolve DNS and network metadata, cluster assets by organization, score anomalous issuance, and expose an API plus alerting workflows. Preserve historical snapshots for investigations.",
+          "stack": [
+            "Python",
+            "Go",
+            "ClickHouse",
+            "PostgreSQL",
+            "Kafka",
+            "DNS resolvers",
+            "GraphQL"
+          ],
+          "evidence": [
+            "A technical-news input highlights a free structured API for searching all certificate-transparency logs, while adjacent security discussion shows continuing interest in practical cryptographic visibility.",
+            "The combination indicates that raw transparency data is available but operational interpretation and ownership correlation remain valuable.",
+            "The opportunity is an inference centered on workflow, prioritization, and historical analysis rather than simple log search."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Usage-based API",
+            "B2B SaaS",
+            "Security monitoring services"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 9,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "Public data can contain false associations between assets and organizations.",
+            "Scanning and enrichment must respect legal and operational boundaries.",
+            "Large-scale ingestion and retention may become costly."
+          ],
+          "tags": [
+            "certificate-transparency",
+            "attack-surface-management",
+            "asset-discovery",
+            "security-monitoring"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build an ingestion pipeline for certificate records, domain normalization, organization clustering, and alert generation for newly observed assets."
+        }
+      ]
+    },
+    {
+      "industry": "Architecture, engineering, and construction",
+      "ideas": [
+        {
+          "id": "parametric-space-compliance",
+          "title": "Parametric Space and Compliance Compiler",
+          "problem": "Facility planning often requires repeated revisions across floor plans, accessibility constraints, room schedules, cost assumptions, and multiple document formats.",
+          "solution": "Provide a text- and schema-driven planning system that compiles spatial definitions into editable drawings, review packages, constraint reports, and machine-readable project data.",
+          "technical_approach": "Define a domain-specific language for spaces, dimensions, adjacency, egress, and equipment; compile it into SVG, DXF, PDF, and structured schedules; add geometric constraint solving, validation rules, version control, and review diffs.",
+          "stack": [
+            "TypeScript",
+            "Rust",
+            "WebAssembly",
+            "PostGIS",
+            "SVG",
+            "DXF libraries",
+            "PDF generation"
+          ],
+          "evidence": [
+            "A technical-news input features a floor-plan language that compiles to multiple design formats and receives meaningful technical engagement.",
+            "The signal suggests demand for reproducible, code-driven spatial design and stronger interoperability between planning artifacts.",
+            "The opportunity is an inference focused on validation, collaboration, and compliance workflows around the compiler."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Professional subscription",
+            "Enterprise license",
+            "Per-project fee"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Building-code requirements differ by jurisdiction.",
+            "Professional users may require compatibility with established design workflows.",
+            "Geometric correctness and liability require rigorous validation."
+          ],
+          "tags": [
+            "parametric-design",
+            "floor-planning",
+            "compliance",
+            "interoperability"
           ],
           "status": "new",
           "confidence": "medium",
-          "next_action": "Prototype one concept with manipulable variables, measurable learner errors, and a compact instructor progress dashboard."
+          "next_action": "Implement a minimal spatial language with adjacency and dimension constraints, then compile one sample plan into two editable formats and a validation report."
+        }
+      ]
+    },
+    {
+      "industry": "Financial operations and personal finance",
+      "ideas": [
+        {
+          "id": "financial-data-action-layer",
+          "title": "Auditable Financial Data Action Layer",
+          "problem": "Conversational financial tools can summarize information, but users and regulated organizations need provenance, deterministic calculations, permission boundaries, and explicit confirmation before actions.",
+          "solution": "Build a financial data and action layer that normalizes account records, explains calculations, tracks provenance, detects anomalies, and separates read-only analysis from approved transactions or changes.",
+          "technical_approach": "Use a normalized ledger model, event-sourced calculations, rule-based reconciliation, permissioned connectors, provenance graphs, deterministic reporting, anomaly detection, and approval workflows. Keep natural-language interaction optional and subordinate to auditable operations.",
+          "stack": [
+            "TypeScript",
+            "Python",
+            "PostgreSQL",
+            "Event sourcing",
+            "Apache Arrow",
+            "OAuth-compatible connectors",
+            "Policy engine"
+          ],
+          "evidence": [
+            "The inputs show emerging conversational personal-finance functionality and several products connecting assistants to external data sources.",
+            "The signal indicates user interest in natural-language financial access, while the technical gap is trust, provenance, and controlled action execution.",
+            "The opportunity is an inference and should be validated with regulated operators before handling production transactions."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Enterprise license",
+            "Usage-based API"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Financial data handling creates privacy, security, and regulatory obligations.",
+            "Connector reliability and institution-specific schemas can be difficult to maintain.",
+            "Incorrect recommendations or actions can cause direct financial harm."
+          ],
+          "tags": [
+            "financial-data",
+            "auditability",
+            "reconciliation",
+            "permissioned-actions"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Prototype a read-only ledger normalization and provenance system using synthetic accounts, with deterministic calculations and human approval for every simulated action."
         }
       ]
     }
@@ -381,37 +427,20 @@
       "business_model": "B2B SaaS",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane"
         },
         {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger"
+          "id": "agent-action-firewall",
+          "title": "Agent Action Firewall and Evidence Gateway"
         },
         {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor"
+          "id": "declarative-fleet-operator",
+          "title": "Declarative Fleet Operations for Mixed Developer Environments"
         },
         {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard"
-        }
-      ]
-    },
-    {
-      "business_model": "Usage-based pricing",
-      "ideas": [
-        {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
-        },
-        {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
-        },
-        {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads"
+          "id": "financial-data-action-layer",
+          "title": "Auditable Financial Data Action Layer"
         }
       ]
     },
@@ -419,93 +448,108 @@
       "business_model": "Enterprise license",
       "ideas": [
         {
-          "id": "agent-change-verifier",
-          "title": "Agent Change Verification Control Plane"
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane"
         },
         {
-          "id": "agent-session-observability",
-          "title": "Multi-Agent Work Session Ledger"
+          "id": "agent-action-firewall",
+          "title": "Agent Action Firewall and Evidence Gateway"
+        },
+        {
+          "id": "legacy-system-modernizer",
+          "title": "Legacy Business System Modernization Workbench"
+        },
+        {
+          "id": "declarative-fleet-operator",
+          "title": "Declarative Fleet Operations for Mixed Developer Environments"
+        },
+        {
+          "id": "financial-data-action-layer",
+          "title": "Auditable Financial Data Action Layer"
         }
       ]
     },
     {
-      "business_model": "Managed private deployment",
+      "business_model": "Usage-based API",
       "ideas": [
         {
-          "id": "secure-agent-sandbox",
-          "title": "Policy-Driven Sandbox Gateway for Untrusted Agent Workloads"
+          "id": "open-model-runtime-planner",
+          "title": "Open Model Runtime Planner"
+        },
+        {
+          "id": "agent-action-firewall",
+          "title": "Agent Action Firewall and Evidence Gateway"
+        },
+        {
+          "id": "certificate-exposure-monitor",
+          "title": "Continuous Certificate Exposure Monitor"
+        },
+        {
+          "id": "legacy-system-modernizer",
+          "title": "Legacy Business System Modernization Workbench"
+        },
+        {
+          "id": "financial-data-action-layer",
+          "title": "Auditable Financial Data Action Layer"
         }
       ]
     },
     {
-      "business_model": "Infrastructure SaaS",
+      "business_model": "Professional and implementation services",
       "ideas": [
         {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
+          "id": "pq-migration-control-plane",
+          "title": "Post-Quantum Migration Control Plane"
+        },
+        {
+          "id": "legacy-system-modernizer",
+          "title": "Legacy Business System Modernization Workbench"
+        },
+        {
+          "id": "parametric-space-compliance",
+          "title": "Parametric Space and Compliance Compiler"
         }
       ]
     },
     {
-      "business_model": "Savings-share pricing",
+      "business_model": "Per-project fee",
       "ideas": [
         {
-          "id": "model-cost-router",
-          "title": "Workload-Aware Model and Compute Router"
+          "id": "parametric-space-compliance",
+          "title": "Parametric Space and Compliance Compiler"
         }
       ]
     },
     {
-      "business_model": "Managed security service",
+      "business_model": "Managed services",
       "ideas": [
         {
-          "id": "checkout-skimmer-monitor",
-          "title": "Client-Side Payment Integrity Monitor"
-        }
-      ]
-    },
-    {
-      "business_model": "Compliance services",
-      "ideas": [
+          "id": "declarative-fleet-operator",
+          "title": "Declarative Fleet Operations for Mixed Developer Environments"
+        },
         {
-          "id": "regulated-response-guard",
-          "title": "High-Stakes Automated Response Guard"
-        }
-      ]
-    },
-    {
-      "business_model": "Subscription",
-      "ideas": [
-        {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts"
-        }
-      ]
-    },
-    {
-      "business_model": "Institutional licensing",
-      "ideas": [
-        {
-          "id": "interactive-skill-simulator",
-          "title": "Embodied Learning Simulator for Technical Concepts"
+          "id": "certificate-exposure-monitor",
+          "title": "Continuous Certificate Exposure Monitor"
         }
       ]
     }
   ],
   "top_opportunities": [
-    "Client-side payment integrity monitoring has the strongest combination of urgent security pain, measurable outcomes, and a clear enterprise buyer.",
-    "Policy-driven sandboxing is a high-impact infrastructure opportunity because it addresses privacy, data-exfiltration, and untrusted execution risks simultaneously.",
-    "Agent change verification is well positioned as an independent control layer for the growing volume of autonomous software changes.",
-    "Workload-aware model and compute routing can monetize directly through measurable infrastructure savings and performance improvements.",
-    "High-stakes automated response governance offers strong liability reduction potential but should begin with one narrowly defined regulated workflow."
+    "Agent Action Firewall and Evidence Gateway: strongest combination of repeated demand signals, cross-industry applicability, technical defensibility, and urgent security pain.",
+    "Post-Quantum Migration Control Plane: high-impact infrastructure problem with clear enterprise ownership, measurable readiness outcomes, and migration urgency.",
+    "Continuous Certificate Exposure Monitor: feasible data-infrastructure product with a direct security workflow and relatively low initial deployment friction.",
+    "Open Model Runtime Planner: timely developer-infrastructure opportunity created by rapid model and hardware change, with a practical path to an initial product.",
+    "Legacy Business System Modernization Workbench: large potential impact and strong technical moat, but requires the highest implementation effort and domain validation."
   ],
   "recommended_next_queries": [
-    "What minimum telemetry is required to detect unauthorized client-side payment behavior without affecting page performance?",
-    "Which repository and runtime signals best predict regressions from autonomous code changes?",
-    "Which isolation boundary provides the best security-to-latency tradeoff for untrusted agent workloads?",
-    "How should model routing optimize jointly for quality, latency, availability, and total cost?",
-    "Which regulated workflow has the narrowest ruleset and clearest economic buyer for automated response governance?",
-    "Which interactive technical-learning concepts show measurable improvement from manipulation-based feedback?"
+    "Which enterprise teams own cryptographic inventory and post-quantum migration budgets?",
+    "What agent actions require approval, isolation, or immutable evidence in production workflows?",
+    "Which open-weight model deployment decisions currently consume the most engineering time?",
+    "Which legacy workloads have stable regression suites suitable for behavior-preserving modernization?",
+    "What fleet sizes and device types create the strongest need for declarative environment management?",
+    "Which certificate and external-asset alerts produce confirmed security findings rather than false positives?",
+    "Which spatial planning constraints and output formats are most valuable to professional design teams?",
+    "What controls are required before conversational financial tools can safely support regulated workflows?"
   ],
   "blocked_sources": []
 }
