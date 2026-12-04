@@ -1,17 +1,23 @@
-# Research-derived opportunity portfolio
+# Research synthesis
 
-## Selection logic
+## Core signals
 
-The strongest opportunities address infrastructure bottlenecks created by rapid adoption of post-quantum security, autonomous software agents, private enterprise automation, and faster software delivery. Priority was given to products with measurable operational outcomes, defensible technical complexity, feasible initial deployments, and recurring revenue potential.
+- Agent execution is moving from experimentation toward tool use, computer control, data access, and workflow completion.
+- Security, testing, sandboxing, policy enforcement, and evidence capture are emerging as separate infrastructure needs.
+- Open-weight models and local hardware are improving quickly, increasing the value of reproducible deployment and benchmarking.
+- Post-quantum migration is becoming an operational planning problem involving inventory, compatibility, staged rollout, and recovery.
+- Legacy systems remain commercially important, creating demand for behavior-preserving modernization rather than simple translation.
+- Declarative infrastructure and fleet operations can reduce drift across distributed developer and laboratory environments.
+- Structured design languages show potential for reproducible spatial planning and multi-format output.
 
-## Highest-priority validation sequence
+## Selection criteria
 
-1. Validate cryptographic inventory and migration urgency with security teams.
-2. Validate short-lived capability access and audit requirements with engineering platform teams.
-3. Validate release-gate requirements with teams operating multiple coding agents.
-4. Quantify the cost of slow build and test feedback in large repositories.
-5. Test private workflow deployment requirements in a regulated environment.
+Ideas were prioritized when the inputs indicated repeated technical activity, a concrete operational pain, a defensible implementation layer, feasible initial validation, and a business buyer with a measurable outcome. Generic conversational interfaces were excluded unless paired with data provenance, policy enforcement, deterministic computation, or domain-specific infrastructure.
 
-## Interpretation notes
+## Recommended validation sequence
 
-Engagement counts indicate attention, not confirmed willingness to pay. Product-launch density indicates market exploration, not durable product-market fit. Manufacturing reliability is a medium-confidence inference because the input describes operational improvement but does not provide direct buyer interviews or commercial adoption data.
+1. Validate the highest-risk buyer and workflow through technical interviews.
+2. Build a narrow operational prototype using synthetic or non-sensitive data.
+3. Measure one concrete outcome such as migration coverage, blocked unsafe actions, fleet drift reduction, deployment cost, or remediation time.
+4. Test integration requirements before expanding feature scope.
+5. Treat all market conclusions as signals or inferences until validated with direct customer research.
