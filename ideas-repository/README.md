@@ -1,23 +1,23 @@
-# Research synthesis
+# Opportunity Repository
 
-## Core signals
-
-- Agent execution is moving from experimentation toward tool use, computer control, data access, and workflow completion.
-- Security, testing, sandboxing, policy enforcement, and evidence capture are emerging as separate infrastructure needs.
-- Open-weight models and local hardware are improving quickly, increasing the value of reproducible deployment and benchmarking.
-- Post-quantum migration is becoming an operational planning problem involving inventory, compatibility, staged rollout, and recovery.
-- Legacy systems remain commercially important, creating demand for behavior-preserving modernization rather than simple translation.
-- Declarative infrastructure and fleet operations can reduce drift across distributed developer and laboratory environments.
-- Structured design languages show potential for reproducible spatial planning and multi-format output.
+## Method
+Ideas were derived only from the supplied research inputs. Engagement counts and product categories are treated as demand signals, not validated revenue evidence. Inferences are explicitly identified where appropriate.
 
 ## Selection criteria
+- Clear operational pain
+- Technical depth and defensibility
+- Feasible initial implementation
+- Evidence of buyer or developer attention
+- Potential for recurring revenue
+- Avoidance of generic content-generation wrappers
 
-Ideas were prioritized when the inputs indicated repeated technical activity, a concrete operational pain, a defensible implementation layer, feasible initial validation, and a business buyer with a measurable outcome. Generic conversational interfaces were excluded unless paired with data provenance, policy enforcement, deterministic computation, or domain-specific infrastructure.
+## Priority themes
+1. Runtime control and auditability for autonomous software
+2. Post-quantum migration and cryptographic inventory
+3. Verification of automated code changes
+4. Industrial interoperability and operator interfaces
+5. Provenance and reproducibility for research
+6. Evidence-backed financial automation
 
-## Recommended validation sequence
-
-1. Validate the highest-risk buyer and workflow through technical interviews.
-2. Build a narrow operational prototype using synthetic or non-sensitive data.
-3. Measure one concrete outcome such as migration coverage, blocked unsafe actions, fleet drift reduction, deployment cost, or remediation time.
-4. Test integration requirements before expanding feature scope.
-5. Treat all market conclusions as signals or inferences until validated with direct customer research.
+## Recommended validation pattern
+Start with a narrow workflow, collect real usage telemetry with consent, measure time saved or risk reduced, and validate willingness to pay before expanding integrations. For security and industrial products, prioritize read-only discovery and simulation before enabling automated changes or control actions.
