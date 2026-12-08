@@ -1,23 +1,21 @@
-# Opportunity Repository
+# Research-to-Idea Documentation
 
-## Method
-Ideas were derived only from the supplied research inputs. Engagement counts and product categories are treated as demand signals, not validated revenue evidence. Inferences are explicitly identified where appropriate.
+## Scope
+This repository converts the supplied technical signals into software opportunities. Engagement counts are treated as directional demand signals, not market validation.
 
 ## Selection criteria
-- Clear operational pain
-- Technical depth and defensibility
-- Feasible initial implementation
-- Evidence of buyer or developer attention
-- Potential for recurring revenue
-- Avoidance of generic content-generation wrappers
+- Concrete operational pain
+- Technical depth beyond a generic assistant
+- Feasible initial implementation path
+- Clear security, privacy, reliability, or workflow value
+- Potential for recurring revenue or deployment contracts
 
-## Priority themes
-1. Runtime control and auditability for autonomous software
-2. Post-quantum migration and cryptographic inventory
-3. Verification of automated code changes
-4. Industrial interoperability and operator interfaces
-5. Provenance and reproducibility for research
-6. Evidence-backed financial automation
+## Priority rationale
+1. Agent Action Control Plane addresses a rapidly expanding governance gap with strong enterprise urgency.
+2. Kernel Network Exposure Monitor targets high-impact infrastructure risk with measurable remediation value.
+3. Agent Change Verification Pipeline protects software delivery quality as automated coding expands.
+4. Offline Field Operations Mesh addresses resilience failures where connectivity cannot be assumed.
+5. Private Multilingual Speech Workbench combines open model availability with privacy and domain-accuracy needs.
 
-## Recommended validation pattern
-Start with a narrow workflow, collect real usage telemetry with consent, measure time saved or risk reduced, and validate willingness to pay before expanding integrations. For security and industrial products, prioritize read-only discovery and simulation before enabling automated changes or control actions.
+## Validation requirements
+Each opportunity requires customer interviews, workflow observation, prototype testing, security review, and willingness-to-pay validation before significant investment.
