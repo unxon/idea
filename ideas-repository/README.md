@@ -1,21 +1,28 @@
-# Research-to-Idea Documentation
+# Software Opportunity Repository
 
-## Scope
-This repository converts the supplied technical signals into software opportunities. Engagement counts are treated as directional demand signals, not market validation.
+## Research synthesis
+The inputs indicate that automation is moving from isolated assistance toward delegated execution. This creates a parallel need for observability, verification, auditability, governance, and controlled rollback.
 
-## Selection criteria
-- Concrete operational pain
-- Technical depth beyond a generic assistant
-- Feasible initial implementation path
-- Clear security, privacy, reliability, or workflow value
-- Potential for recurring revenue or deployment contracts
+## Prioritization criteria
+- Clear recurring operational pain
+- Evidence of active market attention
+- Technical depth beyond a generic conversational interface
+- Feasible initial wedge with measurable outcomes
+- Potential for recurring revenue and expansion
 
-## Priority rationale
-1. Agent Action Control Plane addresses a rapidly expanding governance gap with strong enterprise urgency.
-2. Kernel Network Exposure Monitor targets high-impact infrastructure risk with measurable remediation value.
-3. Agent Change Verification Pipeline protects software delivery quality as automated coding expands.
-4. Offline Field Operations Mesh addresses resilience failures where connectivity cannot be assumed.
-5. Private Multilingual Speech Workbench combines open model availability with privacy and domain-accuracy needs.
+## Recommended build sequence
+1. Validate production agent tracing and replay with a narrow read-only workflow.
+2. Validate automated pull-request flow testing with a small set of critical user journeys.
+3. Validate deterministic finance automation around one approval-heavy process.
+4. Validate metadata-only lineage generation before adding broader governance controls.
 
-## Validation requirements
-Each opportunity requires customer interviews, workflow observation, prototype testing, security review, and willingness-to-pay validation before significant investment.
+## Common architecture principles
+- Separate probabilistic planning from deterministic execution.
+- Preserve immutable traces and source-linked evidence.
+- Use approval gates for external side effects.
+- Support isolated execution for untrusted code or generated artifacts.
+- Measure precision, latency, cost, and human intervention rate.
+- Design for exportability and customer-controlled data retention.
+
+## Main uncertainties
+The supplied research demonstrates attention and product-market signals, but does not establish retention, purchasing authority, deployment complexity, or competitive durability. Each opportunity requires customer discovery and a narrowly scoped pilot before significant investment.
