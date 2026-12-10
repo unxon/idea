@@ -1,28 +1,25 @@
-# Software Opportunity Repository
+# Software Opportunity Research Run
 
-## Research synthesis
-The inputs indicate that automation is moving from isolated assistance toward delegated execution. This creates a parallel need for observability, verification, auditability, governance, and controlled rollback.
+## Executive assessment
 
-## Prioritization criteria
-- Clear recurring operational pain
-- Evidence of active market attention
-- Technical depth beyond a generic conversational interface
-- Feasible initial wedge with measurable outcomes
-- Potential for recurring revenue and expansion
+The highest-signal opportunities are infrastructure products that verify security, constrain delegated actions, protect metadata, or measure real-world intervention outcomes. The supplied inputs also indicate sustained interest in local-first software, cross-platform tooling, open implementations, and specialized scientific data systems.
 
-## Recommended build sequence
-1. Validate production agent tracing and replay with a narrow read-only workflow.
-2. Validate automated pull-request flow testing with a small set of critical user journeys.
-3. Validate deterministic finance automation around one approval-heavy process.
-4. Validate metadata-only lineage generation before adding broader governance controls.
+## Prioritization method
 
-## Common architecture principles
-- Separate probabilistic planning from deterministic execution.
-- Preserve immutable traces and source-linked evidence.
-- Use approval gates for external side effects.
-- Support isolated execution for untrusted code or generated artifacts.
-- Measure precision, latency, cost, and human intervention rate.
-- Design for exportability and customer-controlled data retention.
+Ideas were evaluated on novelty, implementation feasibility, expected impact, and effort. Evidence marked as an inference should be validated through interviews, prototype usage, deployment pilots, pricing tests, and retention measurement.
 
-## Main uncertainties
-The supplied research demonstrates attention and product-market signals, but does not establish retention, purchasing authority, deployment complexity, or competitive durability. Each opportunity requires customer discovery and a narrowly scoped pilot before significant investment.
+## Recommended validation sequence
+
+1. Prototype exploit validation in isolated environments and test remediation evidence with security operators.
+2. Implement agent policy interception and determine which execution receipts buyers consider audit-grade.
+3. Pilot indoor-air monitoring with predefined outcome and maintenance metrics.
+4. Test developer privacy observation against real build and synchronization workflows.
+5. Validate willingness to migrate to a sovereign development workspace before building broad compatibility.
+
+## General implementation principles
+
+- Prefer local enforcement and privacy-preserving aggregation where possible.
+- Make evidence reproducible, timestamped, and exportable.
+- Separate detection, validation, authorization, and remediation into auditable components.
+- Use open schemas and portable deployment formats to reduce lock-in.
+- Treat security and scientific claims as requiring independent validation.
