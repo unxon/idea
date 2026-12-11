@@ -1,14 +1,8 @@
 {
-  "run_id": "run-1796419808100",
-  "timestamp": "2026-12-04T21:30:08.100Z",
-  "research_summary": "No usable research inputs were available after filtering.",
+  "research_summary": "",
   "ideas_by_industry": [],
   "ideas_by_business_model": [],
   "top_opportunities": [],
   "recommended_next_queries": [],
-  "blocked_sources": [],
-  "quality_notes": [
-    "No usable cleaned inputs were available.",
-    "Validated total ideas: 0"
-  ]
+  "blocked_sources": []
 }
