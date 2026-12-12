@@ -1,25 +1,20 @@
-# Software Opportunity Research Run
+# Opportunity Repository
 
-## Executive assessment
+## Thesis
+The highest-signal opportunities are infrastructure products that make emerging software systems safer, more portable, more reproducible, and more economical.
 
-The highest-signal opportunities are infrastructure products that verify security, constrain delegated actions, protect metadata, or measure real-world intervention outcomes. The supplied inputs also indicate sustained interest in local-first software, cross-platform tooling, open implementations, and specialized scientific data systems.
+## Selection criteria
+- Clear operational or compliance pain
+- Technical depth beyond a thin interface
+- Feasible initial wedge
+- Evidence of developer or organizational interest
+- Defensible data, workflow, or infrastructure integration
 
-## Prioritization method
+## Recommended sequencing
+1. Validate agent execution replay and approval workflows with technical teams.
+2. Benchmark private-versus-hosted model routing on cost, latency, and quality.
+3. Test reproducibility instrumentation on scientific workloads.
+4. Prototype governed data access using read-only relational workflows.
 
-Ideas were evaluated on novelty, implementation feasibility, expected impact, and effort. Evidence marked as an inference should be validated through interviews, prototype usage, deployment pilots, pricing tests, and retention measurement.
-
-## Recommended validation sequence
-
-1. Prototype exploit validation in isolated environments and test remediation evidence with security operators.
-2. Implement agent policy interception and determine which execution receipts buyers consider audit-grade.
-3. Pilot indoor-air monitoring with predefined outcome and maintenance metrics.
-4. Test developer privacy observation against real build and synchronization workflows.
-5. Validate willingness to migrate to a sovereign development workspace before building broad compatibility.
-
-## General implementation principles
-
-- Prefer local enforcement and privacy-preserving aggregation where possible.
-- Make evidence reproducible, timestamped, and exportable.
-- Separate detection, validation, authorization, and remediation into auditable components.
-- Use open schemas and portable deployment formats to reduce lock-in.
-- Treat security and scientific claims as requiring independent validation.
+## Interpretation note
+Engagement counts and product appearances are demand signals, not proof of willingness to pay. All market conclusions should be verified through interviews, prototypes, and measured workflow outcomes.
