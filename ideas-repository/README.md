@@ -1,17 +1,21 @@
-# Opportunity synthesis
+# Research-derived opportunity repository
 
-## Research basis
-This repository uses only research-input-1. The input signals activity in AI agents for CAD, AI-native scientific analysis, data supply for advanced AI laboratories, amino-acid-oriented discovery, self-improving AI, and generalist audio models.
+## Scope
+This repository converts the supplied technical signals into software opportunities with emphasis on concrete pain, technical depth, implementation feasibility, and identifiable buyers.
 
-## Selection method
-Ideas were selected when the evidence suggested a concrete workflow with identifiable users, technical infrastructure, and a potential business model. Overlapping concepts were consolidated around provenance, evaluation, workflow control, and domain-specific data operations.
+## Highest-confidence themes
+- Authentication and application security failures
+- Agent execution governance and evaluation
+- Developer workflow scale and infrastructure cost
+- Transactional communication continuity
+- Cryptographic migration planning
 
-## Interpretation
-The strongest opportunities are infrastructure or workflow products that make advanced AI systems usable in high-stakes environments. Confidence reflects the strength of the direct signal in the research input, not validated market demand.
+## Interpretation rules
+Evidence is reported as an observed signal from the supplied inputs. Statements about market gaps, willingness to pay, or product differentiation are explicitly treated as inferences until validated through customer interviews, incident datasets, or pilot deployments.
 
 ## Recommended validation sequence
-1. Interview target users in one narrow workflow.
-2. Obtain representative data or a constrained public dataset.
-3. Build a workflow-focused prototype with auditability and human approval.
-4. Measure time saved, error detection, reproducibility, or experiment prioritization.
-5. Validate willingness to pay before expanding integrations.
+1. Select one severe and frequent failure mode.
+2. Interview buyers and operators who own the affected workflow.
+3. Build a narrow read-only or simulation-first prototype.
+4. Measure detection precision, time saved, incident reduction, or infrastructure cost reduction.
+5. Expand only after the workflow demonstrates repeatable value.
