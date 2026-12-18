@@ -1,0 +1,666 @@
+{
+  "run_id": "run-1797564605169",
+  "timestamp": "2026-12-18T03:30:05.169Z",
+  "research_summary": "The supplied inputs show concentrated demand around software supply-chain security, identity protection, agent reliability, developer workflow acceleration, infrastructure cost control, privacy-preserving communications, and post-quantum readiness. Strongest signals combine high engagement with concrete technical failure modes, including authentication bypass, command injection, autofill data exposure, billing-message disruption, large-change review complexity, test execution cost, and tool-connection risk. Product launch signals reinforce demand for agent evaluation, context-aware search, workflow orchestration, browser-based testing, model optimization, and low-friction developer tooling. These are signals rather than proof of willingness to pay; validation should prioritize interviews, incident data, and narrowly scoped pilots.",
+  "top_opportunities": [
+    "Tool-Connection Risk Gateway: high-impact governance layer for rapidly expanding agent integrations, with strong technical defensibility through sandboxing, policy evaluation, and tamper-evident traces.",
+    "Identity Path Analyzer for Authentication Bypass Risk: addresses a severe and concrete security failure mode with clear enterprise buyers and measurable remediation outcomes.",
+    "Agent Workflow Evidence and Evaluation Layer: converts agent experimentation into auditable engineering operations and aligns with multiple demand signals around evaluation, handoffs, and production traces.",
+    "Transactional Mail Continuity Monitor: narrowly scoped, technically feasible, and tied to a costly operational failure that finance and support teams understand.",
+    "Legacy Encoding Command-Injection Scanner: specialized security analysis can differentiate from broad scanners through encoding-aware taint tracking and reproducible proofs."
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Cybersecurity and identity",
+      "ideas": [
+        {
+          "id": "identity-path-analyzer",
+          "title": "Identity Path Analyzer for Authentication Bypass Risk",
+          "problem": "Organizations struggle to detect whether authentication flows, fallback paths, plugins, and configuration changes create account-takeover conditions before exploitation.",
+          "solution": "A continuously running analyzer that maps authentication paths, tests authorized bypass scenarios, ranks exposed accounts, and produces remediation evidence for security teams.",
+          "technical_approach": "Instrument identity gateways and application flows, build a normalized authentication state graph, run safe replay and mutation tests in isolated environments, correlate findings with deployment changes, and generate signed evidence packages.",
+          "stack": [
+            "Go",
+            "TypeScript",
+            "OpenTelemetry",
+            "PostgreSQL",
+            "GraphQL",
+            "Kubernetes",
+            "WebAssembly sandboxing"
+          ],
+          "evidence": [
+            "A high-engagement security signal described an authentication bypass and account-takeover vulnerability.",
+            "The input also shows sustained interest in developer security tooling and automated application testing.",
+            "The opportunity is an inference from recurring identity-failure signals, not confirmation of a specific market gap."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise SaaS",
+            "security assessment subscription",
+            "managed detection service"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 7
+          },
+          "risks": [
+            "Safe testing may be difficult on legacy authentication systems.",
+            "False positives could reduce trust in findings.",
+            "Requires careful authorization controls and strong auditability."
+          ],
+          "tags": [
+            "identity-security",
+            "authentication",
+            "account-takeover",
+            "continuous-testing",
+            "application-security"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Interview security engineering teams about recent authentication incidents and build a read-only flow mapper for two common identity architectures."
+        },
+        {
+          "id": "autofill-leakage-guard",
+          "title": "Sensitive Autofill Leakage Guard",
+          "problem": "Browser and desktop autofill systems can expose names, email addresses, and partial payment data to unintended fields, domains, or telemetry paths.",
+          "solution": "A local-first policy engine that detects suspicious autofill destinations, blocks sensitive field propagation, and gives users and administrators explainable forensic records.",
+          "technical_approach": "Use browser extension and endpoint hooks, classify fields through DOM and accessibility metadata, enforce origin-aware policies, redact local event logs, and provide reproducible test cases for vendor remediation.",
+          "stack": [
+            "Rust",
+            "WebExtensions API",
+            "SQLite",
+            "TypeScript",
+            "OS keychain APIs",
+            "WASM"
+          ],
+          "evidence": [
+            "A prominent security signal described leakage of personal and partial payment information through autofill behavior.",
+            "The input indicates strong attention to privacy and control over personal devices.",
+            "The product is an inference focused on prevention and auditability rather than password management."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "freemium privacy utility",
+            "enterprise endpoint subscription",
+            "browser-integrity licensing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 6
+          },
+          "risks": [
+            "Browser APIs may limit visibility into all autofill operations.",
+            "Blocking behavior can harm usability.",
+            "Sensitive telemetry must not create a new privacy liability."
+          ],
+          "tags": [
+            "privacy",
+            "autofill",
+            "endpoint-security",
+            "data-loss-prevention",
+            "browser-security"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a local prototype that identifies cross-origin autofill events and evaluates precision against synthetic checkout and profile forms."
+        },
+        {
+          "id": "legacy-encoding-scanner",
+          "title": "Legacy Encoding Command-Injection Scanner",
+          "problem": "Mature applications may remain vulnerable to shell escaping failures involving legacy character sets, while conventional scanners miss encoding-dependent paths.",
+          "solution": "A specialized static and dynamic analysis service that traces input through charset conversions, shell construction, and process boundaries, then generates minimal safe reproductions.",
+          "technical_approach": "Combine source analysis, taint tracking, charset mutation corpora, containerized dynamic probes, and framework-specific sink models for command execution and process spawning.",
+          "stack": [
+            "Python",
+            "CodeQL-compatible query layer",
+            "Rust fuzzing engine",
+            "Docker",
+            "PostgreSQL",
+            "SARIF"
+          ],
+          "evidence": [
+            "A high-engagement security signal described command injection caused by shell escaping and legacy character-set handling.",
+            "The issue represents a concrete class of vulnerability with a technically bounded detection problem.",
+            "The opportunity is an inference that specialized encoding analysis can complement general application scanners."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "developer security SaaS",
+            "consulting-assisted licensing",
+            "private artifact scanning"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Coverage across languages and frameworks will be difficult.",
+            "Dynamic probes require strict isolation.",
+            "Customers may prefer bundled security tools over a focused product."
+          ],
+          "tags": [
+            "command-injection",
+            "static-analysis",
+            "fuzzing",
+            "legacy-systems",
+            "secure-development"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Assemble a benchmark corpus of encoding-sensitive command-execution patterns and measure detection against existing static rules."
+        },
+        {
+          "id": "pqca-migration-control",
+          "title": "Post-Quantum Certificate Migration Control Plane",
+          "problem": "Infrastructure teams lack a practical inventory of certificates, algorithms, dependencies, and migration priorities as post-quantum requirements approach.",
+          "solution": "A discovery and planning system that inventories cryptographic assets, models dependency blast radius, tracks hybrid rollout stages, and verifies production readiness.",
+          "technical_approach": "Collect certificate and handshake metadata, build a cryptographic dependency graph, identify algorithm exposure, simulate compatibility matrices, and provide staged policy enforcement with rollback controls.",
+          "stack": [
+            "Go",
+            "Rust",
+            "Prometheus",
+            "PostgreSQL",
+            "Kubernetes operators",
+            "TLS telemetry"
+          ],
+          "evidence": [
+            "The input includes strong interest in a free post-quantum certificate authority and related cryptographic research.",
+            "The combination of certificate operations and algorithmic transition signals a practical migration-management problem.",
+            "Demand for deployment planning is an inference and requires validation with infrastructure owners."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "cryptographic readiness assessment",
+            "managed certificate operations"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Standards and interoperability may continue changing.",
+            "Deep network access is required for accurate inventory.",
+            "Migration urgency differs substantially by sector."
+          ],
+          "tags": [
+            "post-quantum",
+            "certificates",
+            "cryptographic-agility",
+            "infrastructure",
+            "compliance"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Validate the minimum inventory needed by platform teams and prototype passive discovery for certificates, algorithms, and service dependencies."
+        }
+      ]
+    },
+    {
+      "industry": "Developer productivity and software delivery",
+      "ideas": [
+        {
+          "id": "agent-workflow-evidence",
+          "title": "Agent Workflow Evidence and Evaluation Layer",
+          "problem": "Teams using coding agents lack durable visibility into task handoffs, tool calls, regression causes, cost, and whether generated changes meet engineering standards.",
+          "solution": "An observability and evaluation layer that records agent workflows as structured traces, replays tasks in sandboxes, compares outcomes, and enforces policy gates before merge or deployment.",
+          "technical_approach": "Capture model, tool, filesystem, test, and human-approval events; store trace-linked artifacts; run deterministic replay where possible; support rubric-based evaluations, regression suites, and budget controls.",
+          "stack": [
+            "OpenTelemetry",
+            "Python",
+            "TypeScript",
+            "ClickHouse",
+            "PostgreSQL",
+            "Docker",
+            "Object storage"
+          ],
+          "evidence": [
+            "The input shows multiple signals for agent workflow orchestration, handoffs, evaluation, harnesses, and production-trace optimization.",
+            "A separate launch signal explicitly centers on running, comparing, and automating evaluations.",
+            "The opportunity is differentiated by evidence, replay, and governance rather than text generation alone."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "usage-based SaaS",
+            "enterprise developer platform",
+            "private deployment licensing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Agent environments are rapidly changing.",
+            "Trace capture can expose proprietary code and credentials.",
+            "Evaluation metrics may not correlate with production quality."
+          ],
+          "tags": [
+            "agent-evaluation",
+            "developer-tools",
+            "observability",
+            "software-quality",
+            "workflow-governance"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build an SDK that captures tool calls and test outcomes for one coding workflow, then validate whether teams can identify regressions faster."
+        },
+        {
+          "id": "large-change-review-graph",
+          "title": "Change-Scale Review Graph",
+          "problem": "Large pull requests overwhelm reviewers because behavioral impact, dependency relationships, generated code, and risky boundaries are difficult to assess from line diffs.",
+          "solution": "A review workspace that converts large changes into an architectural impact graph, prioritizes risk-bearing paths, and links each recommendation to tests, ownership, and runtime evidence.",
+          "technical_approach": "Parse commits and syntax trees, construct dependency and data-flow graphs, detect API and schema changes, connect changed paths to coverage and production traces, and provide human-verifiable review bundles.",
+          "stack": [
+            "Go",
+            "Tree-sitter",
+            "Neo4j-compatible graph storage",
+            "PostgreSQL",
+            "TypeScript",
+            "OpenTelemetry"
+          ],
+          "evidence": [
+            "A high-engagement developer signal focused on code review for very large changes.",
+            "Other inputs show demand for agents that map user journeys and identify hidden defects.",
+            "The product is an inference that review quality can improve through impact prioritization rather than automated approval."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "per-developer SaaS",
+            "enterprise code-intelligence licensing",
+            "review-assurance services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Repository language coverage must be broad enough to matter.",
+            "Runtime linkage may be unavailable in smaller teams.",
+            "Reviewers may resist opaque prioritization."
+          ],
+          "tags": [
+            "code-review",
+            "dependency-analysis",
+            "software-architecture",
+            "risk-prioritization",
+            "developer-productivity"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype impact ranking for one typed language and compare review time and defect discovery against ordinary line-based review."
+        },
+        {
+          "id": "ci-cost-sharder",
+          "title": "CI Cost and Test-Sharding Optimizer",
+          "problem": "Build and test pipelines become slow and expensive as suites grow, while teams lack reliable ways to split tests without increasing flakiness or reducing coverage.",
+          "solution": "A workload optimizer that learns test duration and dependency behavior, allocates shards across available workers, detects imbalance, and quantifies cost versus feedback-time tradeoffs.",
+          "technical_approach": "Collect historical execution traces, model test-resource requirements, use constrained scheduling, detect flaky tests, support speculative execution, and expose cost-aware policy controls.",
+          "stack": [
+            "Go",
+            "Kubernetes",
+            "Redis",
+            "PostgreSQL",
+            "Prometheus",
+            "gRPC"
+          ],
+          "evidence": [
+            "The input includes a product signal centered on scalable build runners and splitting tests.",
+            "The broader developer-tooling signals show demand for faster feedback and infrastructure efficiency.",
+            "The opportunity is an inference that independent optimization across build systems can create measurable savings."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "usage-based infrastructure SaaS",
+            "enterprise optimization contract",
+            "self-hosted license"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 9,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "Savings depend on sufficient historical workload data.",
+            "Poor scheduling can increase flaky failures.",
+            "Build environments vary widely across organizations."
+          ],
+          "tags": [
+            "continuous-integration",
+            "test-sharding",
+            "build-infrastructure",
+            "cost-optimization",
+            "developer-experience"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Run a historical replay using anonymized test timings to estimate achievable speedup and worker-cost reduction."
+        },
+        {
+          "id": "tool-connection-risk-gateway",
+          "title": "Tool-Connection Risk Gateway",
+          "problem": "Teams connect agent tools and external actions without a clear view of permissions, data flows, side effects, or the exact behavior of each tool.",
+          "solution": "A policy gateway that inventories tool capabilities, simulates calls, redacts sensitive arguments, requires approval for high-risk actions, and records tamper-evident execution logs.",
+          "technical_approach": "Place a proxy between agents and tools, derive capability manifests, execute dry runs in sandboxes, apply attribute-based policies, enforce least privilege, and generate signed audit trails.",
+          "stack": [
+            "Rust",
+            "OPA-compatible policy engine",
+            "TypeScript",
+            "gRPC",
+            "WASM sandboxing",
+            "OpenTelemetry"
+          ],
+          "evidence": [
+            "The input shows explicit interest in inspecting what tool servers do before connection.",
+            "Multiple launch signals involve agent integrations, tool control, and workflow automation.",
+            "The opportunity is an inference focused on runtime governance and verifiability."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise security SaaS",
+            "per-tool usage pricing",
+            "compliance and deployment services"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Proxy compatibility may be difficult across tool implementations.",
+            "Policy configuration can become operationally complex.",
+            "Blocking legitimate actions may frustrate users."
+          ],
+          "tags": [
+            "agent-security",
+            "tool-governance",
+            "least-privilege",
+            "sandboxing",
+            "audit-logging"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement a proxy for a small set of read-only and write-capable tools, then test policy accuracy and operator usability."
+        }
+      ]
+    },
+    {
+      "industry": "Communications and business operations",
+      "ideas": [
+        {
+          "id": "transactional-mail-continuity",
+          "title": "Transactional Mail Continuity Monitor",
+          "problem": "Organizations can suddenly lose billing or transactional email capabilities because of account policies, sender configuration changes, provider dependency, or unnoticed authentication failures.",
+          "solution": "A continuity service that validates sender paths, monitors policy and delivery changes, maintains fallback routing, and provides incident-ready evidence for finance and support teams.",
+          "technical_approach": "Run scheduled synthetic sends, inspect authentication and routing records, compare configuration snapshots, classify bounces and policy events, and orchestrate tested fallback channels without duplicating messages.",
+          "stack": [
+            "Go",
+            "PostgreSQL",
+            "DNS libraries",
+            "SMTP test harness",
+            "Prometheus",
+            "Temporal"
+          ],
+          "evidence": [
+            "A high-engagement operational signal described unexpected loss of company billing email.",
+            "Another input indicates continuing support for sending as third-party accounts, suggesting ongoing configuration and dependency complexity.",
+            "The product-market opportunity is an inference requiring validation with finance and operations teams."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "business continuity SaaS",
+            "per-domain subscription",
+            "managed deliverability service"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 9,
+            "impact": 8,
+            "effort": 5
+          },
+          "risks": [
+            "Fallback delivery can create duplicate or misrouted messages.",
+            "Email policies vary across providers and jurisdictions.",
+            "Customers may underestimate the risk until an outage occurs."
+          ],
+          "tags": [
+            "email-reliability",
+            "business-continuity",
+            "deliverability",
+            "billing-operations",
+            "synthetic-monitoring"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Interview finance operations teams and launch synthetic monitoring for sender authentication, routing, and invoice delivery."
+        }
+      ]
+    },
+    {
+      "industry": "Physical autonomy and industrial software",
+      "ideas": [
+        {
+          "id": "autonomy-replay-lab",
+          "title": "Physical Autonomy Replay and Safety Lab",
+          "problem": "Teams developing autonomous machines lack affordable, reproducible ways to replay sensor events, test edge cases, compare policies, and connect simulation outcomes to physical deployments.",
+          "solution": "A scenario management and replay system that ingests real-world episodes, generates controlled variations, evaluates autonomy policies, and tracks safety evidence across hardware versions.",
+          "technical_approach": "Normalize sensor and actuator streams, use time-synchronized event storage, support deterministic replay, scenario mutation, hardware-in-the-loop adapters, policy scoring, and signed test reports.",
+          "stack": [
+            "C++",
+            "Python",
+            "ROS-compatible adapters",
+            "Object storage",
+            "TimescaleDB",
+            "GPU simulation"
+          ],
+          "evidence": [
+            "The input includes a signal about expanding physical autonomy and several signals around interactive simulation.",
+            "The combination suggests demand for tools that bridge model evaluation and real-world behavior.",
+            "The commercial opportunity is an inference and depends on target vertical selection."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "industrial SaaS",
+            "hardware-in-the-loop lab licensing",
+            "safety validation services"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 10,
+            "effort": 9
+          },
+          "risks": [
+            "Hardware and sensor diversity increases integration cost.",
+            "Safety claims require domain-specific validation.",
+            "Simulation fidelity may be insufficient for critical decisions."
+          ],
+          "tags": [
+            "autonomy",
+            "robotics",
+            "simulation",
+            "safety-validation",
+            "hardware-in-the-loop"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Choose one constrained vehicle or robotic workflow and build a replay format that supports both recorded episodes and simulated perturbations."
+        }
+      ]
+    },
+    {
+      "industry": "Accessibility and human-computer interaction",
+      "ideas": [
+        {
+          "id": "adaptive-code-typography",
+          "title": "Adaptive Code Typography Tester",
+          "problem": "Developers with visual impairments may encounter reduced code legibility, but font and editor choices are rarely evaluated with repeatable, task-specific measurements.",
+          "solution": "A privacy-preserving desktop test suite that measures reading speed, error rates, visual strain proxies, and symbol confusion across code typography configurations.",
+          "technical_approach": "Render controlled code samples, collect task performance and optional self-reports, analyze glyph confusion and contrast, and recommend editor-specific settings without transmitting source code.",
+          "stack": [
+            "Rust",
+            "Tauri",
+            "SQLite",
+            "WebGPU",
+            "TypeScript",
+            "OpenTelemetry"
+          ],
+          "evidence": [
+            "The input includes substantial engagement with an evolving coding font designed for astigmatism.",
+            "The signal indicates a concrete accessibility problem in a professional developer workflow.",
+            "The business opportunity is an inference that measurable configuration guidance can support individuals and employers."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "individual subscription",
+            "enterprise accessibility program",
+            "assessment and certification services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 7,
+            "effort": 5
+          },
+          "risks": [
+            "Self-reported comfort is difficult to standardize.",
+            "Accessibility needs vary substantially by user.",
+            "Enterprise procurement may require clinical or occupational validation."
+          ],
+          "tags": [
+            "accessibility",
+            "developer-tools",
+            "typography",
+            "visual-impairment",
+            "human-computer-interaction"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Create a local benchmark with symbol-discrimination and code-navigation tasks, then test whether recommendations improve measurable outcomes."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "enterprise SaaS",
+      "ideas": [
+        {
+          "id": "identity-path-analyzer",
+          "title": "Identity Path Analyzer for Authentication Bypass Risk"
+        },
+        {
+          "id": "tool-connection-risk-gateway",
+          "title": "Tool-Connection Risk Gateway"
+        },
+        {
+          "id": "pqca-migration-control",
+          "title": "Post-Quantum Certificate Migration Control Plane"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based SaaS",
+      "ideas": [
+        {
+          "id": "agent-workflow-evidence",
+          "title": "Agent Workflow Evidence and Evaluation Layer"
+        },
+        {
+          "id": "ci-cost-sharder",
+          "title": "CI Cost and Test-Sharding Optimizer"
+        }
+      ]
+    },
+    {
+      "business_model": "developer security SaaS",
+      "ideas": [
+        {
+          "id": "legacy-encoding-scanner",
+          "title": "Legacy Encoding Command-Injection Scanner"
+        },
+        {
+          "id": "large-change-review-graph",
+          "title": "Change-Scale Review Graph"
+        }
+      ]
+    },
+    {
+      "business_model": "business continuity SaaS",
+      "ideas": [
+        {
+          "id": "transactional-mail-continuity",
+          "title": "Transactional Mail Continuity Monitor"
+        }
+      ]
+    },
+    {
+      "business_model": "industrial SaaS",
+      "ideas": [
+        {
+          "id": "autonomy-replay-lab",
+          "title": "Physical Autonomy Replay and Safety Lab"
+        }
+      ]
+    },
+    {
+      "business_model": "individual subscription",
+      "ideas": [
+        {
+          "id": "adaptive-code-typography",
+          "title": "Adaptive Code Typography Tester"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Interview security teams about recent authentication bypasses, command-injection incidents, and autofill data exposure events.",
+    "Measure adoption barriers for agent workflow tracing, tool permission controls, and evaluation gates in software teams.",
+    "Collect anonymized continuous-integration timing data to estimate test-sharding savings and flakiness tradeoffs.",
+    "Assess certificate inventory maturity and post-quantum migration timelines across regulated infrastructure teams.",
+    "Test whether finance and operations teams pay for synthetic monitoring and fallback routing for transactional email.",
+    "Compare replay and scenario-generation requirements across one constrained autonomous machine workflow.",
+    "Evaluate measurable accessibility gains from adaptive code typography across common editor configurations."
+  ],
+  "blocked_sources": []
+}
