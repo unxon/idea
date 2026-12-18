@@ -1,0 +1,428 @@
+{
+  "run_id": "run-1797629407046",
+  "timestamp": "2026-12-18T21:30:07.046Z",
+  "research_summary": "The research input highlights strong startup activity around AI agents for CAD, generalist audio models, scientific analysis, biological sequence discovery, frontier-AI data supply, and systems that improve their own performance. The evidence supports technical B2B opportunities in specialized workflows, data infrastructure, evaluation, and scientific tooling, but does not provide detailed customer validation, pricing, or competitive analysis.",
+  "top_opportunities": [
+    "frontier-data-provenance",
+    "cad-agent-verification",
+    "reproducible-science-workbench",
+    "agent-improvement-loop"
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Engineering Software",
+      "ideas": [
+        {
+          "id": "cad-agent-verification",
+          "title": "Verifiable AI Agent for CAD Workflows",
+          "problem": "AI agents operating CAD software may produce designs that are difficult to verify, reproduce, or audit against engineering constraints.",
+          "solution": "Build a CAD-native agent that converts natural-language requirements into parametric designs while continuously checking geometry, tolerances, materials, and constraint compliance.",
+          "technical_approach": "Use a CAD plugin with structured tool calls, parametric feature graphs, constraint solvers, geometry validation, versioned design states, and human approval gates before export.",
+          "stack": [
+            "Python",
+            "TypeScript",
+            "CAD plugin SDK",
+            "PostgreSQL",
+            "Object storage",
+            "Constraint solver",
+            "Containerized worker queue"
+          ],
+          "evidence": [
+            "The input describes AI agents being built for CAD software.",
+            "The input emphasizes specialized AI-native software built by engineering-focused startups."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Per-seat enterprise licensing",
+            "Usage-based compute"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "CAD vendor API limitations",
+            "Incorrect designs could create safety or liability exposure",
+            "Requires domain-specific validation datasets"
+          ],
+          "tags": [
+            "CAD",
+            "engineering",
+            "AI-agents",
+            "verification",
+            "B2B"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Interview mechanical engineering teams about their highest-cost CAD automation and review workflows."
+        }
+      ]
+    },
+    {
+      "industry": "Scientific Research",
+      "ideas": [
+        {
+          "id": "reproducible-science-workbench",
+          "title": "Reproducible Scientific Analysis Workbench",
+          "problem": "Scientific analysis often spans fragmented notebooks, datasets, model versions, and undocumented decisions, making results difficult to reproduce or review.",
+          "solution": "Provide a controlled workspace that captures data lineage, analysis steps, model versions, experiment parameters, and automatically generated reproducibility reports.",
+          "technical_approach": "Combine notebook execution, immutable artifact storage, workflow DAGs, metadata schemas, containerized environments, provenance tracking, and configurable review checkpoints.",
+          "stack": [
+            "Python",
+            "Jupyter-compatible runtime",
+            "PostgreSQL",
+            "Object storage",
+            "Workflow orchestrator",
+            "Docker",
+            "Metadata API"
+          ],
+          "evidence": [
+            "The input describes AI-native scientific analysis tools.",
+            "The input references software intended to help scientists discover cures."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Research-institution licenses",
+            "Enterprise deployment"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Integration complexity with existing laboratory systems",
+            "Sensitive research data requires strong access controls",
+            "Researchers may resist workflow changes"
+          ],
+          "tags": [
+            "scientific-computing",
+            "provenance",
+            "reproducibility",
+            "research-software"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Map the minimum provenance metadata required by one target scientific workflow and prototype an end-to-end report."
+        }
+      ]
+    },
+    {
+      "industry": "Biotechnology",
+      "ideas": [
+        {
+          "id": "sequence-design-review",
+          "title": "Amino-Acid Sequence Design and Review Platform",
+          "problem": "Biological sequence exploration requires comparing many candidate variants while preserving assumptions, evidence, and review history.",
+          "solution": "Create a collaborative platform for generating, ranking, annotating, and reviewing amino-acid sequence candidates with transparent model outputs and experiment tracking.",
+          "technical_approach": "Use sequence embeddings, configurable prediction models, candidate ranking, uncertainty estimates, active-learning queues, experiment records, and role-based review.",
+          "stack": [
+            "Python",
+            "PyTorch",
+            "Sequence-model APIs",
+            "PostgreSQL",
+            "Vector database",
+            "Object storage",
+            "React"
+          ],
+          "evidence": [
+            "The input describes scientific software focused on discovering cures one amino acid at a time.",
+            "The input identifies biotechnology and scientific analysis as active startup themes."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise SaaS",
+            "Per-project research contracts",
+            "Usage-based analysis"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 9
+          },
+          "risks": [
+            "Predictions may not translate to laboratory outcomes",
+            "Requires specialized scientific expertise",
+            "Regulatory and intellectual-property constraints"
+          ],
+          "tags": [
+            "biotech",
+            "protein-design",
+            "sequence-analysis",
+            "drug-discovery"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Validate one narrow sequence-design use case with researchers and identify publicly usable benchmark datasets."
+        }
+      ]
+    },
+    {
+      "industry": "AI Infrastructure",
+      "ideas": [
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier-Model Data Provenance and Quality Exchange",
+          "problem": "Teams supplying data for advanced AI systems need to demonstrate quality, provenance, licensing, contamination controls, and task-specific usefulness.",
+          "solution": "Offer infrastructure for packaging, validating, scoring, and auditablely licensing specialized datasets for model developers.",
+          "technical_approach": "Implement dataset manifests, source lineage, deduplication, contamination checks, quality sampling, schema validation, access-controlled delivery, and usage metering.",
+          "stack": [
+            "Python",
+            "Go",
+            "Object storage",
+            "Columnar data processing",
+            "PostgreSQL",
+            "Data-quality rules engine",
+            "Signed manifests"
+          ],
+          "evidence": [
+            "The input describes a startup supplying data for frontier AI labs.",
+            "The input identifies data operations as a high-stakes startup activity."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Dataset licensing",
+            "Usage-based API",
+            "Enterprise data contracts"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Data rights and licensing disputes",
+            "Quality is highly task-dependent",
+            "Large customers may build internal tooling"
+          ],
+          "tags": [
+            "data-infrastructure",
+            "dataset-quality",
+            "provenance",
+            "AI-labs"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Select one high-value dataset category and define a measurable quality and provenance certification checklist."
+        }
+      ]
+    },
+    {
+      "industry": "Audio Technology",
+      "ideas": [
+        {
+          "id": "audio-model-evaluation",
+          "title": "Generalist Audio Model Evaluation and Deployment Suite",
+          "problem": "Teams building broad audio models need consistent evaluation across speech, music, environmental sound, latency, robustness, and safety dimensions.",
+          "solution": "Build an evaluation and deployment control plane that runs standardized and custom audio benchmarks, compares model versions, and monitors production drift.",
+          "technical_approach": "Support batch and streaming inference, audio preprocessing, benchmark orchestration, human-label review, adversarial test generation, latency tracking, and model-regression alerts.",
+          "stack": [
+            "Python",
+            "PyTorch",
+            "Audio processing libraries",
+            "Kubernetes",
+            "Object storage",
+            "PostgreSQL",
+            "Metrics and tracing system"
+          ],
+          "evidence": [
+            "The input describes engineers building generalist audio models.",
+            "The input highlights audio modeling as a specialized technical startup area."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Developer SaaS",
+            "Enterprise evaluation licenses",
+            "Usage-based inference testing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 7,
+            "effort": 7
+          },
+          "risks": [
+            "Benchmark coverage may be incomplete",
+            "Audio data licensing can be difficult",
+            "Evaluation results may vary by deployment context"
+          ],
+          "tags": [
+            "audio",
+            "machine-learning",
+            "evaluation",
+            "model-ops"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Create a benchmark matrix covering three audio task families and test whether model teams currently lack comparable tooling."
+        }
+      ]
+    },
+    {
+      "industry": "AI Research Infrastructure",
+      "ideas": [
+        {
+          "id": "agent-improvement-loop",
+          "title": "Evidence-Based Self-Improving Agent Control Plane",
+          "problem": "Systems designed to improve themselves can regress, exploit evaluation gaps, or change behavior without a clear record of why performance changed.",
+          "solution": "Provide a control plane for proposing agent changes, running isolated evaluations, comparing behavior traces, and promoting only verified improvements.",
+          "technical_approach": "Use versioned prompts and policies, sandboxed tool execution, trace storage, regression suites, evaluator ensembles, reward-hacking checks, and approval workflows.",
+          "stack": [
+            "Python",
+            "TypeScript",
+            "Container sandbox",
+            "PostgreSQL",
+            "Object storage",
+            "Workflow engine",
+            "Observability pipeline"
+          ],
+          "evidence": [
+            "The input describes research into AI systems that improve themselves.",
+            "The input highlights advanced AI agents and specialized model development."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise SaaS",
+            "Research lab licenses",
+            "Evaluation services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Evaluation metrics may be gamed",
+            "Sandbox escapes or unsafe tool use",
+            "High compute costs for repeated experiments"
+          ],
+          "tags": [
+            "AI-agents",
+            "self-improvement",
+            "evaluation",
+            "safety",
+            "MLOps"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Define a narrow agent task and implement a versioned regression harness with trace-level comparisons."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "B2B SaaS",
+      "ideas": [
+        {
+          "id": "cad-agent-verification",
+          "title": "Verifiable AI Agent for CAD Workflows"
+        },
+        {
+          "id": "reproducible-science-workbench",
+          "title": "Reproducible Scientific Analysis Workbench"
+        },
+        {
+          "id": "sequence-design-review",
+          "title": "Amino-Acid Sequence Design and Review Platform"
+        },
+        {
+          "id": "audio-model-evaluation",
+          "title": "Generalist Audio Model Evaluation and Deployment Suite"
+        },
+        {
+          "id": "agent-improvement-loop",
+          "title": "Evidence-Based Self-Improving Agent Control Plane"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise licensing",
+      "ideas": [
+        {
+          "id": "cad-agent-verification",
+          "title": "Verifiable AI Agent for CAD Workflows"
+        },
+        {
+          "id": "reproducible-science-workbench",
+          "title": "Reproducible Scientific Analysis Workbench"
+        },
+        {
+          "id": "audio-model-evaluation",
+          "title": "Generalist Audio Model Evaluation and Deployment Suite"
+        },
+        {
+          "id": "agent-improvement-loop",
+          "title": "Evidence-Based Self-Improving Agent Control Plane"
+        }
+      ]
+    },
+    {
+      "business_model": "Usage-based services",
+      "ideas": [
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier-Model Data Provenance and Quality Exchange"
+        },
+        {
+          "id": "sequence-design-review",
+          "title": "Amino-Acid Sequence Design and Review Platform"
+        },
+        {
+          "id": "audio-model-evaluation",
+          "title": "Generalist Audio Model Evaluation and Deployment Suite"
+        }
+      ]
+    },
+    {
+      "business_model": "Dataset and research licensing",
+      "ideas": [
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier-Model Data Provenance and Quality Exchange"
+        },
+        {
+          "id": "sequence-design-review",
+          "title": "Amino-Acid Sequence Design and Review Platform"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "What CAD tasks have the highest manual review cost and strongest safety requirements?",
+    "Which scientific workflows most need reproducibility and data-lineage tooling?",
+    "Which amino-acid sequence design tasks have accessible benchmark data and clear buyers?",
+    "What data quality, licensing, and provenance requirements do advanced AI teams currently enforce?",
+    "Which audio-model benchmarks are missing coverage for production use cases?",
+    "How should self-improving agents be evaluated for regressions, reward hacking, and unsafe tool use?"
+  ],
+  "blocked_sources": [],
+  "quality_notes": [
+    "Only one research input was provided.",
+    "Source content is directional and contains limited market, customer, pricing, and competitive evidence.",
+    "Ideas were deduplicated around distinct technical workflow opportunities.",
+    "Confidence is medium where the input supports a theme but not a validated customer problem.",
+    "No external sources were used.",
+    "Validated total ideas: 6"
+  ]
+}
