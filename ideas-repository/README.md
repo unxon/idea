@@ -1,21 +1,13 @@
-# Research-derived opportunity repository
+# Software Opportunity Repository
 
-## Scope
-This repository converts the supplied technical signals into software opportunities with emphasis on concrete pain, technical depth, implementation feasibility, and identifiable buyers.
+## Research basis
+The repository is derived solely from research-input-1, which signals investment and founder activity in CAD agents, scientific analysis, frontier-model data supply, protein or amino-acid discovery, self-improving AI, and generalist audio models.
 
-## Highest-confidence themes
-- Authentication and application security failures
-- Agent execution governance and evaluation
-- Developer workflow scale and infrastructure cost
-- Transactional communication continuity
-- Cryptographic migration planning
+## Prioritization logic
+Opportunities were prioritized for technical defensibility, identifiable enterprise workflows, measurable evaluation criteria, and potential for structured data or workflow lock-in. Highly regulated or laboratory-dependent concepts received lower feasibility scores and higher effort scores.
 
-## Interpretation rules
-Evidence is reported as an observed signal from the supplied inputs. Statements about market gaps, willingness to pay, or product differentiation are explicitly treated as inferences until validated through customer interviews, incident datasets, or pilot deployments.
-
-## Recommended validation sequence
-1. Select one severe and frequent failure mode.
-2. Interview buyers and operators who own the affected workflow.
-3. Build a narrow read-only or simulation-first prototype.
-4. Measure detection precision, time saved, incident reduction, or infrastructure cost reduction.
-5. Expand only after the workflow demonstrates repeatable value.
+## Suggested validation sequence
+1. Validate the data-quality and AI-evaluation infrastructure concepts with model-development teams.
+2. Test scientific-analysis and CAD workflows with narrow, domain-specific pilots.
+3. Treat sequence discovery as a longer-horizon partnership opportunity requiring computational and laboratory validation.
+4. Benchmark audio tooling against one narrowly defined task before expanding into generalist workloads.
