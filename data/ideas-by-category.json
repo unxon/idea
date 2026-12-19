@@ -1,115 +1,450 @@
 {
-  "run_id": "run-1796765406839",
-  "timestamp": "2026-12-08T21:30:06.839Z",
+  "run_id": "run-1797715808434",
+  "timestamp": "2026-12-19T21:30:08.434Z",
   "counts": {
-    "industries": 2,
-    "business_models": 0,
-    "total_ideas": 1
+    "industries": 4,
+    "business_models": 6,
+    "total_ideas": 7
   },
   "ideas_by_industry": [
     {
-      "industry": "Healthcare Operations",
+      "industry": "Engineering and Design Software",
       "ideas": [
         {
-          "id": "care-gap-agent-orchestrator",
-          "title": "Care Gap Agent Orchestrator",
-          "problem": "Patient-care tasks can fall through the cracks when coordination spans clinicians, records, scheduling, and follow-up workflows.",
-          "solution": "A workflow engine that detects unresolved care tasks, assigns them to specialized agents or staff, and tracks completion with evidence and escalation rules.",
-          "technical_approach": "Ingest structured and unstructured care events, normalize them into a task graph, use retrieval-constrained agents for recommendations, and require human approval for clinical actions. Maintain immutable audit logs and configurable escalation policies.",
+          "id": "cad-agent-workbench",
+          "title": "AI Agent Workbench for Parametric CAD",
+          "problem": "CAD workflows require repetitive modeling, constraint management, design review, and translation of natural-language requirements into precise edits.",
+          "solution": "A domain-specific agent that creates, modifies, validates, and explains parametric CAD designs while requiring human approval for consequential changes.",
+          "technical_approach": "Parse CAD files into a constraint and feature graph; combine multimodal models with tool calling for CAD operations; execute edits in isolated sandboxes; run geometry, constraint, and manufacturability checks before exporting revisions.",
           "stack": [
             "Python",
-            "FastAPI",
+            "TypeScript",
+            "CAD kernel integration",
             "PostgreSQL",
-            "FHIR-compatible data model",
-            "Temporal",
-            "Event-driven workers",
-            "OpenTelemetry"
+            "Object storage",
+            "Kubernetes",
+            "GPU inference"
           ],
           "evidence": [
-            "The research input describes AI agents designed to keep patient care from falling through the cracks.",
-            "The research input identifies healthcare startup activity centered on internal programming languages and operational care workflows."
+            "The research input describes AI agents for CAD software as a startup focus.",
+            "The input highlights founding-engineer activity around specialized technical AI products."
           ],
           "sources": [
             "research-input-1"
           ],
           "business_models": [
-            "B2B SaaS",
-            "Per-seat enterprise pricing",
-            "Usage-based workflow pricing"
+            "Per-seat subscription",
+            "Enterprise deployment",
+            "Usage-based inference"
           ],
           "scores": {
-            "novelty": 7,
+            "novelty": 8,
             "feasibility": 7,
             "impact": 9,
-            "effort": 6
+            "effort": 8
           },
           "risks": [
-            "Clinical liability and regulatory requirements",
-            "Low-quality or incomplete source records",
-            "Integration complexity with healthcare systems"
+            "CAD integrations may be difficult to maintain.",
+            "Incorrect geometry or constraints could create costly downstream errors.",
+            "Enterprise buyers may require private deployment and extensive validation."
           ],
           "tags": [
-            "healthcare",
-            "care-coordination",
+            "cad",
+            "engineering",
             "agents",
-            "workflow-automation",
-            "auditability"
+            "simulation",
+            "enterprise-software"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Interview care-operations leaders and map one non-diagnostic workflow from intake through escalation."
+          "next_action": "Interview mechanical design teams to identify one high-frequency CAD workflow suitable for a constrained pilot."
+        },
+        {
+          "id": "design-review-traceability",
+          "title": "Automated CAD Design Review and Change Traceability",
+          "problem": "Design reviews often rely on manual comparison of revisions, scattered comments, and difficult-to-audit rationale for engineering changes.",
+          "solution": "A review system that compares CAD revisions, detects geometry and constraint changes, summarizes design impact, and maintains an auditable approval trail.",
+          "technical_approach": "Build revision-aware geometry diffs; map changes to requirements and comments; use retrieval over project documentation; generate review summaries with deterministic validation links; integrate approval workflows and exportable audit records.",
+          "stack": [
+            "TypeScript",
+            "Python",
+            "Geometry processing",
+            "Graph database",
+            "PostgreSQL",
+            "Document search",
+            "WebAssembly"
+          ],
+          "evidence": [
+            "The input identifies CAD agents as an emerging technical software category.",
+            "The opportunity extends the same CAD workflow into review, validation, and traceability rather than unrestricted generation."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Per-engineer subscription",
+            "Enterprise compliance package",
+            "Integration licensing"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Geometry-diff accuracy may vary by file format.",
+            "Teams may resist changing established review processes.",
+            "Requirements and CAD metadata can be inconsistent."
+          ],
+          "tags": [
+            "cad",
+            "design-review",
+            "version-control",
+            "compliance",
+            "engineering"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Prototype revision comparison for one supported CAD format and measure reviewer time saved."
         }
       ]
     },
     {
-      "id": "benefits-payment-verifier",
-      "title": "Benefits Payment Verifier",
-      "problem": "Employees and administrators can struggle to determine whether expenses qualify for tax-advantaged health benefit accounts and how payments should be routed.",
-      "solution": "A rules-driven payment and documentation layer that verifies eligibility, requests missing evidence, and routes approved expenses through the appropriate account.",
-      "technical_approach": "Build a versioned policy engine, merchant and receipt classification pipeline, secure document storage, and exception queue. Use machine learning only for extraction and classification, with deterministic rules and review for final decisions.",
-      "stack": [
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "Rules engine",
-        "OCR pipeline",
-        "Tokenized payment integration",
-        "React"
-      ],
-      "evidence": [
-        "The research input describes a startup focused on fixing HSA and FSA payments.",
-        "The example emphasizes building payment infrastructure around a specific benefits problem experienced by the founding engineer."
-      ],
-      "sources": [
-        "research-input-1"
-      ],
-      "business_models": [
-        "B2B2C SaaS",
-        "Transaction fees",
-        "Employer contracts"
-      ],
-      "scores": {
-        "novelty": 6,
-        "feasibility": 8,
-        "impact": 8,
-        "effort": 7
-      },
-      "risks": [
-        "Benefits-policy variation",
-        "Payment compliance and fraud exposure",
-        "Employer and administrator integration requirements"
-      ],
-      "tags": [
-        "fintech",
-        "healthcare",
-        "payments",
-        "benefits",
-        "compliance"
-      ],
-      "status": "new",
-      "confidence": "high",
-      "next_action": "Collect anonymized denial and reimbursement scenarios and define a minimal eligibility ruleset."
+      "industry": "Scientific Research and Biotechnology",
+      "ideas": [
+        {
+          "id": "scientific-analysis-copilot",
+          "title": "AI-Native Scientific Analysis Workspace",
+          "problem": "Researchers spend substantial time cleaning experimental data, selecting analyses, reproducing notebooks, and translating results into documented conclusions.",
+          "solution": "A reproducible workspace that converts experimental questions into inspectable analysis plans, executes validated workflows, and preserves data lineage and assumptions.",
+          "technical_approach": "Use structured experiment schemas, notebook and pipeline execution, retrieval over protocols and prior results, statistical validation checks, provenance graphs, and human approval before result publication.",
+          "stack": [
+            "Python",
+            "Jupyter-compatible execution",
+            "DuckDB",
+            "Object storage",
+            "PostgreSQL",
+            "Workflow orchestration",
+            "Container isolation"
+          ],
+          "evidence": [
+            "The research input describes AI-native scientific analysis tools.",
+            "The input connects the opportunity to high-value scientific discovery and experienced technical teams."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Research-team subscription",
+            "Institutional license",
+            "Private-cloud deployment"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Scientific conclusions require expert oversight.",
+            "Data formats and laboratory systems are fragmented.",
+            "Validation requirements may lengthen sales cycles."
+          ],
+          "tags": [
+            "science",
+            "data-analysis",
+            "reproducibility",
+            "laboratory",
+            "workflow-automation"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Select one experimental domain and define a benchmark covering data import, analysis correctness, and reproducibility."
+        },
+        {
+          "id": "sequence-discovery-loop",
+          "title": "Closed-Loop Protein and Amino-Acid Discovery Platform",
+          "problem": "Biological discovery teams must navigate large sequence spaces while coordinating computational predictions, experiment selection, and laboratory results.",
+          "solution": "A platform that ranks candidate sequences, proposes the next experiments, tracks results, and continuously updates discovery models.",
+          "technical_approach": "Combine sequence embeddings, uncertainty-aware prediction, active learning, experiment scheduling, laboratory-result ingestion, and versioned candidate registries with reproducible model evaluation.",
+          "stack": [
+            "Python",
+            "PyTorch",
+            "PostgreSQL",
+            "Object storage",
+            "Workflow orchestration",
+            "Experiment API connectors",
+            "GPU infrastructure"
+          ],
+          "evidence": [
+            "The input describes scientific discovery focused on amino acids and cures.",
+            "The input also highlights specialized scientific analysis as a growing software direction."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise research license",
+            "Milestone-based partnerships",
+            "Usage-based compute"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 5,
+            "impact": 10,
+            "effort": 10
+          },
+          "risks": [
+            "Biological predictions may not transfer to laboratory outcomes.",
+            "Wet-lab integration and validation are expensive.",
+            "Regulatory, safety, and intellectual-property constraints may apply."
+          ],
+          "tags": [
+            "biotech",
+            "protein-design",
+            "active-learning",
+            "drug-discovery",
+            "laboratory-automation"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Validate a narrow use case using public sequence data and simulated experiments before pursuing laboratory integrations."
+        }
+      ]
+    },
+    {
+      "industry": "AI Infrastructure and Data Operations",
+      "ideas": [
+        {
+          "id": "frontier-data-quality-control",
+          "title": "Data Provenance and Quality Control for Advanced AI Training",
+          "problem": "Advanced model teams need reliable, traceable, domain-specific data but often lack unified tooling for sourcing, evaluating, deduplicating, and auditing datasets.",
+          "solution": "A secure data operations layer that manages sourcing workflows, annotator or supplier performance, quality scoring, provenance, and dataset release gates.",
+          "technical_approach": "Create immutable dataset manifests, lineage graphs, configurable quality checks, disagreement sampling, privacy filters, supplier scorecards, and active-learning queues for targeted review.",
+          "stack": [
+            "Python",
+            "TypeScript",
+            "PostgreSQL",
+            "Object storage",
+            "Data lineage graph",
+            "Queue workers",
+            "Containerized evaluators"
+          ],
+          "evidence": [
+            "The input describes a startup supplying data for frontier AI laboratories.",
+            "The input emphasizes high-stakes operational work around technical AI companies."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Annual enterprise subscription",
+            "Per-record processing",
+            "Managed data operations"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Data rights and licensing may be difficult to verify.",
+            "Quality metrics differ across model-training tasks.",
+            "Sensitive datasets require strong security and governance."
+          ],
+          "tags": [
+            "ai-infrastructure",
+            "data-quality",
+            "provenance",
+            "governance",
+            "machine-learning-operations"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a minimum product for dataset manifests, provenance, and configurable quality gates using one training-data workflow."
+        },
+        {
+          "id": "agent-improvement-control-plane",
+          "title": "Continuous Evaluation and Self-Improvement Control Plane",
+          "problem": "AI systems regress as prompts, tools, models, and policies change, while teams lack a reliable loop for diagnosing failures and safely selecting improvements.",
+          "solution": "A control plane that captures traces, generates evaluation cases, tests candidate changes, detects regressions, and promotes improvements under explicit policies.",
+          "technical_approach": "Collect structured traces; maintain a versioned evaluation corpus; use model-based and deterministic graders; run parallel candidate evaluations; apply regression gates; support rollback and human review.",
+          "stack": [
+            "TypeScript",
+            "Python",
+            "PostgreSQL",
+            "Event streaming",
+            "Object storage",
+            "Container execution",
+            "Observability APIs"
+          ],
+          "evidence": [
+            "The input describes research into AI that improves itself.",
+            "The input also shows a broader trend toward specialized AI engineering infrastructure."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Developer subscription",
+            "Usage-based evaluation",
+            "Enterprise governance tier"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Automated graders can encode misleading objectives.",
+            "Evaluation data may become stale or overfit.",
+            "Uncontrolled optimization could increase operational or safety risk."
+          ],
+          "tags": [
+            "ai-agents",
+            "evaluation",
+            "observability",
+            "optimization",
+            "developer-tools"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement trace capture and regression testing for one agent workflow, then benchmark detection of known failures."
+        }
+      ]
+    },
+    {
+      "industry": "Audio and Media Technology",
+      "ideas": [
+        {
+          "id": "audio-model-development-studio",
+          "title": "Generalist Audio Model Development Studio",
+          "problem": "Teams building audio models need unified tooling for multimodal dataset preparation, task-specific fine-tuning, evaluation, and low-latency deployment.",
+          "solution": "A developer platform for training and serving audio models across speech, environmental sound, music, and mixed-audio tasks with dataset and evaluation versioning.",
+          "technical_approach": "Support waveform and spectrogram pipelines, dataset segmentation, augmentation, model fine-tuning, task-specific evaluation, streaming inference, and deployment monitoring.",
+          "stack": [
+            "Python",
+            "PyTorch",
+            "Audio preprocessing libraries",
+            "Object storage",
+            "GPU orchestration",
+            "gRPC",
+            "WebAudio-compatible clients"
+          ],
+          "evidence": [
+            "The input describes building generalist audio models as an early-stage technical focus.",
+            "The input indicates demand for specialized AI products built by experienced engineers."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Developer subscription",
+            "GPU and inference usage",
+            "Enterprise private deployment"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Training and serving audio models can be compute-intensive.",
+            "Audio licensing and consent requirements may constrain datasets.",
+            "Model quality varies substantially across audio domains."
+          ],
+          "tags": [
+            "audio",
+            "machine-learning",
+            "multimodal",
+            "developer-tools",
+            "inference"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Choose one audio task with measurable public benchmarks and ship a dataset-to-deployment prototype."
+        }
+      ]
     }
   ],
-  "ideas_by_business_model": []
+  "ideas_by_business_model": [
+    {
+      "business_model": "Per-seat subscription",
+      "ideas": [
+        {
+          "id": "cad-agent-workbench",
+          "title": "AI Agent Workbench for Parametric CAD"
+        },
+        {
+          "id": "scientific-analysis-copilot",
+          "title": "AI-Native Scientific Analysis Workspace"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise private deployment",
+      "ideas": [
+        {
+          "id": "cad-agent-workbench",
+          "title": "AI Agent Workbench for Parametric CAD"
+        },
+        {
+          "id": "scientific-analysis-copilot",
+          "title": "AI-Native Scientific Analysis Workspace"
+        },
+        {
+          "id": "audio-model-development-studio",
+          "title": "Generalist Audio Model Development Studio"
+        }
+      ]
+    },
+    {
+      "business_model": "Usage-based infrastructure",
+      "ideas": [
+        {
+          "id": "frontier-data-quality-control",
+          "title": "Data Provenance and Quality Control for Advanced AI Training"
+        },
+        {
+          "id": "agent-improvement-control-plane",
+          "title": "Continuous Evaluation and Self-Improvement Control Plane"
+        },
+        {
+          "id": "audio-model-development-studio",
+          "title": "Generalist Audio Model Development Studio"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise research license",
+      "ideas": [
+        {
+          "id": "sequence-discovery-loop",
+          "title": "Closed-Loop Protein and Amino-Acid Discovery Platform"
+        }
+      ]
+    },
+    {
+      "business_model": "Managed operations",
+      "ideas": [
+        {
+          "id": "frontier-data-quality-control",
+          "title": "Data Provenance and Quality Control for Advanced AI Training"
+        }
+      ]
+    },
+    {
+      "business_model": "Milestone-based partnerships",
+      "ideas": [
+        {
+          "id": "sequence-discovery-loop",
+          "title": "Closed-Loop Protein and Amino-Acid Discovery Platform"
+        }
+      ]
+    }
+  ]
 }
