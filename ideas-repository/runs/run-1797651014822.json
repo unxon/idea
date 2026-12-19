@@ -1,0 +1,514 @@
+{
+  "run_id": "run-1797651014822",
+  "timestamp": "2026-12-19T03:30:14.822Z",
+  "research_summary": "The supplied research indicates strong demand for trustworthy developer infrastructure, especially around formal verification, secure software supply chains, agent permissions, parallel coding workflows, reproducible AI evaluation, efficient local inference, and simulation for robotics and hardware. Additional signals point to overloaded expert review processes, privacy-sensitive offline search, and practical multimodal automation. The strongest opportunities are infrastructure products with measurable reliability, security, cost, or throughput improvements rather than generic conversational interfaces.",
+  "top_opportunities": [
+    "agent-permission-control",
+    "software-supply-chain-attestation",
+    "model-evaluation-ledger",
+    "local-inference-orchestrator",
+    "simulation-data-factory"
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Developer Infrastructure",
+      "ideas": [
+        {
+          "id": "agent-permission-control",
+          "title": "Policy Control Plane for Autonomous Software Agents",
+          "problem": "Autonomous coding and operations agents can access APIs, repositories, credentials, and deployment systems without sufficiently granular controls, making accidental or malicious actions difficult to prevent and audit.",
+          "solution": "Provide a policy enforcement layer that defines permitted tools, data scopes, environments, approval thresholds, and emergency shutdown rules for each agent and workflow.",
+          "technical_approach": "Intercept tool calls through a broker, evaluate signed policies against identity, task, resource, environment, and risk context, require human approval for sensitive actions, and maintain tamper-evident audit logs with replayable decisions.",
+          "stack": [
+            "Go",
+            "Rust",
+            "Open Policy Agent",
+            "PostgreSQL",
+            "Redis",
+            "OpenTelemetry",
+            "Kubernetes"
+          ],
+          "evidence": [
+            "Multiple supplied products emphasize controlling how autonomous agents access and execute APIs.",
+            "Several supplied products focus on parallel coding agents, software factories, and agent-generated production changes.",
+            "This is a high-confidence inference that governance and observability become necessary as agent autonomy expands."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "enterprise license",
+            "usage-based API"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Policy models may be difficult to configure correctly.",
+            "Customers may require deep integration with existing identity and deployment systems.",
+            "False approvals or excessive blocking could reduce adoption."
+          ],
+          "tags": [
+            "agent-security",
+            "policy-engine",
+            "auditability",
+            "developer-infrastructure"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype a broker that mediates tool calls for one coding workflow and demonstrate policy-based blocking, approval, and replay."
+        },
+        {
+          "id": "software-supply-chain-attestation",
+          "title": "Continuous Signing-Key and Dependency Attestation Monitor",
+          "problem": "Compromised accounts, signing keys, dependencies, and build systems can silently distribute malicious software before organizations detect the breach.",
+          "solution": "Monitor build provenance, signing identities, dependency changes, release artifacts, and unusual publishing behavior, then produce verifiable incident timelines and automated containment actions.",
+          "technical_approach": "Ingest build events and artifact metadata, construct a provenance graph, compare releases against behavioral baselines, validate cryptographic attestations, rotate or revoke affected credentials, and expose evidence packages for incident response.",
+          "stack": [
+            "Rust",
+            "Go",
+            "Sigstore-compatible attestations",
+            "OpenTelemetry",
+            "ClickHouse",
+            "Object storage",
+            "WebAssembly"
+          ],
+          "evidence": [
+            "The supplied research reports a breach involving hijacked accounts and a software package signing key.",
+            "The supplied research also includes concerns about source-availability changes in major infrastructure software.",
+            "These signals support demand for independent release integrity and provenance monitoring."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "managed security service",
+            "enterprise license"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 6
+          },
+          "risks": [
+            "Integration requires access to sensitive build and identity events.",
+            "Cryptographic provenance does not prevent every compromise.",
+            "Security buyers may expect extensive compliance coverage."
+          ],
+          "tags": [
+            "software-supply-chain",
+            "release-security",
+            "provenance",
+            "incident-response"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a collector for artifact signatures and release metadata, then generate a provenance graph and simulated compromise alert."
+        },
+        {
+          "id": "verified-kernel-workbench",
+          "title": "Evidence-Driven Verification Workbench for Accelerated Kernels",
+          "problem": "High-performance numerical kernels are difficult to optimize while preserving correctness, and benchmark claims may not reflect production workloads or edge cases.",
+          "solution": "Offer a workflow that links kernel implementations to formal specifications, generated tests, performance measurements, and reviewable proof or counterexample artifacts.",
+          "technical_approach": "Compile kernels into an intermediate representation, generate boundary and randomized tests, connect invariant checks to a proof assistant, run hardware-aware benchmarks, and preserve signed evidence for every optimization.",
+          "stack": [
+            "Rust",
+            "Lean-compatible proof tooling",
+            "LLVM",
+            "Python",
+            "CUDA-compatible abstractions",
+            "SQLite",
+            "WebAssembly"
+          ],
+          "evidence": [
+            "The supplied research includes formal verification of accelerator kernels.",
+            "The supplied research also highlights bugs in a parser described as verified, indicating that verification claims need independent evidence and testing.",
+            "Benchmark reliability is explicitly questioned in the supplied research."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "developer subscription",
+            "enterprise license",
+            "verification-as-a-service"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 5
+          },
+          "risks": [
+            "Formalization expertise is scarce.",
+            "Hardware-specific behavior may complicate reproducibility.",
+            "Proof artifacts can be expensive to generate and maintain."
+          ],
+          "tags": [
+            "formal-methods",
+            "kernel-optimization",
+            "benchmarking",
+            "reproducibility"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Select one numerical kernel family and build a minimal pipeline combining specification checks, generated tests, and reproducible benchmark reports."
+        }
+      ]
+    },
+    {
+      "industry": "Artificial Intelligence Infrastructure",
+      "ideas": [
+        {
+          "id": "model-evaluation-ledger",
+          "title": "Reproducible Evaluation Ledger for AI Systems",
+          "problem": "AI benchmarks are often non-reproducible, vulnerable to task leakage, poorly matched to production workloads, or presented without enough information to assess confidence.",
+          "solution": "Create an evaluation ledger that records datasets, prompts, model versions, hardware, sampling settings, costs, statistical uncertainty, failure categories, and independent reruns.",
+          "technical_approach": "Use immutable experiment manifests, dataset versioning, controlled execution environments, adversarial contamination checks, stratified sampling, confidence intervals, and differential comparison across model and hardware configurations.",
+          "stack": [
+            "Python",
+            "DuckDB",
+            "Docker",
+            "Object storage",
+            "Jupyter-compatible reports",
+            "PostgreSQL",
+            "OpenTelemetry"
+          ],
+          "evidence": [
+            "The supplied research directly questions the validity of AI benchmarks.",
+            "The supplied research shows rapid proliferation of model releases and deployment targets.",
+            "This supports a need for transparent, comparable, and production-oriented evaluation."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "research organization license",
+            "consulting-enabled subscription"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Evaluation providers may disagree on methodology.",
+            "Benchmark data can become stale quickly.",
+            "Customers may prefer favorable internal measurements over independent results."
+          ],
+          "tags": [
+            "ai-evaluation",
+            "benchmark-integrity",
+            "mlops",
+            "reproducibility"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement an experiment manifest format and reproduce three contrasting model evaluations with cost, latency, accuracy, and uncertainty reported together."
+        },
+        {
+          "id": "local-inference-orchestrator",
+          "title": "Cost-Aware Local Inference Orchestrator",
+          "problem": "Teams deploying models on local or edge hardware must balance latency, memory, throughput, privacy, model quality, and energy consumption across heterogeneous devices.",
+          "solution": "Provide an orchestrator that automatically selects quantization, batching, model variants, and hardware execution paths based on workload requirements and observed performance.",
+          "technical_approach": "Collect hardware capability profiles, compile model graphs into optimized runtimes, run calibration and quality checks, route requests using latency and cost objectives, and fall back across local devices without sending sensitive data externally.",
+          "stack": [
+            "C++",
+            "Rust",
+            "ONNX-compatible graphs",
+            "WebAssembly",
+            "Prometheus",
+            "SQLite",
+            "gRPC"
+          ],
+          "evidence": [
+            "The supplied research reports unexpectedly high inference throughput on consumer hardware.",
+            "Additional research highlights faster desktop execution through specialized accelerators and very low-latency CPU inference.",
+            "These are strong signals for practical, privacy-preserving local deployment tooling."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "developer subscription",
+            "enterprise edge license",
+            "usage-based optimization service"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "Hardware support fragmentation is substantial.",
+            "Optimization gains may vary by model architecture.",
+            "Quality regressions from compression require careful monitoring."
+          ],
+          "tags": [
+            "edge-ai",
+            "inference-optimization",
+            "privacy",
+            "hardware-acceleration"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Benchmark a small set of open models across CPU and consumer accelerator configurations, then implement policy-based routing by latency and memory budget."
+        }
+      ]
+    },
+    {
+      "industry": "Robotics and Industrial Engineering",
+      "ideas": [
+        {
+          "id": "simulation-data-factory",
+          "title": "Scenario Factory for Robot Training and Validation",
+          "problem": "Robotics teams need large, diverse, repeatable environments for training and testing, but manually creating realistic scenes, physics variations, and failure cases is slow and expensive.",
+          "solution": "Provide a scenario-generation system that turns structured requirements into editable 3D environments, randomized physics conditions, sensor configurations, and validation suites.",
+          "technical_approach": "Represent scenes as versioned declarative specifications, generate procedural geometry and materials, expose deterministic physics seeds, synthesize sensor streams, and compare simulated behavior against real-world calibration data.",
+          "stack": [
+            "Python",
+            "C++",
+            "OpenUSD-compatible scene graphs",
+            "Physics engine",
+            "CUDA-compatible simulation",
+            "gRPC",
+            "Object storage"
+          ],
+          "evidence": [
+            "The supplied research includes products for creating realistic 3D simulation environments.",
+            "Other supplied products focus on training agents in 3D CAD and real physics.",
+            "The combination signals demand for tools that reduce simulation setup and validation effort."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "simulation compute usage",
+            "enterprise license"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 5
+          },
+          "risks": [
+            "Sim-to-real transfer may remain difficult.",
+            "High-fidelity simulation can be computationally expensive.",
+            "Industrial customers may require proprietary asset integrations."
+          ],
+          "tags": [
+            "robotics",
+            "simulation",
+            "synthetic-data",
+            "industrial-ai"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a narrow scenario generator for one manipulation task with configurable geometry, friction, lighting, and sensor noise, then compare simulated and physical test outcomes."
+        },
+        {
+          "id": "hardware-design-agent-guardrails",
+          "title": "Traceable Hardware Design Review Pipeline",
+          "problem": "AI-assisted hardware design can generate many candidate layouts and components, but electrical, mechanical, manufacturing, and safety constraints are difficult to track across iterations.",
+          "solution": "Build a design review pipeline that connects generated proposals to requirements, simulations, component constraints, manufacturing rules, and human approvals.",
+          "technical_approach": "Parse structured requirements, maintain a constraint graph, invoke electronic and mechanical simulation tools, run design-rule checks, score manufacturability and supply risk, and preserve traceable decisions for each revision.",
+          "stack": [
+            "Python",
+            "TypeScript",
+            "PostgreSQL",
+            "Graph database",
+            "STEP-compatible geometry",
+            "SPICE-compatible simulation",
+            "Containerized workers"
+          ],
+          "evidence": [
+            "The supplied research includes an AI agent for building hardware products.",
+            "Other supplied research highlights 3D CAD, physics-based training, robotics, and simulation environments.",
+            "This supports a deeper opportunity in traceability and validation rather than simple design generation."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise license",
+            "design-review service",
+            "usage-based simulation"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 8,
+            "effort": 5
+          },
+          "risks": [
+            "Interoperability with engineering tools may be complex.",
+            "Incorrect recommendations could create safety or compliance exposure.",
+            "Domain-specific validation data may be difficult to obtain."
+          ],
+          "tags": [
+            "hardware",
+            "cad",
+            "design-verification",
+            "manufacturing"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Prototype a requirements-to-design-rule graph for a simple board or enclosure and connect it to one simulation and one manufacturability check."
+        }
+      ]
+    },
+    {
+      "industry": "Research and Knowledge Operations",
+      "ideas": [
+        {
+          "id": "review-workflow-allocation",
+          "title": "Evidence-Based Expert Review Allocation System",
+          "problem": "Expert review queues are overloaded, while submissions vary widely in complexity, overlap, quality, and conflict risk.",
+          "solution": "Provide a transparent allocation system that estimates review effort, detects conflicts and duplicate work, routes items to appropriate expertise, and measures review quality without replacing expert judgment.",
+          "technical_approach": "Extract structured claims and topics, build expertise and workload graphs, estimate uncertainty and review effort, assign independent reviewers under conflict constraints, and analyze agreement and missed-error patterns.",
+          "stack": [
+            "Python",
+            "TypeScript",
+            "PostgreSQL",
+            "Graph database",
+            "Search index",
+            "Workflow engine",
+            "Data visualization"
+          ],
+          "evidence": [
+            "The supplied research describes overloaded academic review processes and broken peer review incentives.",
+            "Other supplied research emphasizes the importance of reliable verification and independent evaluation.",
+            "This indicates demand for workflow infrastructure that improves allocation and accountability."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "institutional SaaS",
+            "enterprise license",
+            "managed review operations"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Users may resist algorithmic recommendations in sensitive decisions.",
+            "Expertise inference can encode bias.",
+            "Confidential submissions require strong data isolation."
+          ],
+          "tags": [
+            "expert-workflows",
+            "review-operations",
+            "research-integrity",
+            "allocation"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Model a review queue with synthetic submissions and reviewer profiles, then test whether effort and conflict-aware routing reduces delay and duplicate assignments."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "B2B SaaS",
+      "ideas": [
+        {
+          "id": "agent-permission-control",
+          "title": "Policy Control Plane for Autonomous Software Agents"
+        },
+        {
+          "id": "software-supply-chain-attestation",
+          "title": "Continuous Signing-Key and Dependency Attestation Monitor"
+        },
+        {
+          "id": "model-evaluation-ledger",
+          "title": "Reproducible Evaluation Ledger for AI Systems"
+        },
+        {
+          "id": "review-workflow-allocation",
+          "title": "Evidence-Based Expert Review Allocation System"
+        }
+      ]
+    },
+    {
+      "business_model": "enterprise license",
+      "ideas": [
+        {
+          "id": "agent-permission-control",
+          "title": "Policy Control Plane for Autonomous Software Agents"
+        },
+        {
+          "id": "software-supply-chain-attestation",
+          "title": "Continuous Signing-Key and Dependency Attestation Monitor"
+        },
+        {
+          "id": "verified-kernel-workbench",
+          "title": "Evidence-Driven Verification Workbench for Accelerated Kernels"
+        },
+        {
+          "id": "simulation-data-factory",
+          "title": "Scenario Factory for Robot Training and Validation"
+        },
+        {
+          "id": "hardware-design-agent-guardrails",
+          "title": "Traceable Hardware Design Review Pipeline"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based infrastructure",
+      "ideas": [
+        {
+          "id": "local-inference-orchestrator",
+          "title": "Cost-Aware Local Inference Orchestrator"
+        },
+        {
+          "id": "simulation-data-factory",
+          "title": "Scenario Factory for Robot Training and Validation"
+        },
+        {
+          "id": "hardware-design-agent-guardrails",
+          "title": "Traceable Hardware Design Review Pipeline"
+        }
+      ]
+    },
+    {
+      "business_model": "developer subscription",
+      "ideas": [
+        {
+          "id": "verified-kernel-workbench",
+          "title": "Evidence-Driven Verification Workbench for Accelerated Kernels"
+        },
+        {
+          "id": "local-inference-orchestrator",
+          "title": "Cost-Aware Local Inference Orchestrator"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Which regulated industries are actively deploying autonomous software agents with API access and require approval, audit, or rollback controls?",
+    "What minimum provenance metadata do enterprise build systems retain for release artifacts and signing events?",
+    "Which production AI teams lack reproducible evaluation infrastructure despite running frequent model or prompt changes?",
+    "Which local inference workloads have the strongest combination of privacy requirements, latency sensitivity, and hardware-cost pressure?",
+    "Which robotics and industrial teams currently spend the most time creating simulation scenarios and validating sim-to-real transfer?",
+    "What review organizations have measurable delays, reviewer shortages, or duplicate-review problems that can support a workflow pilot?"
+  ],
+  "blocked_sources": []
+}
