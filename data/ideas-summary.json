@@ -1,11 +1,10 @@
 {
-  "run_id": "run-1796679006921",
-  "timestamp": "2026-12-07T21:30:06.921Z",
-  "research_summary": "No usable research inputs were available after filtering.",
+  "run_id": "run-1797802207881",
+  "timestamp": "2026-12-20T21:30:07.881Z",
+  "research_summary": "The research input highlights strong investment in autonomous agents, AI security, AI search, developer tooling, robotics, advanced computing hardware, disaster response, cross-border fintech, academic intellectual-property protection, and AI-native consumer workflows. It also surfaces risks around security incidents, unreliable AI detection, organizational complexity, and the fragility of generic app-builder businesses.",
   "top_opportunities": [],
   "recommended_next_queries": [],
   "quality_notes": [
-    "No usable cleaned inputs were available.",
-    "Validated total ideas: 0"
+    "Validated total ideas: 1"
   ]
 }
