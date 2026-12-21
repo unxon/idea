@@ -1,17 +1,21 @@
-# Research-Derived Software Opportunity Repository
+# Research-derived software opportunities
 
-## Scope
-This run synthesizes supplied public technical signals into software opportunities with emphasis on concrete pain, technical depth, implementation feasibility, and observable demand.
+## Primary thesis
+The inputs point toward a market shift from basic AI assistance toward controlled automation. The highest-signal opportunities help organizations verify, constrain, simulate, audit, and recover from automated actions.
 
-## Interpretation guidance
-- Engagement counts and launch frequency are treated as demand signals, not proof of revenue.
-- Statements labeled as signals or inferences require customer validation.
-- Scores use a 1–10 scale. Higher effort means greater implementation difficulty.
-- Ideas prioritize infrastructure, governance, privacy, accessibility, and domain-specific workflows over generic AI interfaces.
+## Selection criteria
+- Clear operational or financial pain
+- Evidence of demand or attention in the inputs
+- Technical depth beyond prompt orchestration
+- Feasible initial product scope
+- Potential for recurring revenue
+- Measurable improvement in safety, cost, speed, or reliability
 
-## Recommended validation sequence
-1. Interview target users with the most expensive or risky version of each problem.
-2. Collect representative workflows and failure cases.
-3. Build a narrow technical prototype with measurable success criteria.
-4. Test willingness to pay before expanding integrations.
-5. Reassess competitive overlap and regulatory exposure before production deployment.
+## Recommended sequencing
+1. Start with the agent evaluation sandbox or assurance control plane because both can serve multiple industries.
+2. Add finance evidence workflows as a vertical application with stronger willingness to pay.
+3. Expand into cyber-resilience orchestration after establishing integrations and audit capabilities.
+4. Treat local runtime monitoring and storage optimization as technically strong but more infrastructure-intensive follow-on products.
+
+## Validation plan
+For each opportunity, interview prospective operators, obtain representative workflows, define measurable failure modes, and run a narrow pilot with audit logging enabled. Prioritize products where a customer can quantify reduced review effort, prevented incidents, faster recovery, or verified financial savings.
