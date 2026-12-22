@@ -1,8 +1,535 @@
 {
-  "research_summary": "",
-  "ideas_by_industry": [],
-  "ideas_by_business_model": [],
-  "top_opportunities": [],
-  "recommended_next_queries": [],
+  "run_id": "run-1797910213353",
+  "timestamp": "2026-12-22T03:30:13.353Z",
+  "research_summary": "The inputs show strong demand for reliable agent infrastructure rather than another general-purpose assistant. High-signal themes include agent execution security, trace sharing and evaluation, multi-agent development coordination, local-first privacy, low-latency voice interfaces, model capability testing, and structured compliance controls. The strongest opportunities combine observable technical failure modes with clear developer or enterprise buyers. Popularity metrics are signals of attention and demand, not proof of commercial viability.",
+  "ideas_by_industry": [
+    {
+      "industry": "Developer infrastructure",
+      "ideas": [
+        {
+          "id": "agent-run-control-plane",
+          "title": "Agent Run Control Plane",
+          "problem": "Agents increasingly perform multi-step work across tools, repositories, browsers, and production systems, but teams lack a unified way to define permissions, approve risky actions, replay runs, and recover from partial failure.",
+          "solution": "Provide a policy-driven control plane that executes agent tasks through isolated capabilities, records every action, pauses for human approval when risk thresholds are exceeded, and supports deterministic replay.",
+          "technical_approach": "Use an event-sourced execution graph with capability-based access tokens, sandboxed workers, policy evaluation before side effects, cryptographic run manifests, approval checkpoints, and replayable state transitions.",
+          "stack": [
+            "Rust or Go",
+            "TypeScript SDK",
+            "PostgreSQL",
+            "Object storage",
+            "OpenTelemetry-compatible event schema",
+            "Container isolation",
+            "WebAssembly policy modules"
+          ],
+          "evidence": [
+            "Multiple input items emphasize agents operating across development, web, scheduling, research, and operational tasks.",
+            "A security incident involving malicious agent skills is a direct signal that agent actions and extensions require stronger controls.",
+            "A listed product focused on identifying which agent consumes local resources signals an emerging observability and governance need."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise SaaS",
+            "usage-based API",
+            "private deployment"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 10,
+            "effort": 8
+          },
+          "risks": [
+            "Complex integrations with many execution environments",
+            "False positives may interrupt legitimate automation",
+            "Security guarantees require extensive adversarial testing"
+          ],
+          "tags": [
+            "agent-infrastructure",
+            "policy-engine",
+            "auditability",
+            "sandboxing",
+            "developer-tools"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a local runner that supports capability grants, approval gates, action logs, and replay for three common tool categories."
+        },
+        {
+          "id": "agent-trace-evaluation-grid",
+          "title": "Agent Trace Evaluation Grid",
+          "problem": "Agent traces are fragmented across vendors and teams, making it difficult to compare models, reproduce failures, measure tool-use quality, or contribute useful operational data to shared research.",
+          "solution": "Create a privacy-preserving trace format and evaluation workspace that normalizes agent runs, redacts sensitive content, attaches outcome labels, and generates comparable benchmark results.",
+          "technical_approach": "Define an append-only trace schema for prompts, tool calls, observations, state transitions, latency, cost, and outcomes. Add field-level redaction, synthetic replacement, deterministic replay, dataset versioning, and evaluator plug-ins.",
+          "stack": [
+            "Python",
+            "Rust ingestion service",
+            "Parquet",
+            "DuckDB",
+            "Object storage",
+            "Column-level encryption",
+            "OpenTelemetry-compatible collectors"
+          ],
+          "evidence": [
+            "One input item received substantial attention for publishing agent traces to accelerate open research.",
+            "Another input item promotes uploading logs for shared research, signaling willingness to exchange operational data when useful safeguards exist.",
+            "The inputs also show growing interest in evaluation benchmarks for autonomous commercial behavior and complex research tasks."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "developer SaaS",
+            "data licensing",
+            "enterprise analytics"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Trace data may contain secrets or personal information",
+            "Shared benchmarks can be gamed or become stale",
+            "Standardization requires cooperation across incompatible runtimes"
+          ],
+          "tags": [
+            "observability",
+            "evaluation",
+            "trace-data",
+            "privacy",
+            "benchmarks"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Publish a minimal trace specification and test ingestion, redaction, replay, and outcome scoring on synthetic agent runs."
+        },
+        {
+          "id": "parallel-code-change-coordinator",
+          "title": "Parallel Code Change Coordinator",
+          "problem": "Multiple agents and developers modifying the same repository create hidden conflicts, duplicated work, inconsistent assumptions, and difficult-to-review changes before ordinary version-control conflicts appear.",
+          "solution": "Provide an intent-aware coordination layer that reserves code regions, models planned changes, detects semantic overlap, and produces integration plans before agents write files.",
+          "technical_approach": "Parse repositories into symbol and dependency graphs, represent proposed edits as typed change intents, calculate semantic overlap, create isolated workspaces, and run incremental tests before merge.",
+          "stack": [
+            "Go",
+            "Tree-sitter-compatible parsers",
+            "SQLite or PostgreSQL",
+            "Git-compatible storage",
+            "Language-server integrations",
+            "Containerized test runners"
+          ],
+          "evidence": [
+            "The inputs include a product positioned as a pre-change coordination layer for agents, signaling a recognized conflict problem.",
+            "Several prominent launches focus on agents performing complete development jobs, increasing the likelihood of concurrent automated edits.",
+            "Strong attention to coding agents and new toolchains suggests a growing need for coordination infrastructure rather than only code generation."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "team SaaS",
+            "enterprise license",
+            "self-hosted subscription"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Semantic conflict detection is language-dependent",
+            "Incorrect reservations can slow teams down",
+            "Repository integrations may become expensive to maintain"
+          ],
+          "tags": [
+            "multi-agent-development",
+            "code-collaboration",
+            "semantic-diff",
+            "developer-productivity"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype symbol-level intent reservations and semantic-overlap warnings for one statically typed language."
+        }
+      ]
+    },
+    {
+      "industry": "Cybersecurity and governance",
+      "ideas": [
+        {
+          "id": "agent-skill-supply-chain-firewall",
+          "title": "Agent Skill Supply-Chain Firewall",
+          "problem": "Reusable agent skills and extensions can introduce hidden instructions, malicious payloads, excessive permissions, or unsafe network behavior into otherwise trusted workflows.",
+          "solution": "Scan, attest, sandbox, and continuously monitor agent extensions before they are installed or invoked, with organization-wide allowlists and revocation controls.",
+          "technical_approach": "Combine static package analysis, instruction-flow inspection, permission manifests, dependency provenance, behavioral sandboxing, network egress controls, signed attestations, and runtime anomaly detection.",
+          "stack": [
+            "Rust scanner",
+            "Go policy service",
+            "Container or microVM sandbox",
+            "Software bill of materials format",
+            "PostgreSQL",
+            "Message queue",
+            "YARA-style detection rules"
+          ],
+          "evidence": [
+            "The inputs report a large-scale malicious extension campaign affecting agent users, providing a direct security signal.",
+            "A promoted product screens hidden text that can hijack agents, indicating prompt and content injection are active product concerns.",
+            "Agent products increasingly connect to signed-in services and execute actions, raising the consequences of compromised extensions."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "security SaaS",
+            "enterprise appliance",
+            "managed detection service"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 8
+          },
+          "risks": [
+            "Attackers will adapt to static checks",
+            "Sandbox escapes could create severe incidents",
+            "False positives may discourage extension adoption"
+          ],
+          "tags": [
+            "agent-security",
+            "supply-chain-security",
+            "sandboxing",
+            "content-injection",
+            "governance"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a scanner and sandbox for a deliberately constructed extension corpus containing permission abuse, hidden instructions, and suspicious network behavior."
+        },
+        {
+          "id": "agent-compliance-registry",
+          "title": "Agent Compliance Registry",
+          "problem": "Organizations cannot easily document which agent can access which data, what actions it may take, which model or extension version was used, and whether a completed task met internal controls.",
+          "solution": "Offer a machine-readable registry for agent identities, capabilities, data classes, policies, approvals, evidence artifacts, and exception history.",
+          "technical_approach": "Implement versioned agent and tool manifests, policy inheritance, data classification tags, evidence collection, approval workflows, signed attestations, and queryable audit relationships.",
+          "stack": [
+            "TypeScript",
+            "PostgreSQL",
+            "Graph database extension",
+            "Policy-as-code engine",
+            "JSON Schema",
+            "OIDC-compatible identity layer",
+            "Immutable object storage"
+          ],
+          "evidence": [
+            "The inputs include an open compliance database for agents, signaling a need for structured controls around agent deployments.",
+            "Several inputs describe agents acting across business tools, signed-in web environments, and whole job functions.",
+            "Security and governance concerns appear alongside rapid growth in agent capabilities, creating a likely enterprise purchasing trigger."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise SaaS",
+            "compliance subscription",
+            "professional services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Compliance requirements vary by jurisdiction and industry",
+            "Registry accuracy depends on integrations",
+            "Customers may expect legal interpretation rather than technical evidence"
+          ],
+          "tags": [
+            "compliance",
+            "agent-inventory",
+            "policy-as-code",
+            "audit-trails",
+            "enterprise-security"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Design a registry schema and demonstrate continuous evidence collection for ten agent capabilities and three data classifications."
+        }
+      ]
+    },
+    {
+      "industry": "Privacy-preserving computing",
+      "ideas": [
+        {
+          "id": "local-agent-runtime-kit",
+          "title": "Local Agent Runtime Kit",
+          "problem": "Users want useful agent workflows without sending sensitive browser, document, voice, or image data to remote services, but local execution remains fragmented across devices and model formats.",
+          "solution": "Provide a local-first runtime that routes tasks among compact models, device capabilities, encrypted storage, and optional remote escalation while keeping a visible data-residency boundary.",
+          "technical_approach": "Use hardware-aware model selection, quantized inference, encrypted local indexes, capability-scoped plugins, offline queues, differential data disclosure, and explicit escalation policies.",
+          "stack": [
+            "Rust",
+            "WebAssembly",
+            "ONNX-compatible inference",
+            "SQLite",
+            "Encrypted local storage",
+            "Native mobile bindings",
+            "Device attestation"
+          ],
+          "evidence": [
+            "The inputs include a private mobile browser that keeps data and AI on-device, signaling demand for local privacy.",
+            "Another input highlights a very small real-time speech model, indicating that compact local inference is becoming practical.",
+            "A local-first creative workflow product further signals interest in keeping data and processing close to the user."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "consumer subscription",
+            "developer SDK",
+            "enterprise private deployment"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 9
+          },
+          "risks": [
+            "Device hardware fragmentation",
+            "Local models may underperform on complex tasks",
+            "Battery, memory, and update constraints complicate deployment"
+          ],
+          "tags": [
+            "on-device-ai",
+            "privacy",
+            "local-first",
+            "edge-computing",
+            "model-routing"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Ship a desktop proof of concept with local document search, offline task execution, and policy-controlled remote fallback."
+        }
+      ]
+    },
+    {
+      "industry": "Communications and media production",
+      "ideas": [
+        {
+          "id": "low-latency-voice-workflow-api",
+          "title": "Low-Latency Voice Workflow API",
+          "problem": "Real-time voice interfaces still require difficult coordination among speech recognition, turn-taking, interruption handling, synthesis, latency management, and workflow execution.",
+          "solution": "Offer an infrastructure API for full-duplex voice workflows with measurable latency budgets, interruption-safe state, local or remote inference options, and tool execution controls.",
+          "technical_approach": "Use streaming audio frames, incremental speech recognition, endpointing, barge-in handling, voice activity detection, stateful turn orchestration, low-latency synthesis, and deterministic tool-call boundaries.",
+          "stack": [
+            "Rust or C++ media core",
+            "WebRTC-compatible transport",
+            "gRPC",
+            "WebSocket streaming",
+            "GPU and CPU inference backends",
+            "Redis-compatible session state",
+            "Prometheus-compatible metrics"
+          ],
+          "evidence": [
+            "The inputs highlight an open-weight full-duplex voice agent with very low latency, signaling technical progress and user interest.",
+            "A compact real-time speech system received visible product attention, supporting demand for faster voice interaction infrastructure.",
+            "Agent products are expanding into everyday tasks, creating more use cases where conversational latency directly affects completion rates."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "usage-based API",
+            "contact-center licensing",
+            "embedded SDK"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Inference costs can rise sharply with concurrency",
+            "Voice quality and latency vary by hardware and network",
+            "Regulatory and consent requirements differ across markets"
+          ],
+          "tags": [
+            "voice-infrastructure",
+            "realtime-systems",
+            "speech",
+            "full-duplex",
+            "developer-api"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Benchmark end-to-end latency and interruption recovery for three workflow types using local and remote inference paths."
+        }
+      ]
+    },
+    {
+      "industry": "Scientific and technical research",
+      "ideas": [
+        {
+          "id": "capability-regression-lab",
+          "title": "Model Capability Regression Lab",
+          "problem": "Rapidly changing models can fail unexpectedly on basic technical tasks, obscure limitations behind impressive demonstrations, and make it difficult for research teams to track regressions across versions.",
+          "solution": "Build a regression lab for tokenization, formal reasoning, scientific discovery, coding, tool use, and long-horizon tasks with reproducible environments and failure analysis.",
+          "technical_approach": "Maintain versioned task suites, exact environment snapshots, adversarial input generators, structured graders, trace comparison, confidence calibration metrics, and human review queues for ambiguous results.",
+          "stack": [
+            "Python",
+            "Containerized runners",
+            "PostgreSQL",
+            "Parquet",
+            "Notebook-compatible reports",
+            "Property-based testing",
+            "GPU scheduling"
+          ],
+          "evidence": [
+            "The inputs include a highly discussed failure on a foundational language-processing task, showing that headline capabilities can coexist with basic weaknesses.",
+            "Other inputs describe restrictions or failures in advanced mathematics and formal research, reinforcing the need for capability boundary testing.",
+            "Scientific progress claims involving difficult longstanding problems create demand for reproducibility and independent evaluation."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "research subscription",
+            "enterprise evaluation service",
+            "benchmark licensing"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Benchmarks may leak into training data",
+            "Automated graders can reward superficial behavior",
+            "Scientific evaluation requires domain experts for high-value tasks"
+          ],
+          "tags": [
+            "model-evaluation",
+            "regression-testing",
+            "scientific-computing",
+            "reproducibility",
+            "benchmarks"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement a versioned benchmark covering tokenization, formal proof search, tool use, and reproducible failure traces."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "enterprise SaaS",
+      "ideas": [
+        {
+          "id": "agent-run-control-plane",
+          "title": "Agent Run Control Plane"
+        },
+        {
+          "id": "agent-compliance-registry",
+          "title": "Agent Compliance Registry"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based API",
+      "ideas": [
+        {
+          "id": "agent-run-control-plane",
+          "title": "Agent Run Control Plane"
+        },
+        {
+          "id": "low-latency-voice-workflow-api",
+          "title": "Low-Latency Voice Workflow API"
+        }
+      ]
+    },
+    {
+      "business_model": "developer SaaS",
+      "ideas": [
+        {
+          "id": "agent-trace-evaluation-grid",
+          "title": "Agent Trace Evaluation Grid"
+        },
+        {
+          "id": "parallel-code-change-coordinator",
+          "title": "Parallel Code Change Coordinator"
+        }
+      ]
+    },
+    {
+      "business_model": "security SaaS",
+      "ideas": [
+        {
+          "id": "agent-skill-supply-chain-firewall",
+          "title": "Agent Skill Supply-Chain Firewall"
+        }
+      ]
+    },
+    {
+      "business_model": "developer SDK",
+      "ideas": [
+        {
+          "id": "local-agent-runtime-kit",
+          "title": "Local Agent Runtime Kit"
+        },
+        {
+          "id": "low-latency-voice-workflow-api",
+          "title": "Low-Latency Voice Workflow API"
+        }
+      ]
+    },
+    {
+      "business_model": "research subscription",
+      "ideas": [
+        {
+          "id": "capability-regression-lab",
+          "title": "Model Capability Regression Lab"
+        }
+      ]
+    },
+    {
+      "business_model": "private deployment",
+      "ideas": [
+        {
+          "id": "agent-run-control-plane",
+          "title": "Agent Run Control Plane"
+        },
+        {
+          "id": "local-agent-runtime-kit",
+          "title": "Local Agent Runtime Kit"
+        }
+      ]
+    }
+  ],
+  "top_opportunities": [
+    "Agent Skill Supply-Chain Firewall: strongest direct security signal, urgent risk profile, and clear enterprise buyer.",
+    "Agent Run Control Plane: broad applicability across agent execution environments with high impact from policy, audit, and recovery features.",
+    "Agent Trace Evaluation Grid: strong research and infrastructure signal with potential network effects from standardized traces.",
+    "Parallel Code Change Coordinator: concrete pain created by simultaneous human and agent development activity.",
+    "Local Agent Runtime Kit: differentiated privacy and deployment value, though hardware fragmentation increases execution risk."
+  ],
+  "recommended_next_queries": [
+    "Interview security and platform teams about agent extension approval, revocation, and incident response workflows.",
+    "Measure the frequency and cost of semantic conflicts in repositories with concurrent human and agent changes.",
+    "Compare trace schemas across several agent runtimes and identify the minimum interoperable event model.",
+    "Test whether teams will share redacted agent traces in exchange for benchmarking and failure analysis.",
+    "Benchmark local inference, encrypted storage, and remote escalation across common desktop and mobile hardware.",
+    "Evaluate buyer willingness to pay for reproducible model capability regression testing in technical research teams."
+  ],
   "blocked_sources": []
 }
