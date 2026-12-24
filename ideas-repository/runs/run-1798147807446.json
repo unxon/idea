@@ -1,0 +1,377 @@
+{
+  "run_id": "run-1798147807446",
+  "timestamp": "2026-12-24T21:30:07.446Z",
+  "research_summary": "The research input signals strong startup activity around AI-native engineering tools, scientific analysis, frontier-model data operations, self-improving AI systems, protein discovery, and generalist audio models. The opportunities below translate those signals into implementable software products while noting that the evidence is directional and based on a single research input.",
+  "top_opportunities": [
+    "cad-agent-verifier",
+    "frontier-data-provenance",
+    "adaptive-model-eval-loop",
+    "scientific-workflow-auditor",
+    "protein-design-experiment-planner"
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Scientific Research",
+      "ideas": [
+        {
+          "id": "scientific-workflow-auditor",
+          "title": "Scientific Analysis Workflow Auditor",
+          "problem": "Researchers often combine notebooks, scripts, datasets, and external tools in ways that make scientific results difficult to reproduce or audit.",
+          "solution": "Capture every analysis step, input version, parameter, model output, and transformation into a machine-readable provenance record with automated reproducibility checks.",
+          "technical_approach": "Instrument notebook and command-line execution; create immutable dataset and artifact manifests; use workflow graphs to detect undocumented dependencies; run scheduled re-execution and compare statistical outputs.",
+          "stack": [
+            "Python",
+            "Jupyter integration",
+            "OpenTelemetry",
+            "PostgreSQL",
+            "Object storage",
+            "Workflow scheduler",
+            "Container runtime"
+          ],
+          "evidence": [
+            "The input describes AI-native scientific analysis tools.",
+            "The input emphasizes software intended to help scientists discover cures."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Research-institution license",
+            "Compliance and audit package"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Scientific workflows vary widely across disciplines.",
+            "Sensitive research data may require private deployment.",
+            "Reproducibility does not guarantee scientific validity."
+          ],
+          "tags": [
+            "scientific-computing",
+            "provenance",
+            "reproducibility",
+            "research-software"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Select one analysis domain and build an instrumented prototype that recreates a published-style workflow from raw input to final result."
+        }
+      ]
+    },
+    {
+      "industry": "Machine Learning Infrastructure",
+      "ideas": [
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier Model Data Provenance and Quality Control",
+          "problem": "Organizations supplying training and evaluation data need to prove origin, licensing status, quality, transformations, and contamination risk across large data pipelines.",
+          "solution": "Offer a data lineage system that assigns every asset a provenance record, automated quality score, licensing evidence, duplication report, and downstream-use history.",
+          "technical_approach": "Build ingestion connectors and content-addressed manifests; fingerprint and cluster near-duplicates; apply schema, toxicity, PII, and modality checks; expose lineage through APIs and review queues.",
+          "stack": [
+            "Python",
+            "Rust",
+            "Apache Parquet",
+            "Columnar query engine",
+            "Object storage",
+            "PostgreSQL",
+            "Queue system",
+            "Policy engine"
+          ],
+          "evidence": [
+            "The input describes a startup supplying data for frontier AI labs.",
+            "The input identifies frontier AI data operations as a high-stakes business activity."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Usage-based data processing",
+            "Enterprise SaaS",
+            "Data governance consulting"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "Licensing verification may require legal review.",
+            "Data processing can be computationally expensive.",
+            "Customers may resist exposing sensitive pipeline metadata."
+          ],
+          "tags": [
+            "ML-infrastructure",
+            "data-governance",
+            "provenance",
+            "data-quality",
+            "AI-safety"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a local pipeline that fingerprints a mixed dataset, identifies duplicates, records transformations, and generates an auditable quality report."
+        },
+        {
+          "id": "adaptive-model-eval-loop",
+          "title": "Adaptive Evaluation and Rollback System for Self-Improving Models",
+          "problem": "Models that improve through automated iteration can regress, exploit evaluation gaps, or change behavior without a clear audit trail.",
+          "solution": "Provide an evaluation control plane that maintains capability and safety benchmarks, compares model versions, detects regressions, and automatically gates or rolls back updates.",
+          "technical_approach": "Combine versioned model registries, scenario-based evaluations, adversarial test generation, statistical significance checks, human review queues, and policy-based deployment gates.",
+          "stack": [
+            "Python",
+            "Go",
+            "PostgreSQL",
+            "Object storage",
+            "Kubernetes",
+            "Evaluation workers",
+            "Metrics database",
+            "API gateway"
+          ],
+          "evidence": [
+            "The input describes research into AI systems that improve themselves.",
+            "The input references advanced AI research and model-building activity."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise SaaS",
+            "Per-evaluation usage pricing",
+            "Managed model governance"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Evaluation metrics may be gamed or become stale.",
+            "Automated rollback policies can interrupt useful experimentation.",
+            "Safety claims require careful validation and customer-specific controls."
+          ],
+          "tags": [
+            "model-evaluation",
+            "MLOps",
+            "AI-safety",
+            "rollback",
+            "continuous-learning"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Build a versioned evaluation runner with regression thresholds for a small set of language or vision model behaviors."
+        }
+      ]
+    },
+    {
+      "industry": "Biotechnology and Life Sciences",
+      "ideas": [
+        {
+          "id": "protein-design-experiment-planner",
+          "title": "Protein Design Experiment Planner",
+          "problem": "Protein researchers need to prioritize candidate sequences and experiments while balancing predicted function, uncertainty, cost, and laboratory throughput.",
+          "solution": "Provide a planning system that ranks candidate amino-acid sequences, explains trade-offs, tracks experiments, and updates recommendations from measured results.",
+          "technical_approach": "Import sequence and assay data; combine embedding-based similarity, structure or function predictors, uncertainty estimates, and constrained optimization; maintain a feedback loop from laboratory outcomes.",
+          "stack": [
+            "Python",
+            "Scientific Python libraries",
+            "Sequence database",
+            "PostgreSQL",
+            "GPU inference workers",
+            "Optimization library",
+            "Experiment API"
+          ],
+          "evidence": [
+            "The input describes scientific software helping researchers discover cures.",
+            "The input specifically references work involving amino acids and scientific discovery."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Per-project research license",
+            "Usage-based GPU inference"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 9
+          },
+          "risks": [
+            "Predictions may not transfer to wet-lab results.",
+            "Biological data can be sparse, proprietary, or noisy.",
+            "Laboratory integration and validation cycles are slow."
+          ],
+          "tags": [
+            "biotech",
+            "protein-design",
+            "amino-acids",
+            "active-learning",
+            "laboratory-workflows"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Partner with a computational biology team and validate ranking quality on an existing sequence-to-assay dataset."
+        }
+      ]
+    },
+    {
+      "industry": "Audio and Media Technology",
+      "ideas": [
+        {
+          "id": "audio-model-evaluation-suite",
+          "title": "Generalist Audio Model Evaluation Suite",
+          "problem": "Audio models must handle speech, music, environmental sound, and mixed recordings, but teams lack unified tests for quality, robustness, latency, and failure modes.",
+          "solution": "Offer a modality-aware evaluation suite that runs standardized and custom audio tests, identifies degradation by sound type, and produces comparable release reports.",
+          "technical_approach": "Build dataset adapters, audio perturbation generators, transcription and perceptual metrics, embedding-based retrieval tests, latency measurements, and human-review sampling.",
+          "stack": [
+            "Python",
+            "Audio processing libraries",
+            "GPU workers",
+            "Object storage",
+            "PostgreSQL",
+            "Metrics dashboard",
+            "Containerized evaluation jobs"
+          ],
+          "evidence": [
+            "The input describes startup work on generalist audio models.",
+            "The input indicates interest in advanced model development across specialized modalities."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Developer SaaS",
+            "Usage-based evaluation runs",
+            "Enterprise private deployment"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 7,
+            "effort": 6
+          },
+          "risks": [
+            "Perceptual quality metrics may disagree with human judgments.",
+            "Evaluation datasets can embed demographic or language bias.",
+            "Audio data rights and privacy must be managed carefully."
+          ],
+          "tags": [
+            "audio",
+            "model-evaluation",
+            "multimodal",
+            "machine-learning",
+            "quality-assurance"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Define a benchmark covering speech, music, environmental sound, and noisy mixtures, then compare two open model checkpoints."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "B2B SaaS",
+      "ideas": [
+        {
+          "id": "cad-agent-verifier",
+          "title": "CAD Agent Verification Workbench"
+        },
+        {
+          "id": "scientific-workflow-auditor",
+          "title": "Scientific Analysis Workflow Auditor"
+        },
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier Model Data Provenance and Quality Control"
+        },
+        {
+          "id": "adaptive-model-eval-loop",
+          "title": "Adaptive Evaluation and Rollback System for Self-Improving Models"
+        },
+        {
+          "id": "audio-model-evaluation-suite",
+          "title": "Generalist Audio Model Evaluation Suite"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise license",
+      "ideas": [
+        {
+          "id": "cad-agent-verifier",
+          "title": "CAD Agent Verification Workbench"
+        },
+        {
+          "id": "scientific-workflow-auditor",
+          "title": "Scientific Analysis Workflow Auditor"
+        }
+      ]
+    },
+    {
+      "business_model": "Usage-based processing",
+      "ideas": [
+        {
+          "id": "frontier-data-provenance",
+          "title": "Frontier Model Data Provenance and Quality Control"
+        },
+        {
+          "id": "protein-design-experiment-planner",
+          "title": "Protein Design Experiment Planner"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise governance",
+      "ideas": [
+        {
+          "id": "adaptive-model-eval-loop",
+          "title": "Adaptive Evaluation and Rollback System for Self-Improving Models"
+        }
+      ]
+    },
+    {
+      "business_model": "Research license",
+      "ideas": [
+        {
+          "id": "protein-design-experiment-planner",
+          "title": "Protein Design Experiment Planner"
+        }
+      ]
+    },
+    {
+      "business_model": "Developer SaaS",
+      "ideas": [
+        {
+          "id": "audio-model-evaluation-suite",
+          "title": "Generalist Audio Model Evaluation Suite"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Which CAD file formats and manufacturing checks create the highest-cost review failures for engineering teams?",
+    "What data lineage, licensing, contamination, and quality checks are required by frontier model data buyers?",
+    "Which regression and safety evaluations are mandatory before deploying self-improving models?",
+    "Which scientific disciplines have the largest reproducibility and workflow-audit gaps?",
+    "Which protein-design datasets contain reliable sequence, assay, and experimental outcome pairs?",
+    "What audio model failure modes are most expensive for production users across speech, music, and environmental sound?"
+  ],
+  "blocked_sources": [],
+  "quality_notes": [
+    "Only research-input-1 was available.",
+    "Source evidence is directional and emphasizes startup themes rather than validated customer demand.",
+    "Company and publication names were omitted in favor of generic descriptions.",
+    "Ideas were deduplicated across overlapping AI research, evaluation, and data infrastructure themes.",
+    "Effort scores are interpreted as implementation difficulty, where higher means more effort.",
+    "Validated total ideas: 5"
+  ]
+}
