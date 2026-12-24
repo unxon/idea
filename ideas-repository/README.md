@@ -1,29 +1,14 @@
-# Software Opportunity Research Repository
+# Software Ideas Repository
 
-## Research scope
+## Synthesis
+The source indicates concentrated activity in AI-native CAD, scientific analysis, frontier-model data supply, self-improving AI, protein discovery, and generalist audio models.
 
-This repository translates the supplied public technical signals into software opportunities with emphasis on operational pain, technical defensibility, implementation feasibility, and measurable demand.
+## Prioritization
+1. CAD Agent Verification Workbench: clear enterprise pain, strong technical defensibility, and direct alignment with AI-assisted engineering.
+2. Frontier Model Data Provenance and Quality Control: infrastructure opportunity with recurring pipeline usage and governance value.
+3. Adaptive Evaluation and Rollback System: important control layer for models that change through automated iteration.
+4. Scientific Analysis Workflow Auditor: reproducibility and auditability layer for AI-assisted research.
+5. Protein Design Experiment Planner: potentially high impact but dependent on biological data and laboratory validation.
 
-## Main opportunity themes
-
-- Autonomous software requires permissioning, isolation, observability, and auditability.
-- Model adoption increases demand for verifiable privacy and processing controls.
-- Code generation increases the value of independent testing and change verification.
-- Local inference creates a need for hardware-aware performance measurement.
-- Connected heating equipment creates opportunities for optimization and service operations.
-- Scientific AI requires stronger provenance and reproducibility infrastructure.
-
-## Prioritization method
-
-Opportunities were prioritized using five criteria: strength of demand signal, severity of the underlying pain, technical differentiation, feasibility of an initial product, and potential for measurable business outcomes. Scores are directional and should be validated through customer discovery and prototype testing.
-
-## Recommended validation sequence
-
-1. Interview security and platform teams about autonomous software permissions.
-2. Test privacy evidence requirements with regulated model users.
-3. Benchmark agent-generated code verification on repositories with mature tests.
-4. Validate heat-pump telemetry and control access with installers.
-5. Measure appointment recovery economics with clinics.
-6. Prototype deterministic fault injection against one distributed protocol.
-7. Establish a cross-device benchmark for one local inference workload.
-8. Map provenance requirements for one scientific workflow.
+## Caveat
+The repository is based on one research input. Several opportunities are inferred from broad activity signals rather than validated customer interviews, market sizing, or product-specific evidence.
