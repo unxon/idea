@@ -1,0 +1,458 @@
+{
+  "run_id": "run-1798342206256",
+  "timestamp": "2026-12-27T03:30:06.256Z",
+  "research_summary": "The inputs indicate strong interest in practical agent infrastructure, especially observability, evidence-linked evaluation, approval workflows, self-hosted memory, local model execution, and software production systems. They also show substantial engagement with secure infrastructure, build-system portability, native compilation, privacy-preserving sensing, and resilient storage. The strongest opportunities are infrastructure products that reduce operational risk rather than generic content-generation wrappers. Engagement counts are signals of attention, not proof of purchasing intent.",
+  "top_opportunities": [
+    "agent-evidence-observability",
+    "approval-rollback-factory",
+    "local-model-fleet-control"
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Developer infrastructure and software engineering",
+      "ideas": [
+        {
+          "id": "agent-evidence-observability",
+          "title": "Evidence-Linked Agent Operations Console",
+          "problem": "Teams cannot reliably explain why an autonomous coding or operations agent made a decision, which tools it used, what evidence supported the result, or where a failure occurred.",
+          "solution": "Provide a vendor-neutral control plane that records agent trajectories, tool inputs and outputs, evidence references, approvals, test results, and rollback events in a searchable audit graph.",
+          "technical_approach": "Instrument agent runtimes through SDKs and an event schema; normalize tool calls into an append-only event log; attach evidence spans and confidence metadata; replay trajectories in isolated sandboxes; calculate task-level reliability and regression metrics.",
+          "stack": [
+            "Rust",
+            "TypeScript",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "Object storage",
+            "Container isolation",
+            "GraphQL"
+          ],
+          "evidence": [
+            "Research-input-2 shows active demand for observability for agents and evaluation of agent trajectories with answers tied to evidence.",
+            "Research-input-2 also shows repeated launches around coding agents, agent memory, and software production workflows.",
+            "Research-input-1 records high engagement with the broader concern that many software products are being built without corresponding usage, creating a need for measurable operational value."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Enterprise self-hosted license",
+            "Usage-based API"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "Instrumentation standards may fragment across agent runtimes.",
+            "Customers may resist storing sensitive prompts, code, or tool outputs.",
+            "Evaluation metrics can be gamed if they are not tied to production outcomes."
+          ],
+          "tags": [
+            "agent-infrastructure",
+            "observability",
+            "auditability",
+            "evaluation",
+            "developer-tools"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a narrow SDK for one coding-agent workflow and demonstrate trajectory replay, evidence inspection, and failure clustering on ten real tasks."
+        },
+        {
+          "id": "approval-rollback-factory",
+          "title": "Policy-Gated Agent Change Delivery",
+          "problem": "Autonomous software agents can create useful changes quickly, but teams lack consistent controls for review, approval, testing, deployment, and immediate rollback.",
+          "solution": "Offer a change-delivery system that converts agent-generated modifications into policy-checked release candidates with human approval gates, risk scoring, reproducible tests, and reversible deployment bundles.",
+          "technical_approach": "Use repository snapshots and ephemeral build environments; run static analysis, dependency checks, unit tests, and behavior tests; evaluate changes against organization policies; sign artifacts; require configurable approvals; maintain automatic rollback checkpoints.",
+          "stack": [
+            "Go",
+            "Rust",
+            "OCI-compatible containers",
+            "Policy-as-code engine",
+            "PostgreSQL",
+            "Message queue",
+            "Artifact signing"
+          ],
+          "evidence": [
+            "Research-input-2 highlights products centered on software factories where users approve what ships.",
+            "Research-input-2 also shows demand for agents that bring users back when approval is required.",
+            "Research-input-1 includes strong attention to infrastructure vulnerabilities involving privilege escalation, indicating the value of controlled execution and least-privilege release paths."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "B2B SaaS",
+            "Enterprise license",
+            "Managed deployment"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Incorrect policy configuration could block legitimate releases or approve unsafe ones.",
+            "Deep integration with existing build and deployment systems may lengthen sales cycles.",
+            "Rollback guarantees are difficult for stateful systems."
+          ],
+          "tags": [
+            "agentic-development",
+            "release-management",
+            "policy-as-code",
+            "security",
+            "rollback"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype a pull-request-to-release pipeline with isolated tests, signed artifacts, approval policies, and one-click rollback for a small service."
+        },
+        {
+          "id": "local-model-fleet-control",
+          "title": "Local Model Fleet Reliability Layer",
+          "problem": "Organizations adopting compact, self-hosted models face fragmented hardware support, unclear performance limits, difficult upgrades, and weak observability across offline or restricted environments.",
+          "solution": "Provide a fleet manager for local inference nodes that benchmarks models, schedules workloads, monitors memory and latency, manages versioned artifacts, and enforces data-residency policies.",
+          "technical_approach": "Create a hardware and runtime capability registry; run standardized benchmark suites; schedule inference jobs using resource-aware placement; support quantized model manifests; collect latency, throughput, thermal, and error telemetry; enable signed offline updates.",
+          "stack": [
+            "Rust",
+            "Python",
+            "WebAssembly",
+            "SQLite",
+            "Prometheus-compatible metrics",
+            "Container runtime",
+            "Encrypted artifact storage"
+          ],
+          "evidence": [
+            "Research-input-1 reports a signal that frontier-level capabilities are reaching laptop-sized open models with a relatively short delay.",
+            "Research-input-2 features compact open models, self-hosting, and open-source memory systems as recurring product themes.",
+            "Research-input-1 also includes cooperative self-hosting as a prominent area of interest."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "Enterprise self-hosted license",
+            "Support subscription",
+            "Hardware-integrator partnership"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Rapid model and accelerator changes can create maintenance burden.",
+            "Performance claims vary widely by hardware and quantization method.",
+            "The addressable market may remain concentrated among technical organizations."
+          ],
+          "tags": [
+            "local-inference",
+            "self-hosting",
+            "model-operations",
+            "edge-computing",
+            "privacy"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement a single-node benchmark and upgrade manager supporting three model formats and two hardware classes, then validate repeatability across offline deployments."
+        },
+        {
+          "id": "build-portability-analyzer",
+          "title": "Build Graph Portability and Migration Analyzer",
+          "problem": "Large projects accumulate fragile build rules, language-runtime dependencies, and platform assumptions that make migrations, native compilation, and reproducible builds expensive.",
+          "solution": "Analyze build graphs and source dependencies, identify portability blockers, estimate migration risk, and generate incremental plans for moving between build systems or runtimes.",
+          "technical_approach": "Parse build manifests and execution traces into a normalized dependency graph; detect incompatible actions, implicit environment dependencies, non-hermetic steps, and language-boundary risks; produce migration patches and reproducibility reports; verify equivalence in parallel builds.",
+          "stack": [
+            "Rust",
+            "Tree-sitter",
+            "SQLite",
+            "Distributed build workers",
+            "Content-addressed storage",
+            "Web dashboard"
+          ],
+          "evidence": [
+            "Research-input-1 shows substantial attention to migrating a major build system from one implementation language to another.",
+            "Research-input-1 also highlights alternatives to established environment and dependency management workflows.",
+            "Research-input-2 features native compilation of scripting languages, reinforcing demand for faster and more portable developer execution."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "Developer SaaS",
+            "Consulting-assisted enterprise license",
+            "Open-core"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 7,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Build-system semantics are complex and language-specific.",
+            "Generated migration changes require careful human review.",
+            "Large enterprises may prefer internal tooling for proprietary build graphs."
+          ],
+          "tags": [
+            "build-systems",
+            "portability",
+            "reproducibility",
+            "migration",
+            "developer-productivity"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Support one build graph format first and prove value by identifying non-hermetic actions and producing a verified migration report for a medium-sized repository."
+        },
+        {
+          "id": "privacy-camera-compliance",
+          "title": "Privacy-Preserving Vision Governance Layer",
+          "problem": "Organizations using cameras for safety or access control need detection capabilities while limiting biometric exposure, retaining explainable decisions, and proving compliance.",
+          "solution": "Deploy an edge-first governance layer that performs configurable redaction, minimizes retained data, logs model decisions, enforces retention policies, and provides review workflows without centralizing raw footage.",
+          "technical_approach": "Run detection and redaction at the edge; use short-lived feature representations instead of identity profiles; apply role-based access controls; generate tamper-evident audit records; support policy simulation and incident review; measure false positives and demographic performance where legally permitted.",
+          "stack": [
+            "C++",
+            "Rust",
+            "ONNX Runtime",
+            "Secure element integration",
+            "Edge containers",
+            "Encrypted event store",
+            "Policy-as-code"
+          ],
+          "evidence": [
+            "Research-input-1 shows substantial attention to the conflict between facial recognition, public security, and privacy.",
+            "The same input indicates strong discussion volume around surveillance boundaries, which is a signal of governance pain rather than confirmed buying intent."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise software license",
+            "Compliance subscription",
+            "Systems-integrator channel"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Biometric and surveillance regulation varies by jurisdiction.",
+            "False positives can create safety, legal, and reputational harm.",
+            "Hardware deployment and procurement cycles may be slow."
+          ],
+          "tags": [
+            "computer-vision",
+            "privacy",
+            "edge-computing",
+            "governance",
+            "compliance"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Validate a non-identifying safety-monitoring use case with strict edge redaction, retention controls, and measurable false-positive reporting."
+        },
+        {
+          "id": "resilient-storage-telemetry",
+          "title": "Fault-Injection Reliability Suite for Harsh-Environment Storage",
+          "problem": "Storage systems deployed in aviation, industrial, and remote environments can experience intermittent corruption or hardware faults that are difficult to reproduce and diagnose before deployment.",
+          "solution": "Provide a test and telemetry suite that injects realistic storage faults, validates recovery behavior, tracks firmware-level resilience, and produces evidence for reliability qualification.",
+          "technical_approach": "Model bit flips, wear anomalies, power interruptions, controller resets, and metadata corruption; integrate with block-device emulators and hardware-in-the-loop rigs; collect recovery timelines and integrity checks; generate qualification reports and deployment alerts.",
+          "stack": [
+            "Rust",
+            "Linux",
+            "NVMe tooling",
+            "Fault-injection framework",
+            "Time-series database",
+            "Hardware-in-the-loop controller",
+            "Cryptographic integrity checks"
+          ],
+          "evidence": [
+            "Research-input-1 reports development of firmware-based recovery for radiation-induced storage errors in orbit.",
+            "The same input shows interest in specialized hardware resilience, although the low engagement level makes demand a weaker signal than for agent infrastructure."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "Enterprise license",
+            "Engineering services",
+            "Certification and testing subscription"
+          ],
+          "scores": {
+            "novelty": 9,
+            "feasibility": 6,
+            "impact": 8,
+            "effort": 9
+          },
+          "risks": [
+            "Specialized customers may be few and procurement-heavy.",
+            "Hardware access is required for credible validation.",
+            "Certification requirements may vary across sectors."
+          ],
+          "tags": [
+            "reliability-engineering",
+            "storage",
+            "fault-injection",
+            "embedded-systems",
+            "aerospace"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Create a software-only fault emulator for storage recovery paths and interview reliability teams in two safety-critical industries before investing in hardware integrations."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "B2B SaaS",
+      "ideas": [
+        {
+          "id": "agent-evidence-observability",
+          "title": "Evidence-Linked Agent Operations Console"
+        },
+        {
+          "id": "approval-rollback-factory",
+          "title": "Policy-Gated Agent Change Delivery"
+        },
+        {
+          "id": "build-portability-analyzer",
+          "title": "Build Graph Portability and Migration Analyzer"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise self-hosted license",
+      "ideas": [
+        {
+          "id": "agent-evidence-observability",
+          "title": "Evidence-Linked Agent Operations Console"
+        },
+        {
+          "id": "local-model-fleet-control",
+          "title": "Local Model Fleet Reliability Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "Usage-based API",
+      "ideas": [
+        {
+          "id": "agent-evidence-observability",
+          "title": "Evidence-Linked Agent Operations Console"
+        }
+      ]
+    },
+    {
+      "business_model": "Managed deployment",
+      "ideas": [
+        {
+          "id": "approval-rollback-factory",
+          "title": "Policy-Gated Agent Change Delivery"
+        }
+      ]
+    },
+    {
+      "business_model": "Hardware-integrator partnership",
+      "ideas": [
+        {
+          "id": "local-model-fleet-control",
+          "title": "Local Model Fleet Reliability Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "Developer SaaS",
+      "ideas": [
+        {
+          "id": "build-portability-analyzer",
+          "title": "Build Graph Portability and Migration Analyzer"
+        }
+      ]
+    },
+    {
+      "business_model": "Consulting-assisted enterprise license",
+      "ideas": [
+        {
+          "id": "build-portability-analyzer",
+          "title": "Build Graph Portability and Migration Analyzer"
+        }
+      ]
+    },
+    {
+      "business_model": "Open-core",
+      "ideas": [
+        {
+          "id": "build-portability-analyzer",
+          "title": "Build Graph Portability and Migration Analyzer"
+        }
+      ]
+    },
+    {
+      "business_model": "Enterprise software license",
+      "ideas": [
+        {
+          "id": "privacy-camera-compliance",
+          "title": "Privacy-Preserving Vision Governance Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "Compliance subscription",
+      "ideas": [
+        {
+          "id": "privacy-camera-compliance",
+          "title": "Privacy-Preserving Vision Governance Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "Systems-integrator channel",
+      "ideas": [
+        {
+          "id": "privacy-camera-compliance",
+          "title": "Privacy-Preserving Vision Governance Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "Engineering services",
+      "ideas": [
+        {
+          "id": "resilient-storage-telemetry",
+          "title": "Fault-Injection Reliability Suite for Harsh-Environment Storage"
+        }
+      ]
+    },
+    {
+      "business_model": "Certification and testing subscription",
+      "ideas": [
+        {
+          "id": "resilient-storage-telemetry",
+          "title": "Fault-Injection Reliability Suite for Harsh-Environment Storage"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Interview engineering leaders about audit requirements for autonomous coding and operations agents.",
+    "Measure willingness to pay for evidence-linked agent evaluation, replay, and compliance reporting.",
+    "Compare local inference fleet requirements across offline, regulated, and cost-sensitive deployments.",
+    "Map migration pain points across build systems, language runtimes, and reproducible build pipelines.",
+    "Validate privacy-preserving camera governance use cases that avoid identity recognition.",
+    "Identify industries with recurring storage fault qualification requirements and available hardware test environments."
+  ],
+  "blocked_sources": []
+}
