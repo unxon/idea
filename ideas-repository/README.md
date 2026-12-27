@@ -1,18 +1,14 @@
-# Research-derived opportunity set
+# Opportunity Prioritization
 
-## Prioritization
+## Highest-priority opportunities
 
-The strongest opportunities combine explicit product activity with substantial operational or security pain. Agent control, API drift repair, evidence-linked memory, and endpoint update provenance have the clearest signals. Supply-chain graphing has high enterprise impact but requires heavier integration. Browser-based embedded development is technically interesting but has weaker observed demand.
+1. **Evidence-Linked Agent Operations Console** — Strongest combination of observed demand, technical defensibility, cross-vendor applicability, and measurable enterprise value.
+2. **Policy-Gated Agent Change Delivery** — Addresses the operational gap between autonomous code generation and safe production deployment.
+3. **Local Model Fleet Reliability Layer** — Benefits from signals around compact models, self-hosting, and privacy-sensitive deployment.
 
-## Validation sequence
+## Evaluation notes
 
-1. Validate approval and audit workflows with engineering teams using autonomous coding tools.
-2. Test API drift detection against replayable breaking changes.
-3. Benchmark memory provenance and trajectory scoring on controlled agent tasks.
-4. Prototype update provenance monitoring on a Linux endpoint.
-5. Explore supply-chain graph requirements with infrastructure operations teams.
-6. Treat the embedded laboratory as a narrower discovery experiment until demand is confirmed.
-
-## Interpretation notes
-
-Engagement counts and product listings are demand signals, not proof of willingness to pay. Claims about market need are inferences from repeated themes across the supplied inputs. Each concept should be validated through workflow observation, prototype usage, and measurable outcome improvement.
+- Engagement levels in the inputs are treated as attention signals rather than validated market demand.
+- The most attractive opportunities convert emerging technical capability into reliability, governance, or operational control.
+- Specialized storage resilience and privacy-preserving vision have high potential impact but require narrower customer discovery and more complex deployment conditions.
+- Initial validation should prioritize a narrow workflow, measurable time or risk reduction, and integration with existing engineering systems.
