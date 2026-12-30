@@ -1,14 +1,23 @@
-# Opportunity Prioritization
+# Opportunity Portfolio
 
-## Highest-priority opportunities
+## Selection logic
 
-1. **Evidence-Linked Agent Operations Console** — Strongest combination of observed demand, technical defensibility, cross-vendor applicability, and measurable enterprise value.
-2. **Policy-Gated Agent Change Delivery** — Addresses the operational gap between autonomous code generation and safe production deployment.
-3. **Local Model Fleet Reliability Layer** — Benefits from signals around compact models, self-hosting, and privacy-sensitive deployment.
+The portfolio prioritizes opportunities with explicit operational pain, technical depth, measurable outcomes, and evidence of active demand. Security and auditability rank highest because the inputs show repeated concern about unauthorized access, data movement, agent containment, and traceable extraction.
 
-## Evaluation notes
+## Recommended build order
 
-- Engagement levels in the inputs are treated as attention signals rather than validated market demand.
-- The most attractive opportunities convert emerging technical capability into reliability, governance, or operational control.
-- Specialized storage resilience and privacy-preserving vision have high potential impact but require narrower customer discovery and more complex deployment conditions.
-- Initial validation should prioritize a narrow workflow, measurable time or risk reduction, and integration with existing engineering systems.
+1. **Agent Egress Firewall and Evidence Recorder** — validate with a controlled data-exfiltration benchmark.
+2. **Runtime Privilege Escalation Guard** — validate exploit-path mapping and safe emergency controls.
+3. **Evidence-Linked Document Extraction Ledger** — validate provenance accuracy and reviewer time reduction.
+4. **Local-First Agent Control Plane** — validate multi-agent recovery, permission boundaries, and task completion.
+5. **Autonomous Checkout Test Lab** — validate staging integration and defect discovery.
+6. **Offline Speech Workflow Workbench** — validate accuracy and deployment economics in constrained environments.
+
+## Common product requirements
+
+- Explicit permissions and least-privilege defaults
+- Tamper-evident event history
+- Reproducible test or execution environments
+- Human approval for irreversible actions
+- Clear metrics for false positives, latency, accuracy, and recovery
+- Self-hosted or local deployment for sensitive workloads
