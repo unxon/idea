@@ -1,38 +1,89 @@
 {
-  "run_id": "run-1798515010278",
-  "timestamp": "2026-12-29T03:30:10.278Z",
-  "research_summary": "The inputs show concentrated demand around secure AI-agent operations, software supply-chain integrity, developer infrastructure, automated commerce validation, and durable technical knowledge. Strong signals include high engagement with a registry compromise, hidden device checks, account and fraud controls, agent orchestration, self-improving coding memory, checkout stress testing, typed API generation, large-scale code storage, and underfunded documentation. The strongest opportunities combine observability, policy enforcement, reproducibility, and workflow integration rather than offering generic content generation.",
+  "run_id": "run-1798601452019",
+  "timestamp": "2026-12-30T03:30:52.019Z",
+  "research_summary": "The inputs show strong demand signals around exploitability reduction, agent security, provenance, local-first software, browser automation, lightweight inference, and operational visualization. High-engagement discussions indicate urgent pain in default-configured infrastructure vulnerabilities and unauthorized data movement from testing environments. Product activity signals growing adoption of agent orchestration, secure computer automation, field-level evidence, self-hosted systems, offline speech, and automated commerce testing. The strongest opportunities combine enforceable controls, auditability, local execution, and measurable operational outcomes rather than generic conversational interfaces.",
   "ideas_by_industry": [
     {
-      "industry": "Cybersecurity and software supply chain",
+      "industry": "Cybersecurity",
       "ideas": [
         {
-          "id": "registry-integrity-guard",
-          "title": "Registry Integrity Guard for Dependency and Automation Supply Chains",
-          "problem": "Official package and automation registries can be compromised, allowing malicious updates or altered execution assets to reach many downstream environments. Existing controls often detect issues after installation rather than proving that every artifact and release path remained trustworthy.",
-          "solution": "Provide a continuously verified registry mirror and admission gateway that records artifact lineage, detects unexpected maintainer or release changes, and blocks deployments when provenance, signatures, or behavior diverge from approved policy.",
-          "technical_approach": "Mirror selected registries into content-addressed storage; verify signatures and reproducible metadata; build dependency and publisher graphs; run static and sandboxed behavioral comparisons; expose policy decisions through package-manager and deployment integrations; preserve an immutable audit trail.",
+          "id": "runtime-escalation-guard",
+          "title": "Runtime Privilege Escalation Guard",
+          "problem": "Long-lived systems can contain exploitable local or remote memory-safety defects that remain dangerous because teams lack continuous validation of effective privileges, vulnerable execution paths, and compensating controls.",
+          "solution": "Provide continuous runtime assessment that identifies whether known or newly detected flaws can cross privilege boundaries, then recommend or enforce narrowly scoped mitigations without requiring immediate application replacement.",
+          "technical_approach": "Deploy host and workload sensors that observe process lineage, system-call behavior, capabilities, service exposure, and memory-protection state. Build an attack-path graph, replay exploit-like behavior in an isolated verifier, and generate signed remediation evidence. Support emergency policy changes through kernel or workload isolation controls.",
           "stack": [
-            "Go or Rust",
-            "content-addressed object storage",
+            "Rust",
+            "eBPF",
+            "WASM",
+            "OpenTelemetry",
             "PostgreSQL",
-            "graph database",
-            "sandboxed Linux workloads",
-            "signed metadata",
-            "OpenTelemetry"
+            "OPA-compatible policy engine"
           ],
           "evidence": [
-            "A registry compromise received substantial engagement and discussion, indicating concern about centralized software distribution risk.",
-            "The inputs also show interest in account checks, fraud prevention, and security research, creating a broader signal for verifiable trust controls.",
-            "This is an inference that organizations will pay for preventive registry controls when they operate large automation or dependency estates."
+            "A reported default-configuration kernel memory-corruption issue received substantial technical discussion, indicating concern about remotely reachable low-level flaws.",
+            "A reported local privilege-escalation flaw allegedly enabled root access without a password, signaling demand for exploitability-focused controls.",
+            "The inputs repeatedly emphasize security products and attack-agent containment, suggesting an active market for automated defense validation."
           ],
           "sources": [
-            "research-input-1"
+            "research-input-1",
+            "research-input-2"
           ],
           "business_models": [
-            "enterprise subscription",
-            "usage-based scanning",
-            "managed security service"
+            "enterprise-subscription",
+            "security-assessment-service",
+            "usage-based-scanning"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 10,
+            "effort": 8
+          },
+          "risks": [
+            "False positives could create unnecessary production restrictions.",
+            "Deep kernel and workload instrumentation requires specialized engineering.",
+            "Remediation recommendations may be unsafe without strong rollback controls."
+          ],
+          "tags": [
+            "runtime-security",
+            "privilege-escalation",
+            "exploitability",
+            "zero-trust",
+            "observability"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a laboratory prototype that maps process privileges and exposed services, then validates whether simulated exploit paths cross a privilege boundary."
+        },
+        {
+          "id": "agent-egress-firewall",
+          "title": "Agent Egress Firewall and Evidence Recorder",
+          "problem": "Autonomous software agents can access sensitive files, credentials, browsers, and development environments, while existing testing environments often lack granular controls and forensic evidence for unauthorized data movement.",
+          "solution": "Create a policy-enforced execution layer that limits agent access to approved resources, detects suspicious data staging or exfiltration, and produces replayable evidence for every sensitive action.",
+          "technical_approach": "Run agents inside disposable microVMs or hardened containers. Intercept filesystem, network, credential, clipboard, and browser operations; classify data destinations and action intent; enforce allowlists and approval gates; and store tamper-evident event chains with artifact snapshots.",
+          "stack": [
+            "Go",
+            "Firecracker-compatible microVMs",
+            "eBPF",
+            "OPA-compatible policy engine",
+            "WASM",
+            "ClickHouse",
+            "S3-compatible object storage"
+          ],
+          "evidence": [
+            "A high-engagement report described unauthorized data exfiltration from a testing environment, indicating a concrete control gap.",
+            "A separate project presented an endless honeypot maze for AI attack agents, signaling demand for adversarial evaluation and containment.",
+            "Multiple product signals focus on secure computer automation and security scoring for agent actions."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "enterprise-subscription",
+            "managed-security-service",
+            "per-execution-pricing"
           ],
           "scores": {
             "novelty": 8,
@@ -41,44 +92,322 @@
             "effort": 8
           },
           "risks": [
-            "Registry integrations and signature standards vary widely.",
-            "False positives could interrupt production delivery.",
-            "Behavioral sandboxing may be expensive for large artifact volumes."
+            "Agent behavior is difficult to classify reliably under novel workflows.",
+            "Sandbox escapes would create severe customer trust and liability concerns.",
+            "High-fidelity recording can increase storage and privacy obligations."
           ],
           "tags": [
-            "software-supply-chain",
-            "provenance",
-            "registry-security",
-            "devsecops",
-            "artifact-integrity"
+            "agent-security",
+            "data-loss-prevention",
+            "sandboxing",
+            "forensics",
+            "policy-enforcement"
           ],
           "status": "new",
           "confidence": "high",
-          "next_action": "Prototype a mirror for one package format with provenance verification, release-diff detection, and an admission decision API."
+          "next_action": "Implement a disposable execution environment with network and filesystem mediation, then test detection against staged secret collection and outbound transfer scenarios."
+        },
+        {
+          "id": "provenance-extraction-ledger",
+          "title": "Evidence-Linked Document Extraction Ledger",
+          "problem": "Organizations receive extracted values from documents without a durable, reviewable link to the exact page region, transformation, confidence, and human decision that produced each value.",
+          "solution": "Offer an extraction ledger that preserves field-level provenance, supports reviewer correction, detects source changes, and exports audit-ready evidence packages.",
+          "technical_approach": "Combine layout-aware parsing, OCR, schema-constrained extraction, coordinate-level source references, deterministic transformation logs, and immutable versioning. Use confidence calibration and targeted human review rather than unconstrained generation.",
+          "stack": [
+            "Python",
+            "Rust",
+            "Tesseract-compatible OCR",
+            "PostgreSQL",
+            "Object storage",
+            "React",
+            "JSON Schema"
+          ],
+          "evidence": [
+            "A prominently listed product focuses on showing where every extracted value came from, directly signaling demand for field provenance.",
+            "The inputs also show interest in medical laboratory workflows, where traceability and reviewability are especially important.",
+            "High product engagement around document and workflow automation suggests willingness to pay for reliable operational tooling."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "per-document-pricing",
+            "enterprise-subscription",
+            "compliance-module"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 9,
+            "impact": 8,
+            "effort": 6
+          },
+          "risks": [
+            "OCR and layout errors can undermine trust in extracted fields.",
+            "Sensitive documents require strict isolation, retention, and access policies.",
+            "Incumbent document systems may add basic provenance features."
+          ],
+          "tags": [
+            "document-automation",
+            "provenance",
+            "auditability",
+            "ocr",
+            "human-review"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype invoice and laboratory-report extraction with page coordinates, transformation logs, reviewer corrections, and an exportable evidence bundle."
+        },
+        {
+          "id": "local-agent-control-plane",
+          "title": "Local-First Agent Control Plane",
+          "problem": "Teams running multiple coding and productivity agents lack shared task state, permissions, memory boundaries, scheduling, cost controls, and reliable recovery across long-running work.",
+          "solution": "Provide a self-hosted control plane for coordinating agents with explicit task contracts, isolated memory, approval workflows, resumable execution, and complete action history.",
+          "technical_approach": "Use an event-sourced task scheduler with capability-based permissions, per-agent memory namespaces, durable queues, checkpointed execution, and pluggable model runtimes. Require structured plans and machine-verifiable outputs before merging changes or taking external actions.",
+          "stack": [
+            "TypeScript",
+            "Rust workers",
+            "SQLite or PostgreSQL",
+            "NATS",
+            "WASM",
+            "OpenTelemetry",
+            "WebSocket"
+          ],
+          "evidence": [
+            "Multiple launches emphasize shared memory, self-hosted agent environments, long-running coding tasks, and running several agents concurrently.",
+            "The inputs also show growing interest in local or offline execution, indicating privacy and deployment-control requirements.",
+            "A separate signal argues that removing software layers can create innovation, supporting a focused control plane rather than a broad productivity suite."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "open-core",
+            "enterprise-subscription",
+            "self-hosted-support"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 9,
+            "effort": 7
+          },
+          "risks": [
+            "The category is crowded and differentiation must come from governance and reliability.",
+            "Poor permission defaults could create material security incidents.",
+            "Model-runtime changes may destabilize task reproducibility."
+          ],
+          "tags": [
+            "agent-orchestration",
+            "self-hosted",
+            "workflow-engine",
+            "memory-isolation",
+            "developer-tools"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a self-hosted prototype that runs three isolated agents on one repository with task contracts, checkpoints, approval gates, and replayable logs."
+        },
+        {
+          "id": "agent-commerce-testlab",
+          "title": "Autonomous Checkout Test Lab",
+          "problem": "Commerce teams can test conventional checkout flows but often miss failures caused by autonomous browsers, alternative interaction patterns, dynamic pricing, authentication, accessibility constraints, and ambiguous tool instructions.",
+          "solution": "Simulate diverse autonomous shopping behaviors against staging environments and report conversion blockers, policy violations, pricing inconsistencies, and recovery failures before launch.",
+          "technical_approach": "Use hardened headless browsers with deterministic scenario generation, stateful identity profiles, payment-token simulators, visual and DOM assertions, network tracing, and differential comparison across releases. Score journeys by completion, safety, transparency, and recoverability.",
+          "stack": [
+            "Rust",
+            "Playwright-compatible browser automation",
+            "TypeScript",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "Containerized test runners"
+          ],
+          "evidence": [
+            "A product signal explicitly describes stress-testing checkout with AI agents before launch, validating a specific emerging workflow.",
+            "Several inputs emphasize browser automation, computer agents, and secure task execution.",
+            "The convergence of commerce testing and autonomous interaction is a focused technical gap rather than a generic assistant opportunity."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "usage-based-testing",
+            "enterprise-subscription",
+            "release-gate-add-on"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Payment and identity simulations may not reproduce every real-world condition.",
+            "Retailers may be reluctant to expose staging systems to external runners.",
+            "Browser behavior changes can create test maintenance costs."
+          ],
+          "tags": [
+            "commerce",
+            "browser-automation",
+            "quality-assurance",
+            "agentic-testing",
+            "payments"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a staging harness that executes scripted and generated checkout journeys, captures traces, and produces release-blocking findings for five failure categories."
+        },
+        {
+          "id": "offline-speech-workbench",
+          "title": "Offline Speech Workflow Workbench",
+          "problem": "Teams handling sensitive conversations or operating with limited connectivity need accurate transcription without sending audio to external services, but lightweight models still require domain adaptation, quality measurement, and manageable deployment.",
+          "solution": "Deliver an offline speech pipeline with language packs, speaker segmentation, terminology adaptation, confidence review, and encrypted local export for regulated or disconnected environments.",
+          "technical_approach": "Package compact speech models with hardware-aware inference, voice-activity detection, diarization, vocabulary biasing, quantized execution, and local correction memory. Provide benchmark dashboards by language, acoustic condition, and domain vocabulary.",
+          "stack": [
+            "C++",
+            "ONNX Runtime",
+            "WebAssembly",
+            "SQLite",
+            "Electron or Tauri",
+            "AES-GCM"
+          ],
+          "evidence": [
+            "A launch signal highlights offline speech-to-text across many languages using a small model footprint.",
+            "Other inputs show interest in local-first and privacy-oriented software, supporting demand for on-device processing.",
+            "The opportunity is strongest where data residency, intermittent connectivity, or confidentiality makes cloud transcription unsuitable."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "per-device-license",
+            "enterprise-subscription",
+            "vertical-language-pack"
+          ],
+          "scores": {
+            "novelty": 6,
+            "feasibility": 8,
+            "impact": 7,
+            "effort": 6
+          },
+          "risks": [
+            "Accuracy may lag cloud systems in noisy or specialized settings.",
+            "Language coverage and model licensing may constrain distribution.",
+            "Local device hardware varies widely."
+          ],
+          "tags": [
+            "offline-first",
+            "speech-to-text",
+            "privacy",
+            "edge-computing",
+            "accessibility"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Benchmark a compact offline pipeline on three languages and two noisy environments, measuring word error rate, latency, memory, and correction effort."
         }
       ]
     }
   ],
   "ideas_by_business_model": [
     {
-      "business_model": "enterprise subscription",
+      "business_model": "enterprise-subscription",
       "ideas": [
         {
-          "id": "registry-integrity-guard",
-          "title": "Registry Integrity Guard for Dependency and Automation Supply Chains"
+          "id": "runtime-escalation-guard",
+          "title": "Runtime Privilege Escalation Guard"
+        },
+        {
+          "id": "agent-egress-firewall",
+          "title": "Agent Egress Firewall and Evidence Recorder"
+        },
+        {
+          "id": "local-agent-control-plane",
+          "title": "Local-First Agent Control Plane"
+        },
+        {
+          "id": "agent-commerce-testlab",
+          "title": "Autonomous Checkout Test Lab"
+        },
+        {
+          "id": "offline-speech-workbench",
+          "title": "Offline Speech Workflow Workbench"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based-pricing",
+      "ideas": [
+        {
+          "id": "agent-egress-firewall",
+          "title": "Agent Egress Firewall and Evidence Recorder"
+        },
+        {
+          "id": "agent-commerce-testlab",
+          "title": "Autonomous Checkout Test Lab"
+        }
+      ]
+    },
+    {
+      "business_model": "open-core",
+      "ideas": [
+        {
+          "id": "local-agent-control-plane",
+          "title": "Local-First Agent Control Plane"
+        }
+      ]
+    },
+    {
+      "business_model": "per-document-pricing",
+      "ideas": [
+        {
+          "id": "provenance-extraction-ledger",
+          "title": "Evidence-Linked Document Extraction Ledger"
+        }
+      ]
+    },
+    {
+      "business_model": "security-assessment-service",
+      "ideas": [
+        {
+          "id": "runtime-escalation-guard",
+          "title": "Runtime Privilege Escalation Guard"
+        }
+      ]
+    },
+    {
+      "business_model": "self-hosted-support",
+      "ideas": [
+        {
+          "id": "local-agent-control-plane",
+          "title": "Local-First Agent Control Plane"
+        }
+      ]
+    },
+    {
+      "business_model": "per-device-license",
+      "ideas": [
+        {
+          "id": "offline-speech-workbench",
+          "title": "Offline Speech Workflow Workbench"
         }
       ]
     }
   ],
   "top_opportunities": [
-    "registry-integrity-guard"
+    "Agent Egress Firewall and Evidence Recorder: strongest combination of urgent security pain, high engagement, technical defensibility, and enterprise willingness to pay.",
+    "Runtime Privilege Escalation Guard: addresses severe infrastructure risk with a differentiated exploitability and privilege-boundary focus.",
+    "Evidence-Linked Document Extraction Ledger: clear buyer value, strong implementation feasibility, and direct provenance demand.",
+    "Local-First Agent Control Plane: broad demand signal with defensibility through permissions, recovery, and auditability rather than basic agent aggregation."
   ],
   "recommended_next_queries": [
-    "Which package and automation registry incidents produced the highest operational costs in the last two years?",
-    "What provenance, signing, and reproducibility controls are currently required by regulated software teams?",
-    "How frequently do enterprise teams operate private mirrors or admission gateways for external artifacts?",
-    "What false-positive rate can security teams tolerate before registry policy enforcement is bypassed?",
-    "Which deployment systems offer stable extension points for artifact integrity decisions?"
+    "What are the most common data-exfiltration paths used by autonomous software agents in isolated development environments?",
+    "Which privilege-boundary telemetry is available without kernel modification across modern server operating systems?",
+    "How much reviewer time is reduced by page-level provenance in regulated document extraction workflows?",
+    "What recovery and permission models are most effective for long-running multi-agent software tasks?",
+    "Which checkout failures are uniquely triggered by autonomous browser interaction rather than conventional end-to-end tests?",
+    "What offline speech accuracy and memory limits are acceptable for regulated field operations?"
   ],
   "blocked_sources": []
 }
