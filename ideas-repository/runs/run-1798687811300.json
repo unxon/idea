@@ -1,0 +1,405 @@
+{
+  "run_id": "run-1798687811300",
+  "timestamp": "2026-12-31T03:30:11.300Z",
+  "research_summary": "The supplied inputs indicate concentrated demand around post-quantum cryptographic migration, secure autonomous software development, agent observability, isolated execution environments, documentation synchronization, and low-level device automation. Strong engagement signals cluster around developer infrastructure and security, while product activity suggests that agent workflows are moving from experimentation toward recurring operational use. Several opportunities below are signals or inferences rather than validated market conclusions.",
+  "top_opportunities": [
+    "Cryptographic Transition Control Plane: highest combination of regulatory urgency, measurable enterprise risk, and defensible technical depth.",
+    "Agent Execution Governance Layer: broadest cross-industry need as autonomous software and desktop operations expand.",
+    "Ephemeral Worktree Fabric for Coding Agents: clear infrastructure pain with a feasible usage-based revenue model.",
+    "Documentation Integrity Graph: practical entry point with visible engineering value and lower deployment friction."
+  ],
+  "ideas_by_industry": [
+    {
+      "industry": "Cybersecurity and enterprise infrastructure",
+      "ideas": [
+        {
+          "id": "crypto-transition-control",
+          "title": "Cryptographic Transition Control Plane",
+          "problem": "Organizations often lack a complete inventory of cryptographic algorithms, certificates, libraries, protocols, and embedded dependencies, making migration planning difficult and increasing exposure to obsolete or noncompliant cryptography.",
+          "solution": "Provide an evidence-backed control plane that discovers cryptographic usage, maps dependencies, prioritizes transition work, and tracks replacement readiness across applications and infrastructure.",
+          "technical_approach": "Build passive and active scanners for source code, binaries, configuration, certificates, network handshakes, and package manifests. Normalize findings into an asset graph, classify algorithm and key usage, calculate migration risk, and expose approval workflows with auditable evidence.",
+          "stack": [
+            "Go",
+            "Rust",
+            "PostgreSQL",
+            "OpenTelemetry",
+            "eBPF",
+            "Kubernetes",
+            "SBOM parsers"
+          ],
+          "evidence": [
+            "A cryptographic transition topic received strong engagement in the supplied technical discussion input.",
+            "A separate policy-oriented input described continued post-quantum transition activity.",
+            "The opportunity is a signal that organizations may need operational tooling beyond standards and guidance."
+          ],
+          "sources": [
+            "research-input-1"
+          ],
+          "business_models": [
+            "enterprise subscription",
+            "compliance reporting add-on",
+            "implementation services"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Cryptographic discovery may produce incomplete results in proprietary or hardware-backed systems.",
+            "False positives could reduce trust in migration recommendations.",
+            "Enterprise sales cycles and integration requirements may be lengthy."
+          ],
+          "tags": [
+            "cryptography",
+            "post-quantum",
+            "asset-inventory",
+            "compliance",
+            "dependency-graph"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Create a scanner prototype for repositories, certificates, and dependency manifests, then test whether it produces a prioritized migration backlog on representative systems."
+        },
+        {
+          "id": "agent-execution-governance",
+          "title": "Agent Execution Governance Layer",
+          "problem": "Autonomous coding and computer agents can access credentials, files, terminals, networks, and development systems without consistent controls, making activity difficult to review or contain.",
+          "solution": "Offer policy enforcement, session recording, capability isolation, approval gates, and tamper-evident audit trails for agents operating across developer and business environments.",
+          "technical_approach": "Use a local execution broker with capability-based permissions, ephemeral credentials, filesystem and network policies, command risk scoring, human approval checkpoints, and structured event collection. Support replayable session timelines and policy simulation before deployment.",
+          "stack": [
+            "Rust",
+            "WASM",
+            "OPA-compatible policy engine",
+            "SQLite",
+            "PostgreSQL",
+            "gRPC",
+            "container isolation"
+          ],
+          "evidence": [
+            "The inputs show multiple launches focused on secure computer automation and security for software-building machines.",
+            "The inputs also show recurring interest in coding-agent sessions, scheduled coding tasks, and agent workspaces.",
+            "The opportunity is an inference that organizations will need a neutral governance layer as agent access expands."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "per-seat subscription",
+            "usage-based execution billing",
+            "enterprise self-hosted license"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 9,
+            "effort": 8
+          },
+          "risks": [
+            "Deep operating-system integration is required for meaningful enforcement.",
+            "Overly restrictive policies may reduce agent usefulness.",
+            "Security claims require extensive adversarial testing."
+          ],
+          "tags": [
+            "agent-security",
+            "policy-enforcement",
+            "auditability",
+            "sandboxing",
+            "developer-infrastructure"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Implement a local broker that mediates shell, filesystem, network, and credential access, then measure policy coverage and false-block rates on common development workflows."
+        },
+        {
+          "id": "agent-worktree-fabric",
+          "title": "Ephemeral Worktree Fabric for Coding Agents",
+          "problem": "Teams running multiple coding agents struggle with environment isolation, dependency conflicts, resource allocation, branch coordination, and cleanup across parallel tasks.",
+          "solution": "Provide reproducible, disposable workspaces that bind an agent, code worktree, test environment, secrets policy, and resource budget into one controllable unit.",
+          "technical_approach": "Create an orchestration service that provisions isolated containers or lightweight virtual machines from repository manifests, assigns worktrees, streams logs, manages checkpoints, runs validation pipelines, and destroys or preserves environments based on task state.",
+          "stack": [
+            "Go",
+            "OCI containers",
+            "Kubernetes",
+            "Git-compatible repository APIs",
+            "NATS",
+            "PostgreSQL",
+            "OpenTelemetry"
+          ],
+          "evidence": [
+            "The inputs include products for cloud machines and worktrees dedicated to coding agents.",
+            "The inputs also show recurring interest in automated coding tasks and shared agent sessions.",
+            "The opportunity is a signal that parallel agent execution creates infrastructure pain beyond model access."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "usage-based infrastructure",
+            "team subscription",
+            "private deployment license"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Cloud compute costs can compress margins.",
+            "Repository and build-system diversity increases support burden.",
+            "Strong isolation may require privileged infrastructure components."
+          ],
+          "tags": [
+            "coding-agents",
+            "worktrees",
+            "ephemeral-compute",
+            "orchestration",
+            "reproducibility"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Build a single-repository proof of concept that provisions isolated worktrees, executes tests, records artifacts, and automatically cleans up successful and failed runs."
+        },
+        {
+          "id": "documentation-integrity-graph",
+          "title": "Documentation Integrity Graph",
+          "problem": "Technical documentation becomes stale as code, APIs, configuration, and operational behavior change, creating support cost and implementation risk.",
+          "solution": "Continuously connect documentation claims to executable code, schemas, tests, deployment configuration, and observed behavior, then open reviewable change proposals when evidence diverges.",
+          "technical_approach": "Parse repositories and documentation into a claim graph. Link claims to symbols, endpoints, configuration keys, examples, and test assertions. Run scheduled verification jobs, detect semantic and structural drift, and generate diffs with confidence and source evidence.",
+          "stack": [
+            "TypeScript",
+            "Python",
+            "PostgreSQL",
+            "tree-sitter",
+            "OpenAPI parsers",
+            "CI integrations",
+            "vector and graph indexing"
+          ],
+          "evidence": [
+            "The inputs include a product focused on keeping documentation correct as code changes.",
+            "The inputs also show demand for developer tools supporting agent-generated software.",
+            "The opportunity is an inference that documentation verification becomes more important as code output volume increases."
+          ],
+          "sources": [
+            "research-input-2"
+          ],
+          "business_models": [
+            "repository-based subscription",
+            "enterprise documentation governance",
+            "professional services"
+          ],
+          "scores": {
+            "novelty": 7,
+            "feasibility": 8,
+            "impact": 8,
+            "effort": 7
+          },
+          "risks": [
+            "Semantic equivalence is difficult to determine automatically.",
+            "Teams may resist adding verification checks to delivery pipelines.",
+            "Poor linkage quality could create noisy review proposals."
+          ],
+          "tags": [
+            "documentation",
+            "developer-tools",
+            "drift-detection",
+            "code-intelligence",
+            "technical-writing"
+          ],
+          "status": "new",
+          "confidence": "high",
+          "next_action": "Prototype claim extraction for API documentation and automatically verify examples against generated schemas and integration tests."
+        },
+        {
+          "id": "desktop-agent-privacy-gateway",
+          "title": "Desktop Agent Privacy Gateway",
+          "problem": "Computer agents operating on desktop environments may expose sensitive files, credentials, screen content, or user activity, while users lack clear visibility into what is accessed and transmitted.",
+          "solution": "Provide a local privacy gateway that classifies desktop data, mediates agent access, redacts sensitive content, and gives users understandable controls and session-level evidence.",
+          "technical_approach": "Instrument file, clipboard, screen, browser, and process access through operating-system permission layers. Apply local classification and redaction, issue scoped capability tokens, maintain encrypted event logs, and provide policy templates for common workflows.",
+          "stack": [
+            "Rust",
+            "OS permission APIs",
+            "SQLite",
+            "local inference runtime",
+            "encrypted event store",
+            "Tauri"
+          ],
+          "evidence": [
+            "The inputs describe secure computer automation and interactive agent sessions.",
+            "The inputs also include a high-engagement concern about excessive system access in a software evaluation context.",
+            "The opportunity is a signal that user trust and least-privilege controls may be adoption prerequisites for desktop agents."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "consumer subscription",
+            "team privacy plan",
+            "enterprise endpoint license"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 6,
+            "impact": 8,
+            "effort": 8
+          },
+          "risks": [
+            "Operating-system permission models differ substantially.",
+            "Local classification errors could either leak data or block useful actions.",
+            "Privacy products face high expectations for security assurance."
+          ],
+          "tags": [
+            "desktop-automation",
+            "privacy",
+            "least-privilege",
+            "endpoint-security",
+            "redaction"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Develop a local proof of concept that tracks and blocks selected file and clipboard access, then validate whether users understand and act on the resulting controls."
+        },
+        {
+          "id": "hardware-recovery-orchestrator",
+          "title": "Agent-Safe Hardware Recovery Orchestrator",
+          "problem": "Remote development and edge devices frequently require manual cable reseating, power cycling, or selective peripheral resets, slowing testing and increasing operational toil.",
+          "solution": "Offer a policy-controlled hardware recovery service that detects failed devices, performs safe per-port recovery actions, verifies restoration, and records the complete incident timeline.",
+          "technical_approach": "Combine controllable USB power hardware with a local daemon, device identity tracking, health probes, recovery policies, serial and network diagnostics, and an API for integration with test runners and agent workspaces.",
+          "stack": [
+            "Rust",
+            "Linux udev",
+            "USB power controllers",
+            "MQTT",
+            "Prometheus",
+            "PostgreSQL",
+            "REST API"
+          ],
+          "evidence": [
+            "The inputs include a product allowing an agent to reboot one USB device at a time.",
+            "The inputs also show interest in low-level hardware interfaces and distance measurement on embedded devices.",
+            "The opportunity is an inference that reliable physical recovery is a missing layer in automated development and testing environments."
+          ],
+          "sources": [
+            "research-input-1",
+            "research-input-2"
+          ],
+          "business_models": [
+            "hardware-plus-software subscription",
+            "lab management license",
+            "device fleet support contract"
+          ],
+          "scores": {
+            "novelty": 8,
+            "feasibility": 7,
+            "impact": 7,
+            "effort": 7
+          },
+          "risks": [
+            "Hardware compatibility and supply-chain variability may complicate deployment.",
+            "Unsafe recovery policies could damage devices or corrupt state.",
+            "The addressable market may be narrower than general developer infrastructure."
+          ],
+          "tags": [
+            "hardware-automation",
+            "remote-labs",
+            "usb",
+            "edge-devices",
+            "reliability"
+          ],
+          "status": "new",
+          "confidence": "medium",
+          "next_action": "Build a controller for selective power cycling and device health verification, then test it with a small automated hardware lab."
+        }
+      ]
+    }
+  ],
+  "ideas_by_business_model": [
+    {
+      "business_model": "enterprise subscription",
+      "ideas": [
+        {
+          "id": "crypto-transition-control",
+          "title": "Cryptographic Transition Control Plane"
+        },
+        {
+          "id": "agent-execution-governance",
+          "title": "Agent Execution Governance Layer"
+        },
+        {
+          "id": "documentation-integrity-graph",
+          "title": "Documentation Integrity Graph"
+        }
+      ]
+    },
+    {
+      "business_model": "usage-based infrastructure",
+      "ideas": [
+        {
+          "id": "agent-worktree-fabric",
+          "title": "Ephemeral Worktree Fabric for Coding Agents"
+        },
+        {
+          "id": "agent-execution-governance",
+          "title": "Agent Execution Governance Layer"
+        }
+      ]
+    },
+    {
+      "business_model": "self-hosted or private deployment license",
+      "ideas": [
+        {
+          "id": "agent-execution-governance",
+          "title": "Agent Execution Governance Layer"
+        },
+        {
+          "id": "agent-worktree-fabric",
+          "title": "Ephemeral Worktree Fabric for Coding Agents"
+        }
+      ]
+    },
+    {
+      "business_model": "compliance and implementation services",
+      "ideas": [
+        {
+          "id": "crypto-transition-control",
+          "title": "Cryptographic Transition Control Plane"
+        },
+        {
+          "id": "documentation-integrity-graph",
+          "title": "Documentation Integrity Graph"
+        }
+      ]
+    },
+    {
+      "business_model": "endpoint or team subscription",
+      "ideas": [
+        {
+          "id": "desktop-agent-privacy-gateway",
+          "title": "Desktop Agent Privacy Gateway"
+        }
+      ]
+    },
+    {
+      "business_model": "hardware-plus-software",
+      "ideas": [
+        {
+          "id": "hardware-recovery-orchestrator",
+          "title": "Agent-Safe Hardware Recovery Orchestrator"
+        }
+      ]
+    }
+  ],
+  "recommended_next_queries": [
+    "Validate enterprise willingness to pay for automated cryptographic asset discovery and migration prioritization.",
+    "Measure the most common unsafe capabilities requested by coding and desktop agents in production workflows.",
+    "Compare container, microvirtual machine, and process-level isolation for parallel agent workspaces.",
+    "Identify documentation claims that can be deterministically verified from source code, schemas, and tests.",
+    "Test whether developers prefer local privacy enforcement, centralized policy management, or both.",
+    "Estimate failure frequency and recovery value for remotely managed USB and embedded-device labs."
+  ],
+  "blocked_sources": []
+}
